@@ -958,7 +958,8 @@
                     ...p,
                     totalDays: p.totalDays || 8,
                     lastCreditAt: p.lastCreditAt || p.purchasedAt || Date.now(),
-                    earnedSoFar: p.earnedSoFar || 0
+                    earnedSoFar: p.earnedSoFar || 0,
+                    capitalReturned: Boolean(p.capitalReturned)
                 })),
                 wallet: user.wallet || null,
                 referralCode: user.referralCode || ('AVN-' + String(user.phone || '000000').slice(-6).padStart(6, '0')),
@@ -1027,6 +1028,7 @@
                 totalDays: LOAN_PRODUCT_DAYS,
                 daysLeft: LOAN_PRODUCT_DAYS,
                 earnedSoFar: 0,
+                capitalReturned: false,
                 purchasedAt: now,
                 lastCreditAt: now
             });
@@ -1079,7 +1081,14 @@
             plan.earnedSoFar = (plan.earnedSoFar || 0) + gain;
             plan.lastCreditAt = Date.now();
 
-            currentUser.balance += gain;
+            let capitalRefund = 0;
+            if (plan.daysLeft === 0 && !plan.capitalReturned) {
+                plan.capitalReturned = true;
+                capitalRefund = Number(plan.price) || 0;
+            }
+
+            const totalCredited = gain + capitalRefund;
+            currentUser.balance += totalCredited;
             currentUser.revenueTotal = (currentUser.revenueTotal || 0) + gain;
 
             transactionsDB.unshift({
@@ -1087,14 +1096,21 @@
                 userPhone: currentUser.phone,
                 userName: currentUser.name,
                 category: 'revenue',
-                type: `Revenu réclamé (${plan.name} • ${daysToClaim}j / 24h)`,
-                amount: gain,
+                type: capitalRefund > 0
+                    ? `Revenu + Capital (${plan.name} • Fin de cycle)`
+                    : `Revenu réclamé (${plan.name} • ${daysToClaim}j / 24h)`,
+                amount: totalCredited,
                 status: 'Validé',
                 date: todayFR()
             });
 
             saveData();
-            notify(`Revenu réclamé : +${formatFCFA(gain)} ! Prochaine réclamation dans 24h.`, 'success');
+            notify(
+                capitalRefund > 0
+                    ? `Cycle terminé ! +${formatFCFA(gain)} de revenus et +${formatFCFA(capitalRefund)} de capital crédités sur votre solde.`
+                    : `Revenu réclamé : +${formatFCFA(gain)} ! Prochaine réclamation dans 24h.`,
+                'success'
+            );
         }
 
         function simulateNextDay() {
@@ -1233,6 +1249,7 @@
                 totalDays: plan.days,
                 daysLeft: plan.days,
                 earnedSoFar: 0,
+                capitalReturned: false,
                 purchasedAt: now,
                 lastCreditAt: now
             });
@@ -1445,19 +1462,23 @@
                 const totalDays = p.totalDays || 8;
                 const claimableDays = getClaimableDays(p);
                 const claimableAmount = claimableDays * p.daily;
+                const isLastClaim = claimableDays > 0 && (p.daysLeft - claimableDays === 0) && !p.capitalReturned;
+                const capitalBonus = isLastClaim ? (Number(p.price) || 0) : 0;
+                const totalToClaimNow = claimableAmount + capitalBonus;
+                const totalCycleAmount = (Number(p.price) || 0) + (p.daily * totalDays);
                 const isFinished = p.daysLeft <= 0;
 
                 let actionButtonHtml = '';
                 if (isFinished) {
                     actionButtonHtml = `
-                        <button type="button" disabled class="w-full bg-neutral-200 text-neutral-500 font-bold py-2.5 rounded-xl text-xs">
-                            Plan terminé (${totalDays}/${totalDays} jours réclamés)
+                        <button type="button" disabled class="w-full bg-neutral-200 text-neutral-600 font-bold py-2.5 rounded-xl text-xs">
+                            Cycle terminé • ${totalCycleAmount.toLocaleString('fr-FR')} FCFA conservés sur votre solde
                         </button>`;
                 } else if (claimableDays > 0) {
                     actionButtonHtml = `
                         <button type="button" onclick="claimPlanRevenue('${esc(p.id)}')" class="w-full yellow-btn font-extrabold py-2.5 rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-2">
                             <i class="fas fa-hand-holding-dollar"></i>
-                            <span>Réclamer mon revenu (+${claimableAmount.toLocaleString('fr-FR')} FCFA • ${claimableDays}j)</span>
+                            <span>Réclamer (+${totalToClaimNow.toLocaleString('fr-FR')} FCFA${isLastClaim ? ' • Revenu + Capital' : ' • ' + claimableDays + 'j'})</span>
                         </button>`;
                 } else {
                     const nextAt = (p.lastCreditAt || Date.now()) + DAY_MS;
@@ -1480,14 +1501,18 @@
                             ${!isFinished ? p.daysLeft + 'j restants / ' + totalDays + 'j' : 'Terminé (' + totalDays + 'j)'}
                         </span>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 text-xs bg-neutral-50 border border-neutral-200 rounded-xl p-2.5">
+                    <div class="grid grid-cols-3 gap-2 text-xs bg-neutral-50 border border-neutral-200 rounded-xl p-2.5">
                         <div>
                             <p class="text-[10px] text-neutral-500">Revenu / 24h</p>
                             <p class="font-extrabold text-red-600">+${p.daily.toLocaleString('fr-FR')} FCFA</p>
                         </div>
-                        <div class="text-right">
-                            <p class="text-[10px] text-neutral-500">Revenus réclamés</p>
+                        <div class="text-center">
+                            <p class="text-[10px] text-neutral-500">Réclamé</p>
                             <p class="font-extrabold text-red-600">+${(p.earnedSoFar || 0).toLocaleString('fr-FR')} FCFA</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-neutral-500">Total (${totalDays}j)</p>
+                            <p class="font-extrabold text-neutral-950">${totalCycleAmount.toLocaleString('fr-FR')} FCFA</p>
                         </div>
                     </div>
                     ${actionButtonHtml}
