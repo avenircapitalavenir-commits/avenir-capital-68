@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Avenir Capital - Plateforme Financière</title>
+    <title>A-t-elle - Plateforme Financière</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -90,7 +90,7 @@
             <div class="w-16 h-16 brand-gradient rounded-2xl mx-auto flex items-center justify-center shadow-md mb-4">
                 <i class="fas fa-landmark text-yellow-400 text-2xl"></i>
             </div>
-            <h1 class="text-3xl font-extrabold tracking-tight text-neutral-950">Avenir <span class="text-yellow-500">Capital</span></h1>
+            <h1 class="text-3xl font-extrabold tracking-tight text-neutral-950"><span class="text-yellow-500">A-t-elle</span></h1>
             <p class="text-neutral-500 text-sm mt-1.5">Investissement (4j & 8j), parrainage 250 F, recharges & retraits</p>
         </div>
 
@@ -153,7 +153,7 @@
             </form>
 
             <div class="mt-5 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs">
-                <span class="text-neutral-500 font-medium">Service avenir capital 24h/24</span>
+                <span class="text-neutral-500 font-medium">Service A-t-elle 24h/24</span>
                 <button type="button" onclick="openCustomerServiceModal()" class="text-neutral-950 font-extrabold hover:underline flex items-center gap-1.5">
                     <i class="fas fa-headset text-yellow-500"></i> Service Client
                 </button>
@@ -171,7 +171,7 @@
                     <i class="fas fa-landmark text-yellow-400 text-sm"></i>
                 </div>
                 <div>
-                    <h1 class="text-base font-extrabold text-neutral-950 leading-none">Avenir <span class="text-yellow-500">Capital</span></h1>
+                    <h1 class="text-base font-extrabold text-neutral-950 leading-none"><span class="text-yellow-500">A-t-elle</span></h1>
                     <span class="text-[11px] text-neutral-500 font-medium" id="header-user-name">Bienvenue</span>
                 </div>
             </div>
@@ -398,7 +398,7 @@
 
                     <a href="https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea" target="_blank" rel="noopener noreferrer" class="w-full yellow-btn font-extrabold py-3 px-4 rounded-xl text-xs shadow-md flex items-center justify-center gap-2 transition">
                         <i class="fas fa-link"></i>
-                        <span>Payer pour Avenir (Lien Jeko)</span>
+                        <span>Payer pour A-t-elle (Lien Jeko)</span>
                     </a>
                 </div>
 
@@ -411,7 +411,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-2 bg-neutral-950 border border-neutral-800 rounded-xl p-3">
-                        <div class="text-xs font-bold text-neutral-200">Payer pour Avenir via Jeko :</div>
+                        <div class="text-xs font-bold text-neutral-200">Payer pour A-t-elle via Jeko :</div>
                         <a href="https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg yellow-btn text-xs font-extrabold inline-flex items-center gap-1.5">
                             <span>Lien Paiement Jeko</span>
                             <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
@@ -718,7 +718,7 @@
                         <i class="fas fa-headset text-sm text-yellow-400"></i>
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-sm leading-none">service avenir capital 24h/24</h3>
+                        <h3 class="font-extrabold text-sm leading-none">service A-t-elle 24h/24</h3>
                         <span class="text-[10px] text-yellow-300">Compte professionnel WhatsApp • 24h/24</span>
                     </div>
                 </div>
@@ -735,7 +735,7 @@
                             <i class="fab fa-whatsapp text-green-400 text-2xl"></i>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs font-extrabold text-white truncate">service avenir capital 24h/24</p>
+                            <p class="text-xs font-extrabold text-white truncate">service A-t-elle 24h/24</p>
                             <p class="text-[10px] text-yellow-300">Compte professionnel WhatsApp</p>
                             <p class="text-[10px] text-neutral-300 mt-0.5">Assistance recharges, retraits, plans & parrainage</p>
                         </div>
@@ -1760,14 +1760,14 @@
                 userName: currentUser.name,
                 topic,
                 message,
-                reply: 'Merci pour votre message. Notre équipe (service avenir capital 24h/24) traite votre demande.',
+                reply: 'Merci pour votre message. Notre équipe (service A-t-elle 24h/24) traite votre demande.',
                 date: todayFR()
             });
 
             document.getElementById('cs-message').value = '';
             saveData();
             renderSupportTickets();
-            notify('Message envoyé au service avenir capital 24h/24.');
+            notify('Message envoyé au service A-t-elle 24h/24.');
         }
 
         function renderSupportTickets() {
@@ -1817,7 +1817,7 @@
         const db = getDatabase(app);
         window.fbReady = true;
 
-        const toEmail = phone => onlyDigits(phone) + '@avenir-capital.app';
+        const toEmail = phone => onlyDigits(phone) + '@a-t-elle.app';
         const idTime = x => Number(String(x.id).split('-')[1]) || 0;
 
         let unsubs = [];
