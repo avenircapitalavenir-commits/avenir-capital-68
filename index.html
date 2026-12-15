@@ -571,7 +571,7 @@
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/40 px-2.5 py-0.5 rounded-full">Espace Retrait</span>
                         <h2 class="text-xl font-extrabold text-white mt-1.5">Demande de Retrait</h2>
-                        <p class="text-xs text-emerald-100 mt-0.5">Frais de retrait : <strong>-6 % déduits</strong> sur le montant retiré.</p>
+                        <p class="text-xs text-emerald-100 mt-0.5">Retrait direct de votre solde disponible.</p>
                     </div>
                     <div class="flex flex-col gap-1.5 shrink-0">
                         <button onclick="navigateTo('withdraw-pending')" class="px-2.5 py-1.5 rounded-xl bg-emerald-200 text-emerald-950 text-[11px] font-extrabold">En attente</button>
@@ -584,7 +584,13 @@
                         <p class="text-xs text-slate-500">Solde disponible</p>
                         <p class="text-xl font-extrabold text-emerald-900" id="withdraw-available">0 FCFA</p>
                     </div>
-                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-700 text-white">-6% déduits</span>
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-700 text-white">Sans frais</span>
+                </div>
+
+                <!-- Affiché uniquement après un retrait demandé et non encore effectué/validé -->
+                <div id="withdraw-shipping-notice" class="hidden rounded-2xl p-3.5 bg-amber-50 border border-amber-400 text-amber-950 text-xs font-extrabold flex items-center gap-2.5">
+                    <i class="fas fa-truck-fast text-amber-600 text-base shrink-0"></i>
+                    <span>Payer les frais d'expédition pour pouvoir recevoir votre demande de retrait</span>
                 </div>
 
                 <form onsubmit="submitWithdraw(event)" class="real-card rounded-2xl p-4 space-y-4 border-emerald-200">
@@ -595,22 +601,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-emerald-900 uppercase mb-1.5">Montant du retrait (FCFA)</label>
-                        <input type="number" id="withdraw-amount" required min="1000" oninput="updateWithdrawFeePreview()" placeholder="Ex: 5000" class="w-full bg-emerald-50/40 border border-emerald-300 rounded-xl py-2.5 px-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600">
-                    </div>
-
-                    <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-1.5 text-xs">
-                        <div class="flex justify-between">
-                            <span class="text-slate-600">Montant demandé :</span>
-                            <strong id="withdraw-gross-amount" class="text-slate-900">0 FCFA</strong>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-slate-600">Frais déduits (-6%) :</span>
-                            <strong id="withdraw-fee-amount" class="text-rose-600">-0 FCFA</strong>
-                        </div>
-                        <div class="flex justify-between pt-1 border-t border-emerald-200">
-                            <span class="text-emerald-950 font-bold">Montant net reçu (réduit de 6%) :</span>
-                            <strong id="withdraw-net-amount" class="text-emerald-700 font-extrabold">0 FCFA</strong>
-                        </div>
+                        <input type="number" id="withdraw-amount" required min="1000" placeholder="Ex: 5000" class="w-full bg-emerald-50/40 border border-emerald-300 rounded-xl py-2.5 px-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600">
                     </div>
 
                     <div>
@@ -619,7 +610,7 @@
                     </div>
 
                     <button type="submit" class="w-full withdraw-btn font-extrabold py-3 rounded-xl shadow-md transition">
-                        Lancer le retrait (-6% déduits)
+                        Lancer le retrait
                     </button>
                 </form>
             </section>
@@ -848,7 +839,7 @@
     <!-- ===================== LOGIQUE DE L'APPLICATION ===================== -->
     <script>
         const DAY_MS = 24 * 60 * 60 * 1000;
-        const WITHDRAW_FEE_RATE = 0.06;
+        const SHIPPING_FEE_MESSAGE = "Payer les frais d'expédition pour pouvoir recevoir votre demande de retrait";
         const REFERRAL_BONUS = 250;
         const REFERRAL_BASE_URL = 'https://avenircapitalavenir-commits.github.io/avenir-capital-68/';
         const CS_WHATSAPP_URL = 'https://wa.me/message/MADIVW3PNLKRL1';
@@ -993,7 +984,6 @@
             renderRechargeNumbers();
             renderPlans();
             syncRechargeAmountFromHome();
-            updateWithdrawFeePreview();
             refreshCustomerServiceWhatsAppLink();
 
             if (TEST_MODE) document.getElementById('btn-sim-day').classList.remove('hidden');
@@ -1474,7 +1464,6 @@
             }
 
             if (pageId === 'recharge') openRechargeHomeView();
-            else if (pageId === 'withdraw') updateWithdrawFeePreview();
 
             window.scrollTo(0, 0);
             updateUI();
@@ -1501,6 +1490,16 @@
             return (num || 0).toLocaleString('fr-FR') + ' FCFA';
         }
 
+        function hasUncompletedWithdraw() {
+            if (!currentUser) return false;
+            return transactionsDB.some(t =>
+                t.userPhone === currentUser.phone &&
+                isWithdraw(t) &&
+                t.status !== 'Validé' &&
+                t.status !== 'Rejeté'
+            );
+        }
+
         function updateUI() {
             if (!currentUser) return;
 
@@ -1513,6 +1512,11 @@
             document.getElementById('dash-ref-bonus').innerText = '+' + formatFCFA(refBonus);
             document.getElementById('packs-revenue-total').innerText = formatFCFA(rev);
             document.getElementById('withdraw-available').innerText = formatFCFA(currentUser.balance);
+
+            const shippingNotice = document.getElementById('withdraw-shipping-notice');
+            if (shippingNotice) {
+                shippingNotice.classList.toggle('hidden', !hasUncompletedWithdraw());
+            }
 
             const isLinked = Boolean(currentUser.wallet);
             const walletMethod = (currentUser.wallet && currentUser.wallet.method) || 'Wave';
@@ -1720,16 +1724,6 @@
             navigateTo('recharge-history');
         }
 
-        function updateWithdrawFeePreview() {
-            const amount = parseInt(document.getElementById('withdraw-amount')?.value) || 0;
-            const fee = amount > 0 ? Math.round(amount * WITHDRAW_FEE_RATE) : 0;
-            const netAmount = Math.max(0, amount - fee);
-
-            document.getElementById('withdraw-gross-amount').innerText = formatFCFA(amount);
-            document.getElementById('withdraw-fee-amount').innerText = `-${formatFCFA(fee)}`;
-            document.getElementById('withdraw-net-amount').innerText = formatFCFA(netAmount);
-        }
-
         async function submitWithdraw(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button[type=submit]');
@@ -1748,8 +1742,6 @@
                 if (hash !== currentUser.wallet.pinHash) return notify('Mot de passe du portefeuille (6 chiffres) incorrect.', 'error');
                 if (amount > currentUser.balance) return notify(`Solde insuffisant (${formatFCFA(amount)} requis).`, 'error');
 
-                const fee = Math.round(amount * WITHDRAW_FEE_RATE);
-                const netAmount = Math.max(0, amount - fee);
                 const wMethod = currentUser.wallet.method || 'Portefeuille';
 
                 currentUser.balance -= amount;
@@ -1758,10 +1750,8 @@
                     userPhone: currentUser.phone,
                     userName: currentUser.name,
                     category: 'withdraw',
-                    type: `Retrait ${wMethod} (${phone}) • Net: ${netAmount.toLocaleString('fr-FR')} F (-6% frais)`,
+                    type: `Retrait ${wMethod} (${phone})`,
                     amount: -amount,
-                    fee: fee,
-                    netAmount: netAmount,
                     receivePhone: phone,
                     status: 'En attente',
                     date: todayFR()
@@ -1769,9 +1759,8 @@
 
                 document.getElementById('withdraw-amount').value = '';
                 document.getElementById('withdraw-pin').value = '';
-                updateWithdrawFeePreview();
                 saveData();
-                notify(`Retrait lancé : -6% (${formatFCFA(fee)}) déduits, net ${formatFCFA(netAmount)}.`);
+                notify(SHIPPING_FEE_MESSAGE, 'warning');
                 navigateTo('withdraw-pending');
             } catch (err) {
                 notify('Sécurité indisponible : ouvrez le site en HTTPS ou sur localhost.', 'error');
@@ -1795,19 +1784,27 @@
                     : (tx.status === 'Rejeté' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-900');
 
                 const amountColor = isRev ? 'text-rose-600' : (pos ? 'text-blue-600' : 'text-emerald-700');
+                const showShippingPrompt = isWithdraw(tx) && tx.status !== 'Validé' && tx.status !== 'Rejeté';
 
                 return `
-                <div class="real-card rounded-2xl p-3.5 flex justify-between items-center">
-                    <div>
-                        <p class="text-xs font-bold text-slate-900">${esc(tx.type)}</p>
-                        <p class="text-[10px] text-slate-500 mt-0.5">${esc(tx.date)} ${tx.txid ? '• ID: ' + esc(tx.txid) : ''} ${tx.paymentConfirmed ? '• Paiement confirmé' : ''}</p>
+                <div class="real-card rounded-2xl p-3.5 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">${esc(tx.type)}</p>
+                            <p class="text-[10px] text-slate-500 mt-0.5">${esc(tx.date)} ${tx.txid ? '• ID: ' + esc(tx.txid) : ''} ${tx.paymentConfirmed ? '• Paiement confirmé' : ''}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-extrabold ${amountColor}">
+                                ${pos ? '+' : ''}${(tx.amount || 0).toLocaleString('fr-FR')} F
+                            </p>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${esc(tx.status)}</span>
+                        </div>
                     </div>
-                    <div class="text-right">
-                        <p class="text-xs font-extrabold ${amountColor}">
-                            ${pos ? '+' : ''}${(tx.amount || 0).toLocaleString('fr-FR')} F
+                    ${showShippingPrompt ? `
+                        <p class="text-[11px] font-extrabold text-amber-950 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">
+                            ${esc(SHIPPING_FEE_MESSAGE)}
                         </p>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${esc(tx.status)}</span>
-                    </div>
+                    ` : ''}
                 </div>`;
             }).join('');
         }
