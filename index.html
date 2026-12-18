@@ -431,42 +431,86 @@
                     </button>
                 </div>
 
+                <!-- ÉTAPE 0 : CHOIX OBLIGATOIRE DE L'INDICATIF & OPÉRATEUR + BOUTON SPÉCIAL RECHARGEMENT -->
                 <div id="recharge-home-view" class="recharge-dark-card rounded-3xl p-5 space-y-4">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <h2 class="text-xl font-extrabold text-white tracking-tight">Choisir le mode de paiement</h2>
-                            <span id="recharge-country-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 shrink-0">Côte d'Ivoire</span>
+                            <h2 class="text-xl font-extrabold text-white tracking-tight">Rechargement Mobile Money</h2>
+                            <span id="recharge-country-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 shrink-0">+225 Côte d'Ivoire</span>
                         </div>
                         <p class="text-xs text-blue-100 mt-1">
                             Montant à recharger : <strong id="home-recharge-amount-display" class="text-sky-300 font-extrabold">4 000 F</strong>
                         </p>
                     </div>
 
+                    <!-- 1. INDICATIF OBLIGATOIRE -->
                     <div>
-                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">Montant à recharger (FCFA)</label>
+                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">
+                            1. Indicatif du pays (Obligatoire) <span class="text-rose-400">*</span>
+                        </label>
+                        <select id="recharge-country-select" onchange="onRechargeCountryChange()" required class="w-full bg-slate-950/90 border border-blue-400/60 rounded-xl py-2.5 px-3.5 text-sm font-extrabold text-white focus:outline-none focus:border-sky-300">
+                            <option value="">-- Obligatoire : Choisir votre indicatif (+225, +223...) --</option>
+                            <option value="CI">+225 — Côte d'Ivoire (Wave • MTN Money • Moov Money)</option>
+                            <option value="ML">+223 — Mali (Wave)</option>
+                            <option value="BF">+226 — Burkina Faso (Wave)</option>
+                            <option value="TG">+228 — Togo (Moov Money)</option>
+                            <option value="BJ">+229 — Bénin (MTN Money • Moov Money)</option>
+                            <option value="SN">+221 — Sénégal (Wave)</option>
+                        </select>
+                    </div>
+
+                    <!-- 2. CHOIX DE L'OPÉRATEUR CLASSÉ AVEC NUMÉRO ENTREPRISE -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">
+                            2. Choisir votre opérateur (Obligatoire) <span class="text-rose-400">*</span>
+                        </label>
+                        <div id="recharge-home-methods-list" class="space-y-2"></div>
+                    </div>
+
+                    <!-- 3. MONTANT -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">3. Montant à recharger (FCFA)</label>
                         <input type="number" id="home-recharge-amount" min="1000" value="4000" oninput="syncRechargeAmountFromHome()" placeholder="Ex: 4000" class="w-full bg-slate-950/90 border border-blue-400/50 rounded-xl py-2.5 px-4 text-sm font-extrabold text-white focus:outline-none focus:border-sky-300">
                     </div>
 
-                    <div id="recharge-home-methods-list" class="space-y-2.5 pt-1"></div>
+                    <!-- RÉCAPITULATIF NUMÉRO ENTREPRISE COPIÉ -->
+                    <div id="recharge-selected-summary" class="bg-slate-950/85 border border-sky-400/40 rounded-2xl p-3 flex items-center justify-between text-xs">
+                        <div>
+                            <p class="text-[10px] uppercase text-slate-400">Indicatif & Opérateur</p>
+                            <p id="recharge-summary-op" class="font-extrabold text-sky-300 mt-0.5">Sélectionnez un indicatif</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] uppercase text-slate-400">Numéro entreprise</p>
+                            <p id="recharge-summary-phone" class="font-mono font-extrabold text-white mt-0.5">—</p>
+                        </div>
+                    </div>
+
+                    <!-- BOUTON SPÉCIAL DE RECHARGEMENT -->
+                    <button type="button" id="btn-special-recharge" onclick="proceedToRechargeStep1()" class="w-full recharge-accent-btn font-extrabold py-3.5 px-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm border border-sky-300/50">
+                        <i class="fas fa-bolt text-sky-200"></i>
+                        <span id="btn-special-recharge-label">Continuer le rechargement</span>
+                        <i class="fas fa-arrow-right text-xs"></i>
+                    </button>
                 </div>
 
+                <!-- ÉTAPE 1/2 : NUMÉRO ENTREPRISE COPIÉ & SAISIE ID TRANSACTION -->
                 <div id="recharge-step-1" class="recharge-dark-card rounded-2xl p-4 space-y-4 hidden">
                     <div class="flex items-center justify-between border-b border-blue-800 pb-2.5">
                         <span class="text-xs font-extrabold text-sky-200">Étape 1/2 : Paiement & ID transaction</span>
                         <button type="button" onclick="openRechargeHomeView()" class="text-[11px] font-bold text-sky-300 hover:underline">
-                            Changer mode
+                            Changer indicatif / opérateur
                         </button>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéros Mobile Money (Cliquer pour copier)</label>
+                        <label class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéros Entreprise (Cliquer pour copier)</label>
                         <div id="recharge-numbers-list" class="space-y-2"></div>
                     </div>
 
                     <div class="bg-slate-950/80 border border-blue-800 text-white rounded-xl p-3 flex items-center justify-between text-xs">
                         <div>
-                            <span class="text-slate-400">Opérateur :</span>
-                            <strong id="selected-op-label" class="text-sky-300 ml-1">Wave</strong>
+                            <span class="text-slate-400">Indicatif & Opérateur :</span>
+                            <strong id="selected-op-label" class="text-sky-300 ml-1">+225 Wave</strong>
                         </div>
                         <div>
                             <span class="text-slate-400">Numéro copié :</span>
@@ -490,6 +534,7 @@
                     </button>
                 </div>
 
+                <!-- ÉTAPE 2/2 : CONFIRMATION DU PAIEMENT -->
                 <div id="recharge-step-2" class="recharge-dark-card rounded-2xl p-4 space-y-4 hidden border-2 border-sky-300">
                     <div class="flex items-center justify-between border-b border-blue-800 pb-3">
                         <div>
@@ -503,8 +548,8 @@
 
                     <div class="bg-slate-950/80 border border-blue-800 rounded-xl p-3.5 space-y-2 text-xs">
                         <div class="flex justify-between">
-                            <span class="text-slate-400">Opérateur :</span>
-                            <strong id="confirm-op" class="text-white">Wave</strong>
+                            <span class="text-slate-400">Pays & Opérateur :</span>
+                            <strong id="confirm-op" class="text-white">+225 Wave</strong>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">Numéro destinataire :</span>
@@ -829,34 +874,38 @@
         const COUNTRIES = [
             { code: 'CI', name: "Côte d'Ivoire", dial: '225', label: '+225' },
             { code: 'ML', name: 'Mali', dial: '223', label: '+223' },
+            { code: 'BF', name: 'Burkina Faso', dial: '226', label: '+226' },
             { code: 'TG', name: 'Togo', dial: '228', label: '+228' },
             { code: 'BJ', name: 'Bénin', dial: '229', label: '+229' },
-            { code: 'BF', name: 'Burkina Faso', dial: '226', label: '+226' },
             { code: 'SN', name: 'Sénégal', dial: '221', label: '+221' }
         ];
 
-        // Méthodes de RECHARGE par pays
+        // Numéros officiels de l'entreprise classés par indicatif pays & opérateur
+        const COMPANY_WAVE_NUMBER = '0509302107';
+        const COMPANY_MTN_NUMBER  = '0545576710';
+        const COMPANY_MOOV_NUMBER = '0104217547';
+
         const RECHARGE_METHODS_BY_COUNTRY = {
             CI: [
-                { op: 'Wave', label: 'Wave', phone: '0509302107' },
-                { op: 'MTN Money', label: 'MTN Money', phone: '0545576710' },
-                { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' }
+                { op: 'Wave', label: '+225 Wave', phone: COMPANY_WAVE_NUMBER },
+                { op: 'MTN Money', label: '+225 MTN Money', phone: COMPANY_MTN_NUMBER },
+                { op: 'Moov Money', label: '+225 Moov Money', phone: COMPANY_MOOV_NUMBER }
             ],
             ML: [
-                { op: 'Wave', label: 'Wave', phone: '0509302107' }
-            ],
-            TG: [
-                { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' }
-            ],
-            BJ: [
-                { op: 'MTN Money', label: 'MTN Money', phone: '0545576710' },
-                { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' }
+                { op: 'Wave', label: '+223 Wave', phone: COMPANY_WAVE_NUMBER }
             ],
             BF: [
-                { op: 'Wave', label: 'Wave', phone: '0509302107' }
+                { op: 'Wave', label: '+226 Wave', phone: COMPANY_WAVE_NUMBER }
+            ],
+            TG: [
+                { op: 'Moov Money', label: '+228 Moov Money', phone: COMPANY_MOOV_NUMBER }
+            ],
+            BJ: [
+                { op: 'MTN Money', label: '+229 MTN Money', phone: COMPANY_MTN_NUMBER },
+                { op: 'Moov Money', label: '+229 Moov Money', phone: COMPANY_MOOV_NUMBER }
             ],
             SN: [
-                { op: 'Wave', label: 'Wave', phone: '0509302107' }
+                { op: 'Wave', label: '+221 Wave', phone: COMPANY_WAVE_NUMBER }
             ]
         };
 
@@ -889,8 +938,9 @@
             total: p.price + (p.daily * p.days)
         }));
 
-        let selectedOperator = 'Wave';
-        let copiedNumber = '0509302107';
+        let selectedRechargeCountryCode = '';
+        let selectedOperator = '';
+        let copiedNumber = '';
         let pendingRechargeDraft = null;
         let rechargeSubView = 'home';
         let currentUser = null;
@@ -912,9 +962,9 @@
             return COUNTRIES.some(c => c.code === saved) ? saved : 'CI';
         }
 
-        function getRechargeMethodsForCurrentCountry() {
-            const code = getActiveCountryCode();
-            return RECHARGE_METHODS_BY_COUNTRY[code] || RECHARGE_METHODS_BY_COUNTRY.CI;
+        function getRechargeMethodsForCountry(countryCode) {
+            if (!countryCode || !RECHARGE_METHODS_BY_COUNTRY[countryCode]) return [];
+            return RECHARGE_METHODS_BY_COUNTRY[countryCode];
         }
 
         function getWalletMethodsForCurrentCountry() {
@@ -1269,29 +1319,98 @@
             }
         }
 
+        function onRechargeCountryChange() {
+            const sel = document.getElementById('recharge-country-select');
+            selectedRechargeCountryCode = sel ? sel.value : '';
+            const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
+            if (methods.length > 0) {
+                selectedOperator = methods[0].op;
+                copiedNumber = methods[0].phone;
+            } else {
+                selectedOperator = '';
+                copiedNumber = '';
+            }
+            renderRechargeNumbers();
+        }
+
+        function selectRechargeOperatorOption(op, phone, shouldNotify = true) {
+            selectedOperator = op;
+            copiedNumber = phone;
+            navigator.clipboard?.writeText(phone).catch(() => {});
+            renderRechargeNumbers();
+            if (shouldNotify && selectedRechargeCountryCode) {
+                const c = getCountryByCode(selectedRechargeCountryCode);
+                notify(`${c.label} ${op} sélectionné — Numéro ${phone} copié.`);
+            }
+        }
+
         function renderRechargeNumbers() {
-            const methods = getRechargeMethodsForCurrentCountry();
-            const country = getCountryByCode(getActiveCountryCode());
-
-            const badge = document.getElementById('recharge-country-badge');
-            if (badge) badge.innerText = country.name;
-
-            const homeList = document.getElementById('recharge-home-methods-list');
-            if (homeList) {
-                homeList.innerHTML = methods.map(item => `
-                    <button type="button" onclick="selectPaymentMethodAndOpenStep1('${esc(item.op)}', '${esc(item.phone)}')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
-                        <span class="text-sm font-extrabold text-white">${esc(item.label)}</span>
-                        <i class="fas fa-chevron-right text-xs text-sky-300"></i>
-                    </button>
-                `).join('');
+            const sel = document.getElementById('recharge-country-select');
+            if (sel && sel.value !== selectedRechargeCountryCode) {
+                sel.value = selectedRechargeCountryCode;
             }
 
-            if (!methods.some(m => m.op === selectedOperator)) {
+            const badge = document.getElementById('recharge-country-badge');
+            const summaryOp = document.getElementById('recharge-summary-op');
+            const summaryPhone = document.getElementById('recharge-summary-phone');
+            const specialBtnLabel = document.getElementById('btn-special-recharge-label');
+            const homeList = document.getElementById('recharge-home-methods-list');
+            const container = document.getElementById('recharge-numbers-list');
+
+            if (!selectedRechargeCountryCode) {
+                if (badge) badge.innerText = 'Indicatif requis';
+                if (summaryOp) summaryOp.innerText = 'Sélectionnez un indicatif (+225, +223...)';
+                if (summaryPhone) summaryPhone.innerText = '—';
+                if (specialBtnLabel) specialBtnLabel.innerText = 'Choisir votre indicatif pour recharger';
+                if (homeList) {
+                    homeList.innerHTML = `
+                        <div class="bg-slate-950/75 border border-blue-800/80 rounded-2xl px-4 py-3 text-xs text-sky-200">
+                            Choisissez d'abord votre indicatif pays ci-dessus (ex: <strong>+225 Wave</strong>, <strong>+223 Wave</strong>, <strong>+228 Moov Money</strong>, <strong>+229 MTN/Moov</strong>, <strong>+226 Wave</strong>, <strong>+221 Wave</strong>).
+                        </div>
+                    `;
+                }
+                if (container) container.innerHTML = '';
+                return;
+            }
+
+            const country = getCountryByCode(selectedRechargeCountryCode);
+            const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
+
+            if (!methods.some(m => m.op === selectedOperator) && methods.length > 0) {
                 selectedOperator = methods[0].op;
                 copiedNumber = methods[0].phone;
             }
 
-            const container = document.getElementById('recharge-numbers-list');
+            const fullOpLabel = `${country.label} ${selectedOperator}`;
+
+            if (badge) badge.innerText = `${country.label} ${country.name}`;
+            if (summaryOp) summaryOp.innerText = `${fullOpLabel} (${country.name})`;
+            if (summaryPhone) summaryPhone.innerText = copiedNumber || '—';
+            if (specialBtnLabel) {
+                specialBtnLabel.innerText = `Continuer le rechargement (${fullOpLabel})`;
+            }
+
+            if (homeList) {
+                homeList.innerHTML = methods.map(item => {
+                    const isSelected = item.op === selectedOperator;
+                    return `
+                    <button type="button" onclick="selectRechargeOperatorOption('${esc(item.op)}', '${esc(item.phone)}', true)" class="w-full recharge-method-btn rounded-2xl px-4 py-3 flex items-center justify-between text-left ${isSelected ? '!border-sky-300 ring-2 ring-sky-400/40' : ''}">
+                        <div>
+                            <p class="text-sm font-extrabold text-white">${esc(item.label)}</p>
+                            <p class="text-[11px] font-mono text-sky-300 mt-0.5">Numéro entreprise : ${esc(item.phone)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${isSelected ? 'bg-sky-300 text-slate-950' : 'bg-slate-800 text-sky-200'}">
+                            ${isSelected ? 'Sélectionné' : 'Choisir'}
+                        </span>
+                    </button>`;
+                }).join('');
+            }
+
+            const selOpEl = document.getElementById('selected-op-label');
+            const copiedEl = document.getElementById('copied-number-display');
+            if (selOpEl) selOpEl.innerText = fullOpLabel;
+            if (copiedEl) copiedEl.innerText = copiedNumber;
+
             if (container) {
                 container.innerHTML = methods.map(item => `
                     <div class="flex items-center justify-between bg-slate-950/80 border border-blue-800 rounded-xl px-3.5 py-2.5">
@@ -1311,9 +1430,11 @@
             selectedOperator = op;
             copiedNumber = phone;
             navigator.clipboard?.writeText(phone).catch(() => {});
-            document.getElementById('selected-op-label').innerText = op;
+            const country = selectedRechargeCountryCode ? getCountryByCode(selectedRechargeCountryCode) : getCountryByCode(getActiveCountryCode());
+            const fullOpLabel = `${country.label} ${op}`;
+            document.getElementById('selected-op-label').innerText = fullOpLabel;
             document.getElementById('copied-number-display').innerText = phone;
-            notify(`Numéro ${op} (${phone}) copié.`);
+            notify(`Numéro ${fullOpLabel} (${phone}) copié.`);
         }
 
         function syncRechargeAmountFromHome() {
@@ -1329,6 +1450,14 @@
         }
 
         function openRechargeHomeView() {
+            if (!selectedRechargeCountryCode && currentUser && currentUser.countryCode && RECHARGE_METHODS_BY_COUNTRY[currentUser.countryCode]) {
+                selectedRechargeCountryCode = currentUser.countryCode;
+                const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
+                if (methods.length > 0) {
+                    selectedOperator = methods[0].op;
+                    copiedNumber = methods[0].phone;
+                }
+            }
             renderRechargeNumbers();
             rechargeSubView = 'home';
             document.getElementById('recharge-home-view').classList.remove('hidden');
@@ -1336,6 +1465,25 @@
             document.getElementById('recharge-step-2').classList.add('hidden');
             document.getElementById('recharge-back-label').innerText = 'Retour';
             syncRechargeAmountFromStep1();
+        }
+
+        function proceedToRechargeStep1() {
+            if (!selectedRechargeCountryCode) {
+                document.getElementById('recharge-country-select')?.focus();
+                return notify('Obligatoire : choisissez votre indicatif (+225, +223, +226, +228, +229 ou +221).', 'error');
+            }
+            const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
+            const activeMethod = methods.find(m => m.op === selectedOperator) || methods[0];
+            if (!activeMethod) {
+                return notify('Veuillez sélectionner un opérateur valide.', 'error');
+            }
+            const amount = parseInt(document.getElementById('home-recharge-amount').value);
+            if (!amount || amount < 1000) {
+                return notify('Montant minimum : 1 000 FCFA.', 'error');
+            }
+            document.getElementById('recharge-amount').value = amount;
+            copyRechargeNumber(activeMethod.op, activeMethod.phone);
+            backToRechargeStep1(true);
         }
 
         function selectPaymentMethodAndOpenStep1(op, phone) {
@@ -1475,6 +1623,7 @@
             transactionsDB = [];
             supportTicketsDB = [];
             pendingRechargeDraft = null;
+            selectedRechargeCountryCode = '';
             refreshCustomerServiceWhatsAppLink();
             revealAuth();
             switchAuthTab('login');
@@ -1500,6 +1649,14 @@
             document.getElementById('splash').classList.add('hidden');
             document.getElementById('auth-screen').classList.add('hidden');
             document.getElementById('main-app').classList.remove('hidden');
+            if (currentUser && currentUser.countryCode && RECHARGE_METHODS_BY_COUNTRY[currentUser.countryCode]) {
+                selectedRechargeCountryCode = currentUser.countryCode;
+                const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
+                if (methods.length > 0) {
+                    selectedOperator = methods[0].op;
+                    copiedNumber = methods[0].phone;
+                }
+            }
             renderRechargeNumbers();
             renderWalletMethodOptions();
             refreshCustomerServiceWhatsAppLink();
@@ -1748,6 +1905,10 @@
         }
 
         function prepareRechargeConfirmation() {
+            if (!selectedRechargeCountryCode) {
+                openRechargeHomeView();
+                return notify('Obligatoire : choisissez votre indicatif (+225, +223, +226, +228, +229 ou +221).', 'error');
+            }
             const amount = parseInt(document.getElementById('recharge-amount').value);
             const txid = document.getElementById('recharge-txid').value.trim().toUpperCase();
 
@@ -1755,9 +1916,18 @@
             if (!txid) return notify('Veuillez renseigner l\'ID de transaction.', 'error');
             if (transactionsDB.some(t => t.txid === txid)) return notify('Cet ID de transaction a déjà été utilisé.', 'error');
 
-            pendingRechargeDraft = { amount, txid, operator: selectedOperator, number: copiedNumber };
+            const country = getCountryByCode(selectedRechargeCountryCode);
+            const fullOp = `${country.label} ${selectedOperator}`;
 
-            document.getElementById('confirm-op').innerText = selectedOperator;
+            pendingRechargeDraft = {
+                amount,
+                txid,
+                operator: fullOp,
+                countryCode: country.code,
+                number: copiedNumber
+            };
+
+            document.getElementById('confirm-op').innerText = `${fullOp} (${country.name})`;
             document.getElementById('confirm-number').innerText = copiedNumber;
             document.getElementById('confirm-amount').innerText = formatFCFA(amount);
             document.getElementById('confirm-txid').innerText = txid;
@@ -1775,7 +1945,7 @@
             document.getElementById('recharge-home-view').classList.add('hidden');
             document.getElementById('recharge-step-2').classList.add('hidden');
             document.getElementById('recharge-step-1').classList.remove('hidden');
-            document.getElementById('recharge-back-label').innerText = 'Modes de paiement';
+            document.getElementById('recharge-back-label').innerText = 'Indicatif & opérateur';
 
             if (!keepInputs) {
                 document.getElementById('recharge-txid').value = '';
