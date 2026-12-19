@@ -67,21 +67,6 @@
             background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
         }
 
-        /* PLAN PROFESSIONNEL - BLEU NUIT / OR */
-        .pro-plans-banner-card {
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
-            border: 1px solid #fbbf24;
-            color: #ffffff;
-            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.22);
-        }
-        .pro-plans-btn {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #0f172a;
-        }
-        .pro-plans-btn:hover {
-            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-        }
-
         /* PLANS ACTIFS - AMBRE / ORANGE */
         .packs-banner-card {
             background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
@@ -171,7 +156,7 @@
                 <i class="fas fa-landmark text-sky-300 text-2xl"></i>
             </div>
             <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Avenir <span class="text-indigo-600">Capital</span></h1>
-            <p class="text-slate-500 text-sm mt-1.5">Investissement (4j, 8j & 10j Pro), parrainage 250 F, recharges & retraits</p>
+            <p class="text-slate-500 text-sm mt-1.5">Investissement (4j & 8j), parrainage 250 F, recharges & retraits</p>
         </div>
 
         <div class="real-card rounded-3xl p-6">
@@ -342,7 +327,7 @@
                             <i class="fas fa-chart-line"></i>
                         </div>
                         <p class="text-sm font-extrabold text-slate-900">Investissement</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">12 plans + 7 plans Pro (10j)</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">12 plans (cycles 4j & 8j)</p>
                     </button>
 
                     <button onclick="navigateTo('packs')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-amber-600 hover:border-amber-500 transition">
@@ -387,12 +372,12 @@
                 </div>
             </section>
 
-            <!-- PAGE 2 : INVESTISSEMENT (12 PLANS EN HAUT + ESPACE + 7 PLANS PROFESSIONNELS EN BAS) -->
+            <!-- PAGE 2 : INVESTISSEMENT (VIOLET) -->
             <section id="page-plans" class="hidden space-y-4">
                 <div class="plans-banner-card rounded-2xl p-4 flex justify-between items-center">
                     <div>
                         <h2 class="text-xl font-extrabold text-white">Plans d'Investissement</h2>
-                        <p class="text-xs text-violet-100 mt-1">12 plans standards (cycles 4j & 8j) • Cycle 24h/24.</p>
+                        <p class="text-xs text-violet-100 mt-1">12 plans disponibles • Cycle 24h/24 (4j & 8j).</p>
                     </div>
                     <span class="text-[11px] font-extrabold text-violet-950 bg-violet-200 px-2.5 py-1 rounded-full shrink-0">4j & 8j</span>
                 </div>
@@ -407,22 +392,7 @@
                     </button>
                 </div>
 
-                <!-- 12 PLANS D'INVESTISSEMENT (EN HAUT) -->
                 <div id="plans-list" class="space-y-2.5"></div>
-
-                <!-- ESPACE SÉPARATEUR & SECTION PLAN PROFESSIONNEL (7 PLANS EN BAS) -->
-                <div class="pt-6 mt-6 border-t-2 border-dashed border-amber-300 space-y-4">
-                    <div class="pro-plans-banner-card rounded-2xl p-4 flex justify-between items-center">
-                        <div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Nouvelle Gamme</span>
-                            <h3 class="text-xl font-extrabold text-white mt-1.5">Plan professionnel</h3>
-                            <p class="text-xs text-sky-100 mt-0.5">7 plans professionnels • Durée : 10 jours • Cycle 24h/24.</p>
-                        </div>
-                        <span class="text-[11px] font-extrabold text-slate-950 bg-amber-300 px-2.5 py-1 rounded-full shrink-0">10 jours</span>
-                    </div>
-
-                    <div id="pro-plans-list" class="space-y-2.5"></div>
-                </div>
             </section>
 
             <!-- PAGE 3 : PLANS ACTIFS (AMBRE / ORANGE) -->
@@ -461,89 +431,71 @@
                     </button>
                 </div>
 
-                <!-- ÉTAPE 0 : CHOIX OBLIGATOIRE DE L'INDICATIF & OPÉRATEUR + BOUTON SPÉCIAL RECHARGEMENT -->
                 <div id="recharge-home-view" class="recharge-dark-card rounded-3xl p-5 space-y-4">
                     <div>
-                        <div class="flex items-center justify-between gap-2">
-                            <h2 class="text-xl font-extrabold text-white tracking-tight">Rechargement Mobile Money</h2>
-                            <span id="recharge-country-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 border border-sky-300/40 shrink-0">+225 Côte d'Ivoire</span>
-                        </div>
+                        <h2 class="text-xl font-extrabold text-white tracking-tight">Choisir le mode de paiement</h2>
                         <p class="text-xs text-blue-100 mt-1">
                             Montant à recharger : <strong id="home-recharge-amount-display" class="text-sky-300 font-extrabold">4 000 F</strong>
                         </p>
                     </div>
 
-                    <!-- 1. INDICATIF OBLIGATOIRE -->
                     <div>
-                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">
-                            1. Indicatif du pays (Obligatoire) <span class="text-rose-400">*</span>
-                        </label>
-                        <select id="recharge-country-select" onchange="onRechargeCountryChange()" required class="w-full bg-slate-950/90 border border-blue-400/60 rounded-xl py-2.5 px-3.5 text-sm font-extrabold text-white focus:outline-none focus:border-sky-300">
-                            <option value="">-- Obligatoire : Choisir votre indicatif (+225, +223...) --</option>
-                            <option value="CI">+225 — Côte d'Ivoire (Wave • MTN Money • Moov Money)</option>
-                            <option value="ML">+223 — Mali (Wave)</option>
-                            <option value="BF">+226 — Burkina Faso (Wave)</option>
-                            <option value="TG">+228 — Togo (Moov Money)</option>
-                            <option value="BJ">+229 — Bénin (MTN Money • Moov Money)</option>
-                            <option value="SN">+221 — Sénégal (Wave)</option>
-                        </select>
-                    </div>
-
-                    <!-- 2. CHOIX DE L'OPÉRATEUR CLASSÉ AVEC NUMÉRO ENTREPRISE -->
-                    <div>
-                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">
-                            2. Choisir votre opérateur (Obligatoire) <span class="text-rose-400">*</span>
-                        </label>
-                        <div id="recharge-home-methods-list" class="space-y-2"></div>
-                    </div>
-
-                    <!-- 3. MONTANT -->
-                    <div>
-                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">3. Montant à recharger (FCFA)</label>
+                        <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">Montant à recharger (FCFA)</label>
                         <input type="number" id="home-recharge-amount" min="1000" value="4000" oninput="syncRechargeAmountFromHome()" placeholder="Ex: 4000" class="w-full bg-slate-950/90 border border-blue-400/50 rounded-xl py-2.5 px-4 text-sm font-extrabold text-white focus:outline-none focus:border-sky-300">
                     </div>
 
-                    <!-- RÉCAPITULATIF NUMÉRO ENTREPRISE COPIÉ -->
-                    <div id="recharge-selected-summary" class="bg-slate-950/85 border border-sky-400/40 rounded-2xl p-3 flex items-center justify-between text-xs">
-                        <div>
-                            <p class="text-[10px] uppercase text-slate-400">Indicatif & Opérateur</p>
-                            <p id="recharge-summary-op" class="font-extrabold text-sky-300 mt-0.5">Sélectionnez un indicatif</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-[10px] uppercase text-slate-400">Numéro entreprise</p>
-                            <p id="recharge-summary-phone" class="font-mono font-extrabold text-white mt-0.5">—</p>
-                        </div>
-                    </div>
+                    <div class="space-y-2.5 pt-1">
+                        <!-- Paiement en ligne Jeko -->
+                        <a href="https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea" target="_blank" rel="noopener noreferrer" onclick="selectJekoPayment()" class="w-full rounded-2xl px-4 py-3.5 flex items-center justify-between text-left bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-300/70 shadow-md transition">
+                            <div>
+                                <span class="text-sm font-extrabold text-white block">Payer en ligne via Jeko</span>
+                                <span class="text-[11px] text-emerald-100">Veuillez payer pour Avenir en cliquant sur le lien Jeko</span>
+                            </div>
+                            <i class="fas fa-arrow-up-right-from-square text-xs text-white"></i>
+                        </a>
 
-                    <!-- BOUTON SPÉCIAL DE RECHARGEMENT -->
-                    <button type="button" id="btn-special-recharge" onclick="proceedToRechargeStep1()" class="w-full recharge-accent-btn font-extrabold py-3.5 px-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm border border-sky-300/50">
-                        <i class="fas fa-bolt text-sky-200"></i>
-                        <span id="btn-special-recharge-label">Continuer le rechargement</span>
-                        <i class="fas fa-arrow-right text-xs"></i>
-                    </button>
+                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('Wave', '0509302107')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+                            <span class="text-sm font-extrabold text-white">Wave</span>
+                            <i class="fas fa-chevron-right text-xs text-sky-300"></i>
+                        </button>
+
+                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('MTN Money', '0545576710')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+                            <span class="text-sm font-extrabold text-white">MTN Money</span>
+                            <i class="fas fa-chevron-right text-xs text-sky-300"></i>
+                        </button>
+
+                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('Moov Money', '0104217547')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+                            <span class="text-sm font-extrabold text-white">Moov Money</span>
+                            <i class="fas fa-chevron-right text-xs text-sky-300"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- ÉTAPE 1/2 : NUMÉRO ENTREPRISE COPIÉ & SAISIE ID TRANSACTION -->
                 <div id="recharge-step-1" class="recharge-dark-card rounded-2xl p-4 space-y-4 hidden">
                     <div class="flex items-center justify-between border-b border-blue-800 pb-2.5">
                         <span class="text-xs font-extrabold text-sky-200">Étape 1/2 : Paiement & ID transaction</span>
                         <button type="button" onclick="openRechargeHomeView()" class="text-[11px] font-bold text-sky-300 hover:underline">
-                            Changer indicatif / opérateur
+                            Changer mode
                         </button>
                     </div>
 
+                    <a href="https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea" target="_blank" rel="noopener noreferrer" onclick="selectJekoPayment()" class="w-full rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-300/60 text-white text-xs font-extrabold transition">
+                        <span><i class="fas fa-link mr-1.5"></i>Payer pour Avenir sur Jeko</span>
+                        <i class="fas fa-external-link-alt text-[11px]"></i>
+                    </a>
+
                     <div>
-                        <label class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéros Entreprise (Cliquer pour copier)</label>
+                        <label class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéros Mobile Money (Cliquer pour copier)</label>
                         <div id="recharge-numbers-list" class="space-y-2"></div>
                     </div>
 
                     <div class="bg-slate-950/80 border border-blue-800 text-white rounded-xl p-3 flex items-center justify-between text-xs">
                         <div>
-                            <span class="text-slate-400">Indicatif & Opérateur :</span>
-                            <strong id="selected-op-label" class="text-sky-300 ml-1">+225 Wave</strong>
+                            <span class="text-slate-400">Opérateur :</span>
+                            <strong id="selected-op-label" class="text-sky-300 ml-1">Wave</strong>
                         </div>
                         <div>
-                            <span class="text-slate-400">Numéro copié :</span>
+                            <span class="text-slate-400">Numéro / Lien :</span>
                             <strong id="copied-number-display" class="font-mono text-sky-200 ml-1">0509302107</strong>
                         </div>
                     </div>
@@ -564,7 +516,6 @@
                     </button>
                 </div>
 
-                <!-- ÉTAPE 2/2 : CONFIRMATION DU PAIEMENT -->
                 <div id="recharge-step-2" class="recharge-dark-card rounded-2xl p-4 space-y-4 hidden border-2 border-sky-300">
                     <div class="flex items-center justify-between border-b border-blue-800 pb-3">
                         <div>
@@ -578,11 +529,11 @@
 
                     <div class="bg-slate-950/80 border border-blue-800 rounded-xl p-3.5 space-y-2 text-xs">
                         <div class="flex justify-between">
-                            <span class="text-slate-400">Pays & Opérateur :</span>
-                            <strong id="confirm-op" class="text-white">+225 Wave</strong>
+                            <span class="text-slate-400">Opérateur :</span>
+                            <strong id="confirm-op" class="text-white">Wave</strong>
                         </div>
                         <div class="flex justify-between">
-                            <span class="text-slate-400">Numéro destinataire :</span>
+                            <span class="text-slate-400">Numéro / Canal :</span>
                             <strong id="confirm-number" class="font-mono text-sky-300">0509302107</strong>
                         </div>
                         <div class="flex justify-between">
@@ -758,14 +709,14 @@
                     <div id="team-members-list" class="space-y-2"></div>
                 </div>
 
-                <!-- PORTEFEUILLE — COMPTE LIÉ SELON PAYS -->
+                <!-- PORTEFEUILLE — COMPTE LIÉ AVEC MÉTHODE WAVE / MTN MONEY / MOOV MONEY -->
                 <div class="wallet-rose-card rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <div class="w-8 h-8 rounded-xl wallet-rose-btn flex items-center justify-center shadow-xs">
                                 <i class="fas fa-wallet text-xs"></i>
                             </div>
-                            <h3 class="text-sm font-extrabold text-slate-900">Lier votre portefeuille</h3>
+                            <h3 class="text-sm font-extrabold text-slate-900">Portefeuille — Compte Lié</h3>
                         </div>
                         <span id="account-link-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-pink-900 border border-pink-400">Non lié</span>
                     </div>
@@ -776,9 +727,23 @@
 
                     <div id="wallet-link-form" class="space-y-2.5 pt-1">
                         <div>
-                            <label class="block text-[11px] font-extrabold text-pink-950 uppercase mb-1.5">Méthode de paiement du portefeuille (<span id="wallet-country-label">Côte d'Ivoire</span>)</label>
-                            <div class="grid grid-cols-2 gap-2" id="wallet-method-buttons"></div>
-                            <select id="wallet-method" onchange="syncWalletMethodButtons()" class="w-full mt-2 bg-white border border-pink-400 rounded-xl py-2 px-3 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-pink-700"></select>
+                            <label class="block text-[11px] font-extrabold text-pink-950 uppercase mb-1.5">Méthode de paiement du portefeuille</label>
+                            <div class="grid grid-cols-3 gap-2" id="wallet-method-buttons">
+                                <button type="button" data-wallet-method="Wave" onclick="selectWalletMethod('Wave')" class="wallet-method-chip py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-pink-600 text-white border-pink-700 shadow-xs">
+                                    Wave
+                                </button>
+                                <button type="button" data-wallet-method="MTN Money" onclick="selectWalletMethod('MTN Money')" class="wallet-method-chip py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-white text-pink-950 border-pink-300 hover:border-pink-500">
+                                    MTN Money
+                                </button>
+                                <button type="button" data-wallet-method="Moov Money" onclick="selectWalletMethod('Moov Money')" class="wallet-method-chip py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-white text-pink-950 border-pink-300 hover:border-pink-500">
+                                    Moov Money
+                                </button>
+                            </div>
+                            <select id="wallet-method" onchange="syncWalletMethodButtons()" class="w-full mt-2 bg-white border border-pink-400 rounded-xl py-2 px-3 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-pink-700">
+                                <option value="Wave">Wave</option>
+                                <option value="MTN Money">MTN Money</option>
+                                <option value="Moov Money">Moov Money</option>
+                            </select>
                         </div>
 
                         <input type="text" id="wallet-username" placeholder="Nom d'utilisateur (ex: JeanKouassi)" class="w-full bg-white border border-pink-400 rounded-xl py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-pink-700">
@@ -786,7 +751,7 @@
                         <input type="password" id="wallet-pin" maxlength="6" minlength="6" pattern="\d{6}" inputmode="numeric" placeholder="Mot de passe du portefeuille 6 chiffres (ex: 123456)" class="w-full bg-white border border-pink-400 rounded-xl py-2 px-3 text-xs font-mono tracking-widest text-slate-900 focus:outline-none focus:border-pink-700">
                         <button type="button" id="btn-lier-mon-compte" onclick="linkWalletAccount()" class="w-full wallet-rose-btn font-extrabold py-2.5 rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-2">
                             <i class="fas fa-link"></i>
-                            <span id="btn-lier-mon-compte-label">Lier votre portefeuille (Wave)</span>
+                            <span id="btn-lier-mon-compte-label">Lier mon compte portefeuille (Wave)</span>
                         </button>
                     </div>
                 </div>
@@ -867,7 +832,7 @@
                     <select id="cs-topic" class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-indigo-600">
                         <option value="Recharge / Confirmation paiement">Recharge / Confirmation paiement</option>
                         <option value="Retrait en attente">Retrait en attente</option>
-                        <option value="Plans d'investissement (4j, 8j & 10j)">Plans d'investissement (4j, 8j & 10j)</option>
+                        <option value="Plans d'investissement (4j & 8j)">Plans d'investissement (4j & 8j)</option>
                         <option value="Parrainage / Bonus 250 FCFA">Parrainage / Bonus 250 FCFA</option>
                         <option value="Autre question">Autre question</option>
                     </select>
@@ -892,6 +857,7 @@
         const REFERRAL_BONUS = 250;
         const REFERRAL_BASE_URL = 'https://avenircapitalavenir-commits.github.io/avenir-capital-68/';
         const CS_WHATSAPP_URL = 'https://wa.me/message/MADIVW3PNLKRL1';
+        const JEKO_PAYMENT_URL = 'https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea';
         const TEST_MODE = false;
 
         const LOAN_REQUIRED_INVESTMENT = 25000;
@@ -903,53 +869,13 @@
 
         const COUNTRIES = [
             { code: 'CI', name: "Côte d'Ivoire", dial: '225', label: '+225' },
-            { code: 'ML', name: 'Mali', dial: '223', label: '+223' },
-            { code: 'BF', name: 'Burkina Faso', dial: '226', label: '+226' },
             { code: 'TG', name: 'Togo', dial: '228', label: '+228' },
             { code: 'BJ', name: 'Bénin', dial: '229', label: '+229' },
+            { code: 'ML', name: 'Mali', dial: '223', label: '+223' },
+            { code: 'BF', name: 'Burkina Faso', dial: '226', label: '+226' },
             { code: 'SN', name: 'Sénégal', dial: '221', label: '+221' }
         ];
 
-        // Numéros officiels de l'entreprise classés par indicatif pays & opérateur
-        const COMPANY_WAVE_NUMBER = '0509302107';
-        const COMPANY_MTN_NUMBER  = '0545576710';
-        const COMPANY_MOOV_NUMBER = '0104217547';
-
-        const RECHARGE_METHODS_BY_COUNTRY = {
-            CI: [
-                { op: 'Wave', label: '+225 Wave', phone: COMPANY_WAVE_NUMBER },
-                { op: 'MTN Money', label: '+225 MTN Money', phone: COMPANY_MTN_NUMBER },
-                { op: 'Moov Money', label: '+225 Moov Money', phone: COMPANY_MOOV_NUMBER }
-            ],
-            ML: [
-                { op: 'Wave', label: '+223 Wave', phone: COMPANY_WAVE_NUMBER }
-            ],
-            BF: [
-                { op: 'Wave', label: '+226 Wave', phone: COMPANY_WAVE_NUMBER }
-            ],
-            TG: [
-                { op: 'Moov Money', label: '+228 Moov Money', phone: COMPANY_MOOV_NUMBER }
-            ],
-            BJ: [
-                { op: 'MTN Money', label: '+229 MTN Money', phone: COMPANY_MTN_NUMBER },
-                { op: 'Moov Money', label: '+229 Moov Money', phone: COMPANY_MOOV_NUMBER }
-            ],
-            SN: [
-                { op: 'Wave', label: '+221 Wave', phone: COMPANY_WAVE_NUMBER }
-            ]
-        };
-
-        // Méthodes pour LIER VOTRE PORTEFEUILLE par pays
-        const WALLET_METHODS_BY_COUNTRY = {
-            CI: ['Wave'],
-            ML: ['Wave'],
-            BF: ['Wave'],
-            TG: ['Moov Money'],
-            BJ: ['MTN Money', 'Moov Money'],
-            SN: ['Wave']
-        };
-
-        // 12 PLANS D'INVESTISSEMENT (EN HAUT)
         const INVESTMENT_PLANS_12 = [
             { id: 'plan-1', name: '🌱 Plan 1 — Découverte', price: 3000, daily: 120, days: 8 },
             { id: 'plan-flash-4k', name: '⚡ Plan Express 4K (4j)', price: 4000, daily: 200, days: 4 },
@@ -969,26 +895,14 @@
             total: p.price + (p.daily * p.days)
         }));
 
-        // 7 PLANS PROFESSIONNELS (EN BAS - DURÉE 10 JOURS)
-        const PROFESSIONAL_PLANS_7 = [
-            { id: 'pro-plan-1', name: '🏅 Plan Pro 1 — 10 000 F (10j)', price: 10000, daily: 1500, days: 10 },
-            { id: 'pro-plan-2', name: '🏅 Plan Pro 2 — 15 000 F (10j)', price: 15000, daily: 3000, days: 10 },
-            { id: 'pro-plan-3', name: '🏅 Plan Pro 3 — 20 000 F (10j)', price: 20000, daily: 4000, days: 10 },
-            { id: 'pro-plan-4', name: '🏅 Plan Pro 4 — 30 000 F (10j)', price: 30000, daily: 5000, days: 10 },
-            { id: 'pro-plan-5', name: '🏅 Plan Pro 5 — 50 000 F (10j)', price: 50000, daily: 6000, days: 10 },
-            { id: 'pro-plan-6', name: '🏅 Plan Pro 6 — 60 000 F (10j)', price: 60000, daily: 8000, days: 10 },
-            { id: 'pro-plan-7', name: '🏅 Plan Pro 7 — 100 000 F (10j)', price: 100000, daily: 9500, days: 10 }
-        ].map(p => ({
-            ...p,
-            profit: p.daily * p.days,
-            total: p.price + (p.daily * p.days)
-        }));
+        const RECHARGE_NUMBERS = [
+            { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' },
+            { op: 'Wave', label: 'Wave', phone: '0509302107' },
+            { op: 'MTN Money', label: 'MTN Money', phone: '0545576710' }
+        ];
 
-        const ALL_INVESTMENT_PLANS = [...INVESTMENT_PLANS_12, ...PROFESSIONAL_PLANS_7];
-
-        let selectedRechargeCountryCode = '';
-        let selectedOperator = '';
-        let copiedNumber = '';
+        let selectedOperator = 'Wave';
+        let copiedNumber = '0509302107';
         let pendingRechargeDraft = null;
         let rechargeSubView = 'home';
         let currentUser = null;
@@ -1002,22 +916,6 @@
 
         function getCountryByCode(code) {
             return COUNTRIES.find(c => c.code === code) || COUNTRIES[0];
-        }
-
-        function getActiveCountryCode() {
-            if (currentUser && currentUser.countryCode) return currentUser.countryCode;
-            const saved = localStorage.getItem('avenir_v6_last_country');
-            return COUNTRIES.some(c => c.code === saved) ? saved : 'CI';
-        }
-
-        function getRechargeMethodsForCountry(countryCode) {
-            if (!countryCode || !RECHARGE_METHODS_BY_COUNTRY[countryCode]) return [];
-            return RECHARGE_METHODS_BY_COUNTRY[countryCode];
-        }
-
-        function getWalletMethodsForCurrentCountry() {
-            const code = getActiveCountryCode();
-            return WALLET_METHODS_BY_COUNTRY[code] || WALLET_METHODS_BY_COUNTRY.CI;
         }
 
         function initCountrySelectors() {
@@ -1073,39 +971,6 @@
             linkEl.href = CS_WHATSAPP_URL;
         }
 
-        function renderWalletMethodOptions() {
-            const country = getCountryByCode(getActiveCountryCode());
-            const methods = getWalletMethodsForCurrentCountry();
-
-            const countryLabel = document.getElementById('wallet-country-label');
-            if (countryLabel) countryLabel.innerText = country.name;
-
-            const btnContainer = document.getElementById('wallet-method-buttons');
-            const sel = document.getElementById('wallet-method');
-            if (!btnContainer || !sel) return;
-
-            const previousVal = sel.value;
-            const linkedMethod = currentUser && currentUser.wallet && methods.includes(currentUser.wallet.method)
-                ? currentUser.wallet.method
-                : null;
-            const chosenMethod = linkedMethod || (methods.includes(previousVal) ? previousVal : methods[0]);
-
-            btnContainer.className = methods.length === 1
-                ? 'grid grid-cols-1 gap-2'
-                : (methods.length === 2 ? 'grid grid-cols-2 gap-2' : 'grid grid-cols-3 gap-2');
-
-            btnContainer.innerHTML = methods.map(m => `
-                <button type="button" data-wallet-method="${esc(m)}" onclick="selectWalletMethod('${esc(m)}')" class="wallet-method-chip py-2 px-2 rounded-xl text-xs font-extrabold border transition">
-                    ${esc(m)}
-                </button>
-            `).join('');
-
-            sel.innerHTML = methods.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
-            sel.value = chosenMethod;
-
-            syncWalletMethodButtons();
-        }
-
         function selectWalletMethod(method) {
             const sel = document.getElementById('wallet-method');
             if (sel) sel.value = method;
@@ -1114,11 +979,8 @@
         }
 
         function syncWalletMethodButtons() {
-            const methods = getWalletMethodsForCurrentCountry();
             const sel = document.getElementById('wallet-method');
-            const currentMethod = (sel && methods.includes(sel.value)) ? sel.value : methods[0];
-            if (sel && sel.value !== currentMethod) sel.value = currentMethod;
-
+            const currentMethod = sel ? sel.value : 'Wave';
             document.querySelectorAll('.wallet-method-chip').forEach(btn => {
                 const active = btn.getAttribute('data-wallet-method') === currentMethod;
                 btn.className = active
@@ -1127,13 +989,13 @@
             });
             const btnLabel = document.getElementById('btn-lier-mon-compte-label');
             if (btnLabel) {
-                btnLabel.innerText = `Lier votre portefeuille (${currentMethod})`;
+                btnLabel.innerText = `Lier mon compte portefeuille (${currentMethod})`;
             }
         }
 
         window.onload = () => {
             initCountrySelectors();
-            renderWalletMethodOptions();
+            syncWalletMethodButtons();
             renderRechargeNumbers();
             renderPlans();
             syncRechargeAmountFromHome();
@@ -1179,13 +1041,10 @@
         }
 
         function normalizeUser(user) {
-            const cCode = user.countryCode || 'CI';
-            const allowedWalletMethods = WALLET_METHODS_BY_COUNTRY[cCode] || WALLET_METHODS_BY_COUNTRY.CI;
-            const defaultWalletMethod = allowedWalletMethods[0];
             return {
                 ...user,
-                countryCode: cCode,
-                countryName: user.countryName || getCountryByCode(cCode).name,
+                countryCode: user.countryCode || 'CI',
+                countryName: user.countryName || "Côte d'Ivoire",
                 registeredAt: user.registeredAt || todayFR(),
                 balance: user.balance || 0,
                 revenueTotal: user.revenueTotal || 0,
@@ -1201,7 +1060,7 @@
                     earnedSoFar: p.earnedSoFar || 0,
                     capitalReturned: Boolean(p.capitalReturned)
                 })),
-                wallet: user.wallet ? { ...user.wallet, method: user.wallet.method || defaultWalletMethod } : null,
+                wallet: user.wallet ? { ...user.wallet, method: user.wallet.method || 'Wave' } : null,
                 referralCode: user.referralCode || ('AVN-' + String(user.phone || '000000').slice(-6).padStart(6, '0')),
                 team: user.team || []
             };
@@ -1367,122 +1226,43 @@
             }
         }
 
-        function onRechargeCountryChange() {
-            const sel = document.getElementById('recharge-country-select');
-            selectedRechargeCountryCode = sel ? sel.value : '';
-            const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
-            if (methods.length > 0) {
-                selectedOperator = methods[0].op;
-                copiedNumber = methods[0].phone;
-            } else {
-                selectedOperator = '';
-                copiedNumber = '';
-            }
-            renderRechargeNumbers();
-        }
-
-        function selectRechargeOperatorOption(op, phone, shouldNotify = true) {
-            selectedOperator = op;
-            copiedNumber = phone;
-            navigator.clipboard?.writeText(phone).catch(() => {});
-            renderRechargeNumbers();
-            if (shouldNotify && selectedRechargeCountryCode) {
-                const c = getCountryByCode(selectedRechargeCountryCode);
-                notify(`${c.label} ${op} sélectionné — Numéro ${phone} copié.`);
-            }
-        }
-
         function renderRechargeNumbers() {
-            const sel = document.getElementById('recharge-country-select');
-            if (sel && sel.value !== selectedRechargeCountryCode) {
-                sel.value = selectedRechargeCountryCode;
-            }
-
-            const badge = document.getElementById('recharge-country-badge');
-            const summaryOp = document.getElementById('recharge-summary-op');
-            const summaryPhone = document.getElementById('recharge-summary-phone');
-            const specialBtnLabel = document.getElementById('btn-special-recharge-label');
-            const homeList = document.getElementById('recharge-home-methods-list');
             const container = document.getElementById('recharge-numbers-list');
-
-            if (!selectedRechargeCountryCode) {
-                if (badge) badge.innerText = 'Indicatif requis';
-                if (summaryOp) summaryOp.innerText = 'Sélectionnez un indicatif (+225, +223...)';
-                if (summaryPhone) summaryPhone.innerText = '—';
-                if (specialBtnLabel) specialBtnLabel.innerText = 'Choisir votre indicatif pour recharger';
-                if (homeList) {
-                    homeList.innerHTML = `
-                        <div class="bg-slate-950/75 border border-blue-800/80 rounded-2xl px-4 py-3 text-xs text-sky-200">
-                            Choisissez d'abord votre indicatif pays ci-dessus (ex: <strong>+225 Wave</strong>, <strong>+223 Wave</strong>, <strong>+228 Moov Money</strong>, <strong>+229 MTN/Moov</strong>, <strong>+226 Wave</strong>, <strong>+221 Wave</strong>).
-                        </div>
-                    `;
-                }
-                if (container) container.innerHTML = '';
-                return;
-            }
-
-            const country = getCountryByCode(selectedRechargeCountryCode);
-            const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
-
-            if (!methods.some(m => m.op === selectedOperator) && methods.length > 0) {
-                selectedOperator = methods[0].op;
-                copiedNumber = methods[0].phone;
-            }
-
-            const fullOpLabel = `${country.label} ${selectedOperator}`;
-
-            if (badge) badge.innerText = `${country.label} ${country.name}`;
-            if (summaryOp) summaryOp.innerText = `${fullOpLabel} (${country.name})`;
-            if (summaryPhone) summaryPhone.innerText = copiedNumber || '—';
-            if (specialBtnLabel) {
-                specialBtnLabel.innerText = `Continuer le rechargement (${fullOpLabel})`;
-            }
-
-            if (homeList) {
-                homeList.innerHTML = methods.map(item => {
-                    const isSelected = item.op === selectedOperator;
-                    return `
-                    <button type="button" onclick="selectRechargeOperatorOption('${esc(item.op)}', '${esc(item.phone)}', true)" class="w-full recharge-method-btn rounded-2xl px-4 py-3 flex items-center justify-between text-left ${isSelected ? '!border-sky-300 ring-2 ring-sky-400/40' : ''}">
-                        <div>
-                            <p class="text-sm font-extrabold text-white">${esc(item.label)}</p>
-                            <p class="text-[11px] font-mono text-sky-300 mt-0.5">Numéro entreprise : ${esc(item.phone)}</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${isSelected ? 'bg-sky-300 text-slate-950' : 'bg-slate-800 text-sky-200'}">
-                            ${isSelected ? 'Sélectionné' : 'Choisir'}
-                        </span>
-                    </button>`;
-                }).join('');
-            }
-
-            const selOpEl = document.getElementById('selected-op-label');
-            const copiedEl = document.getElementById('copied-number-display');
-            if (selOpEl) selOpEl.innerText = fullOpLabel;
-            if (copiedEl) copiedEl.innerText = copiedNumber;
-
-            if (container) {
-                container.innerHTML = methods.map(item => `
-                    <div class="flex items-center justify-between bg-slate-950/80 border border-blue-800 rounded-xl px-3.5 py-2.5">
-                        <div>
-                            <p class="text-[11px] text-sky-300 font-semibold">${esc(item.label)}</p>
-                            <p class="text-sm font-extrabold text-white font-mono">${esc(item.phone)}</p>
-                        </div>
-                        <button type="button" onclick="copyRechargeNumber('${esc(item.op)}', '${esc(item.phone)}')" class="px-3 py-1 rounded-lg recharge-accent-btn text-xs font-extrabold">
-                            Copier
-                        </button>
+            container.innerHTML = RECHARGE_NUMBERS.map(item => `
+                <div class="flex items-center justify-between bg-slate-950/80 border border-blue-800 rounded-xl px-3.5 py-2.5">
+                    <div>
+                        <p class="text-[11px] text-sky-300 font-semibold">${item.label}</p>
+                        <p class="text-sm font-extrabold text-white font-mono">${item.phone}</p>
                     </div>
-                `).join('');
-            }
+                    <button type="button" onclick="copyRechargeNumber('${item.op}', '${item.phone}')" class="px-3 py-1 rounded-lg recharge-accent-btn text-xs font-extrabold">
+                        Copier
+                    </button>
+                </div>
+            `).join('');
         }
 
         function copyRechargeNumber(op, phone) {
             selectedOperator = op;
             copiedNumber = phone;
             navigator.clipboard?.writeText(phone).catch(() => {});
-            const country = selectedRechargeCountryCode ? getCountryByCode(selectedRechargeCountryCode) : getCountryByCode(getActiveCountryCode());
-            const fullOpLabel = `${country.label} ${op}`;
-            document.getElementById('selected-op-label').innerText = fullOpLabel;
+            document.getElementById('selected-op-label').innerText = op;
             document.getElementById('copied-number-display').innerText = phone;
-            notify(`Numéro ${fullOpLabel} (${phone}) copié.`);
+            notify(`Numéro ${op} (${phone}) copié.`);
+        }
+
+        function selectJekoPayment() {
+            selectedOperator = 'Jeko';
+            copiedNumber = 'Lien Jeko';
+            const opEl = document.getElementById('selected-op-label');
+            const numEl = document.getElementById('copied-number-display');
+            if (opEl) opEl.innerText = 'Jeko';
+            if (numEl) numEl.innerText = 'pay.jeko.africa';
+            const homeVal = parseInt(document.getElementById('home-recharge-amount').value);
+            if (homeVal && homeVal >= 1000) {
+                document.getElementById('recharge-amount').value = homeVal;
+            }
+            backToRechargeStep1(true);
+            notify('Ouverture du paiement Jeko : revenez saisir votre ID de transaction après paiement.');
         }
 
         function syncRechargeAmountFromHome() {
@@ -1498,40 +1278,12 @@
         }
 
         function openRechargeHomeView() {
-            if (!selectedRechargeCountryCode && currentUser && currentUser.countryCode && RECHARGE_METHODS_BY_COUNTRY[currentUser.countryCode]) {
-                selectedRechargeCountryCode = currentUser.countryCode;
-                const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
-                if (methods.length > 0) {
-                    selectedOperator = methods[0].op;
-                    copiedNumber = methods[0].phone;
-                }
-            }
-            renderRechargeNumbers();
             rechargeSubView = 'home';
             document.getElementById('recharge-home-view').classList.remove('hidden');
             document.getElementById('recharge-step-1').classList.add('hidden');
             document.getElementById('recharge-step-2').classList.add('hidden');
             document.getElementById('recharge-back-label').innerText = 'Retour';
             syncRechargeAmountFromStep1();
-        }
-
-        function proceedToRechargeStep1() {
-            if (!selectedRechargeCountryCode) {
-                document.getElementById('recharge-country-select')?.focus();
-                return notify('Obligatoire : choisissez votre indicatif (+225, +223, +226, +228, +229 ou +221).', 'error');
-            }
-            const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
-            const activeMethod = methods.find(m => m.op === selectedOperator) || methods[0];
-            if (!activeMethod) {
-                return notify('Veuillez sélectionner un opérateur valide.', 'error');
-            }
-            const amount = parseInt(document.getElementById('home-recharge-amount').value);
-            if (!amount || amount < 1000) {
-                return notify('Montant minimum : 1 000 FCFA.', 'error');
-            }
-            document.getElementById('recharge-amount').value = amount;
-            copyRechargeNumber(activeMethod.op, activeMethod.phone);
-            backToRechargeStep1(true);
         }
 
         function selectPaymentMethodAndOpenStep1(op, phone) {
@@ -1554,26 +1306,18 @@
             }
         }
 
-        function renderPlanCardHtml(p, variant = 'standard') {
-            const isPro = variant === 'pro';
-            const cardBorder = isPro ? 'border-amber-300 bg-gradient-to-b from-white to-amber-50/35' : 'border-violet-100';
-            const dayBadgeCls = isPro
-                ? 'bg-slate-900 text-amber-300 border border-amber-400/50'
-                : (p.days === 4 ? 'bg-violet-900 text-violet-200' : 'bg-violet-100 text-violet-900');
-            const priceColor = isPro ? 'text-blue-900' : 'text-violet-700';
-            const statsBg = isPro ? 'bg-slate-900/5 border border-amber-200' : 'bg-violet-50/50 border border-violet-100';
-            const btnCls = isPro ? 'pro-plans-btn' : 'plans-btn';
-
-            return `
-                <div class="real-card rounded-2xl p-3.5 space-y-2 ${cardBorder}">
+        function renderPlans() {
+            const container = document.getElementById('plans-list');
+            container.innerHTML = INVESTMENT_PLANS_12.map(p => `
+                <div class="real-card rounded-2xl p-3.5 space-y-2 border-violet-100">
                     <div class="flex justify-between items-center">
-                        <span class="text-xs font-extrabold text-slate-900">${esc(p.name)}</span>
+                        <span class="text-xs font-extrabold text-slate-900">${p.name}</span>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${dayBadgeCls}">${p.days}j</span>
-                            <span class="text-xs font-extrabold ${priceColor}">${formatFCFA(p.price)}</span>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${p.days === 4 ? 'bg-violet-900 text-violet-200' : 'bg-violet-100 text-violet-900'}">${p.days}j</span>
+                            <span class="text-xs font-extrabold text-violet-700">${formatFCFA(p.price)}</span>
                         </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-2 text-[11px] ${statsBg} rounded-xl p-2 text-center">
+                    <div class="grid grid-cols-3 gap-2 text-[11px] bg-violet-50/50 border border-violet-100 rounded-xl p-2 text-center">
                         <div>
                             <p class="text-slate-500">Revenu / 24h</p>
                             <p class="font-extrabold text-rose-600">+${p.daily.toLocaleString('fr-FR')} F</p>
@@ -1587,28 +1331,16 @@
                             <p class="font-extrabold text-slate-900">${p.total.toLocaleString('fr-FR')} F</p>
                         </div>
                     </div>
-                    <button onclick="subscribePlan('${esc(p.id)}')" class="w-full ${btnCls} font-extrabold py-2 rounded-xl text-xs transition shadow-xs">
+                    <button onclick="subscribePlan('${p.id}')" class="w-full plans-btn font-extrabold py-2 rounded-xl text-xs transition shadow-xs">
                         Investir sur ce plan (${p.days} jours • 24h/24)
                     </button>
                 </div>
-            `;
-        }
-
-        function renderPlans() {
-            const container = document.getElementById('plans-list');
-            if (container) {
-                container.innerHTML = INVESTMENT_PLANS_12.map(p => renderPlanCardHtml(p, 'standard')).join('');
-            }
-
-            const proContainer = document.getElementById('pro-plans-list');
-            if (proContainer) {
-                proContainer.innerHTML = PROFESSIONAL_PLANS_7.map(p => renderPlanCardHtml(p, 'pro')).join('');
-            }
+            `).join('');
         }
 
         function subscribePlan(planId) {
             if (!currentUser) return;
-            const plan = ALL_INVESTMENT_PLANS.find(x => x.id === planId);
+            const plan = INVESTMENT_PLANS_12.find(x => x.id === planId);
             if (!plan) return;
 
             if (currentUser.balance < plan.price) {
@@ -1691,7 +1423,6 @@
             transactionsDB = [];
             supportTicketsDB = [];
             pendingRechargeDraft = null;
-            selectedRechargeCountryCode = '';
             refreshCustomerServiceWhatsAppLink();
             revealAuth();
             switchAuthTab('login');
@@ -1717,16 +1448,6 @@
             document.getElementById('splash').classList.add('hidden');
             document.getElementById('auth-screen').classList.add('hidden');
             document.getElementById('main-app').classList.remove('hidden');
-            if (currentUser && currentUser.countryCode && RECHARGE_METHODS_BY_COUNTRY[currentUser.countryCode]) {
-                selectedRechargeCountryCode = currentUser.countryCode;
-                const methods = getRechargeMethodsForCountry(selectedRechargeCountryCode);
-                if (methods.length > 0) {
-                    selectedOperator = methods[0].op;
-                    copiedNumber = methods[0].phone;
-                }
-            }
-            renderRechargeNumbers();
-            renderWalletMethodOptions();
             refreshCustomerServiceWhatsAppLink();
             updateUI();
         }
@@ -1812,8 +1533,6 @@
         function updateUI() {
             if (!currentUser) return;
 
-            renderWalletMethodOptions();
-
             const rev = currentUser.revenueTotal || 0;
             const refBonus = currentUser.referralBonusTotal || 0;
 
@@ -1829,9 +1548,8 @@
                 shippingNotice.classList.toggle('hidden', !hasUncompletedWithdraw());
             }
 
-            const allowedWalletMethods = getWalletMethodsForCurrentCountry();
             const isLinked = Boolean(currentUser.wallet);
-            const walletMethod = (currentUser.wallet && currentUser.wallet.method) || allowedWalletMethods[0];
+            const walletMethod = (currentUser.wallet && currentUser.wallet.method) || 'Wave';
             document.getElementById('dash-linked-status').innerText = isLinked ? `${walletMethod} • ${currentUser.wallet.username}` : 'Non lié';
 
             const accBadge = document.getElementById('account-link-badge');
@@ -1850,14 +1568,14 @@
                 const m = document.getElementById('wallet-method');
                 if (document.activeElement !== u && !u.value) u.value = currentUser.wallet.username;
                 if (document.activeElement !== n && !n.value) n.value = currentUser.wallet.userNumber;
-                if (document.activeElement !== m && m && allowedWalletMethods.includes(walletMethod)) {
+                if (document.activeElement !== m && m) {
                     m.value = walletMethod;
                     syncWalletMethodButtons();
                 }
             } else {
                 accBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-pink-900 border border-pink-400';
                 accBadge.innerText = 'Non lié';
-                accCard.innerHTML = `<p class="text-slate-700">Aucun compte de portefeuille lié pour le moment. Méthode disponible (${esc(currentUser.countryName)}) : <strong>${esc(allowedWalletMethods.join(' / '))}</strong>.</p>`;
+                accCard.innerHTML = `<p class="text-slate-700">Aucun compte de portefeuille lié pour le moment. Choisissez Wave, MTN Money ou Moov Money ci-dessous.</p>`;
             }
 
             document.getElementById('referral-code-display').innerText = currentUser.referralCode;
@@ -1950,9 +1668,7 @@
 
         async function linkWalletAccount() {
             if (!currentUser) return;
-            const allowedMethods = getWalletMethodsForCurrentCountry();
-            const rawMethod = document.getElementById('wallet-method').value;
-            const method = allowedMethods.includes(rawMethod) ? rawMethod : allowedMethods[0];
+            const method = document.getElementById('wallet-method').value || 'Wave';
             const username = document.getElementById('wallet-username').value.trim();
             const userNumber = document.getElementById('wallet-usernumber').value.trim();
             const pin = document.getElementById('wallet-pin').value.trim();
@@ -1973,10 +1689,6 @@
         }
 
         function prepareRechargeConfirmation() {
-            if (!selectedRechargeCountryCode) {
-                openRechargeHomeView();
-                return notify('Obligatoire : choisissez votre indicatif (+225, +223, +226, +228, +229 ou +221).', 'error');
-            }
             const amount = parseInt(document.getElementById('recharge-amount').value);
             const txid = document.getElementById('recharge-txid').value.trim().toUpperCase();
 
@@ -1984,18 +1696,9 @@
             if (!txid) return notify('Veuillez renseigner l\'ID de transaction.', 'error');
             if (transactionsDB.some(t => t.txid === txid)) return notify('Cet ID de transaction a déjà été utilisé.', 'error');
 
-            const country = getCountryByCode(selectedRechargeCountryCode);
-            const fullOp = `${country.label} ${selectedOperator}`;
+            pendingRechargeDraft = { amount, txid, operator: selectedOperator, number: copiedNumber };
 
-            pendingRechargeDraft = {
-                amount,
-                txid,
-                operator: fullOp,
-                countryCode: country.code,
-                number: copiedNumber
-            };
-
-            document.getElementById('confirm-op').innerText = `${fullOp} (${country.name})`;
+            document.getElementById('confirm-op').innerText = selectedOperator;
             document.getElementById('confirm-number').innerText = copiedNumber;
             document.getElementById('confirm-amount').innerText = formatFCFA(amount);
             document.getElementById('confirm-txid').innerText = txid;
@@ -2013,7 +1716,7 @@
             document.getElementById('recharge-home-view').classList.add('hidden');
             document.getElementById('recharge-step-2').classList.add('hidden');
             document.getElementById('recharge-step-1').classList.remove('hidden');
-            document.getElementById('recharge-back-label').innerText = 'Indicatif & opérateur';
+            document.getElementById('recharge-back-label').innerText = 'Modes de paiement';
 
             if (!keepInputs) {
                 document.getElementById('recharge-txid').value = '';
