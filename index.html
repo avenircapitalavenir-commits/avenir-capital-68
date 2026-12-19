@@ -67,6 +67,21 @@
             background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
         }
 
+        /* PLANS PROFESSIONNELS (10 JOURS) - BLEU NUIT / OR */
+        .pro-plans-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+            border: 1.5px solid #facc15;
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(30, 58, 138, 0.22);
+        }
+        .pro-plans-btn {
+            background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+            color: #0f172a;
+        }
+        .pro-plans-btn:hover {
+            background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
+        }
+
         /* PLANS ACTIFS - AMBRE / ORANGE */
         .packs-banner-card {
             background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
@@ -156,7 +171,7 @@
                 <i class="fas fa-landmark text-sky-300 text-2xl"></i>
             </div>
             <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Avenir <span class="text-indigo-600">Capital</span></h1>
-            <p class="text-slate-500 text-sm mt-1.5">Investissement (4j & 8j), parrainage 250 F, recharges & retraits</p>
+            <p class="text-slate-500 text-sm mt-1.5">Investissement (4j, 8j & 10j Pro), parrainage 250 F, recharges & retraits</p>
         </div>
 
         <div class="real-card rounded-3xl p-6">
@@ -327,7 +342,7 @@
                             <i class="fas fa-chart-line"></i>
                         </div>
                         <p class="text-sm font-extrabold text-slate-900">Investissement</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">12 plans (cycles 4j & 8j)</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Standard (4j/8j) & Pro (10j)</p>
                     </button>
 
                     <button onclick="navigateTo('packs')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-amber-600 hover:border-amber-500 transition">
@@ -372,12 +387,14 @@
                 </div>
             </section>
 
-            <!-- PAGE 2 : INVESTISSEMENT (VIOLET) -->
-            <section id="page-plans" class="hidden space-y-4">
+            <!-- PAGE 2 : INVESTISSEMENT (ANCIENS PLANS EN HAUT + SÉPARATION + 7 PLANS PROFESSIONNELS EN BAS) -->
+            <section id="page-plans" class="hidden space-y-5">
+                <!-- EN-TÊTE PLANS STANDARDS (EN HAUT) -->
                 <div class="plans-banner-card rounded-2xl p-4 flex justify-between items-center">
                     <div>
-                        <h2 class="text-xl font-extrabold text-white">Plans d'Investissement</h2>
-                        <p class="text-xs text-violet-100 mt-1">12 plans disponibles • Cycle 24h/24 (4j & 8j).</p>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-violet-300/25 text-violet-100 px-2 py-0.5 rounded-full">Catégorie 1 • Standard</span>
+                        <h2 class="text-xl font-extrabold text-white mt-1">Plans d'Investissement</h2>
+                        <p class="text-xs text-violet-100 mt-0.5">12 plans classiques • Cycle 24h/24 (4j & 8j).</p>
                     </div>
                     <span class="text-[11px] font-extrabold text-violet-950 bg-violet-200 px-2.5 py-1 rounded-full shrink-0">4j & 8j</span>
                 </div>
@@ -392,7 +409,43 @@
                     </button>
                 </div>
 
+                <!-- LISTE DES 12 ANCIENS PLANS (EN HAUT) -->
                 <div id="plans-list" class="space-y-2.5"></div>
+
+                <!-- SÉPARATEUR VISUEL ENTRE PLANS STANDARDS ET PLANS PROFESSIONNELS -->
+                <div class="relative py-3">
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t-2 border-dashed border-amber-400"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="bg-slate-900 text-amber-300 border border-amber-400 px-4 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                            <i class="fas fa-crown text-amber-400"></i>
+                            <span>Section Professionnelle • 10 Jours</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- BANNIÈRE PLAN D'INVESTISSEMENT PROFESSIONNEL (EN BAS) -->
+                <div class="pro-plans-banner rounded-3xl p-4 space-y-2.5">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Catégorie 2 • Professionnel</span>
+                            <h2 class="text-xl font-extrabold text-white mt-1.5 tracking-tight">Plan d'Investissement <span class="text-amber-300">PROFESSIONNEL</span></h2>
+                            <p class="text-xs text-sky-200 mt-0.5">7 plans haute rentabilité • Durée fixe : <strong class="text-amber-300">10 JOURS</strong> (24h/24).</p>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-950 bg-amber-300 px-2.5 py-1 rounded-full shrink-0">10 Jours</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-white/15 text-[10px] text-sky-100">
+                        <div class="flex items-center gap-1.5"><i class="fas fa-shield-halved text-amber-300"></i><span>Fiabilité Garantie</span></div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-chart-column text-amber-300"></i><span>Rendement Attractif</span></div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-headset text-amber-300"></i><span>Service Client Réactif</span></div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-handshake text-amber-300"></i><span>Investissement Sécurisé</span></div>
+                    </div>
+                </div>
+
+                <!-- LISTE DES 7 PLANS PROFESSIONNELS (EN BAS) -->
+                <div id="pro-plans-list" class="space-y-2.5"></div>
             </section>
 
             <!-- PAGE 3 : PLANS ACTIFS (AMBRE / ORANGE) -->
@@ -832,7 +885,7 @@
                     <select id="cs-topic" class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-indigo-600">
                         <option value="Recharge / Confirmation paiement">Recharge / Confirmation paiement</option>
                         <option value="Retrait en attente">Retrait en attente</option>
-                        <option value="Plans d'investissement (4j & 8j)">Plans d'investissement (4j & 8j)</option>
+                        <option value="Plans d'investissement (4j, 8j & 10j Pro)">Plans d'investissement (4j, 8j & 10j Pro)</option>
                         <option value="Parrainage / Bonus 250 FCFA">Parrainage / Bonus 250 FCFA</option>
                         <option value="Autre question">Autre question</option>
                     </select>
@@ -876,6 +929,7 @@
             { code: 'SN', name: 'Sénégal', dial: '221', label: '+221' }
         ];
 
+        /* 12 ANCIENS PLANS STANDARDS (EN HAUT) */
         const INVESTMENT_PLANS_12 = [
             { id: 'plan-1', name: '🌱 Plan 1 — Découverte', price: 3000, daily: 120, days: 8 },
             { id: 'plan-flash-4k', name: '⚡ Plan Express 4K (4j)', price: 4000, daily: 200, days: 4 },
@@ -891,9 +945,28 @@
             { id: 'plan-9', name: '🔴 Plan 9 — Élite Suprême', price: 1000000, daily: 58000, days: 8 }
         ].map(p => ({
             ...p,
+            tier: 'standard',
             profit: p.daily * p.days,
             total: p.price + (p.daily * p.days)
         }));
+
+        /* 7 NOUVEAUX PLANS PROFESSIONNELS — DURÉE : 10 JOURS (EN BAS) */
+        const PROFESSIONAL_PLANS_7 = [
+            { id: 'pro-plan-1', name: '🏅 Pro 1 — Business 10K (10j)', price: 10000, daily: 1500, days: 10 },
+            { id: 'pro-plan-2', name: '💼 Pro 2 — Executive 15K (10j)', price: 15000, daily: 3000, days: 10 },
+            { id: 'pro-plan-3', name: '📈 Pro 3 — Leader 20K (10j)', price: 20000, daily: 4000, days: 10 },
+            { id: 'pro-plan-4', name: '💎 Pro 4 — Expert 30K (10j)', price: 30000, daily: 5000, days: 10 },
+            { id: 'pro-plan-5', name: '👑 Pro 5 — Directeur 50K (10j)', price: 50000, daily: 6000, days: 10 },
+            { id: 'pro-plan-6', name: '🏆 Pro 6 — Président 60K (10j)', price: 60000, daily: 8000, days: 10 },
+            { id: 'pro-plan-7', name: '🌟 Pro 7 — Impérial 100K (10j)', price: 100000, daily: 9500, days: 10 }
+        ].map(p => ({
+            ...p,
+            tier: 'pro',
+            profit: p.daily * p.days,
+            total: p.price + (p.daily * p.days)
+        }));
+
+        const ALL_AVAILABLE_PLANS = [...INVESTMENT_PLANS_12, ...PROFESSIONAL_PLANS_7];
 
         const RECHARGE_NUMBERS = [
             { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' },
@@ -1307,8 +1380,9 @@
         }
 
         function renderPlans() {
-            const container = document.getElementById('plans-list');
-            container.innerHTML = INVESTMENT_PLANS_12.map(p => `
+            /* 1. RENDU DES 12 ANCIENS PLANS STANDARDS (EN HAUT) */
+            const standardContainer = document.getElementById('plans-list');
+            standardContainer.innerHTML = INVESTMENT_PLANS_12.map(p => `
                 <div class="real-card rounded-2xl p-3.5 space-y-2 border-violet-100">
                     <div class="flex justify-between items-center">
                         <span class="text-xs font-extrabold text-slate-900">${p.name}</span>
@@ -1336,11 +1410,45 @@
                     </button>
                 </div>
             `).join('');
+
+            /* 2. RENDU DES 7 PLANS PROFESSIONNELS (EN BAS) */
+            const proContainer = document.getElementById('pro-plans-list');
+            if (proContainer) {
+                proContainer.innerHTML = PROFESSIONAL_PLANS_7.map(p => `
+                    <div class="rounded-2xl p-3.5 space-y-2.5 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 border border-amber-400/60 shadow-md text-white">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-xs font-extrabold text-white">${p.name}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">PRO • ${p.days}j</span>
+                                <span class="text-xs font-extrabold text-amber-300">${formatFCFA(p.price)}</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-950/70 border border-amber-400/30 rounded-xl p-2 text-center">
+                            <div>
+                                <p class="text-slate-400">Gain / jour</p>
+                                <p class="font-extrabold text-emerald-400">+${p.daily.toLocaleString('fr-FR')} F</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-400">Gain (${p.days}j)</p>
+                                <p class="font-extrabold text-amber-300">+${p.profit.toLocaleString('fr-FR')} F</p>
+                            </div>
+                            <div>
+                                <p class="text-slate-400">Total final</p>
+                                <p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p>
+                            </div>
+                        </div>
+                        <button onclick="subscribePlan('${p.id}')" class="w-full pro-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
+                            <i class="fas fa-crown text-[11px]"></i>
+                            <span>Investir Plan Professionnel (${p.days} jours)</span>
+                        </button>
+                    </div>
+                `).join('');
+            }
         }
 
         function subscribePlan(planId) {
             if (!currentUser) return;
-            const plan = INVESTMENT_PLANS_12.find(x => x.id === planId);
+            const plan = ALL_AVAILABLE_PLANS.find(x => x.id === planId);
             if (!plan) return;
 
             if (currentUser.balance < plan.price) {
