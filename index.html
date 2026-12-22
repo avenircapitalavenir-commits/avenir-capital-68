@@ -2051,13 +2051,14 @@
             from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyBqs0z7GK6UmAAgfjXmlWA3dn9jOd7d6g0",
-            authDomain: "avenir-capital-h4.firebaseapp.com",
-            databaseURL: "https://avenir-capital-h4-default-rtdb.europe-west1.firebasedatabase.app",
-            projectId: "avenir-capital-h4",
-            storageBucket: "avenir-capital-h4.firebasestorage.app",
-            messagingSenderId: "349708344991",
-            appId: "1:349708344991:web:9eddd458a38b72f3878caa"
+            apiKey: "AIzaSyC8jUCtIrHrySXzNAXTdRTaCBTNgEirS8w",
+            authDomain: "avenir-capital.firebaseapp.com",
+            databaseURL: "https://avenir-capital-default-rtdb.firebaseio.com",
+            projectId: "avenir-capital",
+            storageBucket: "avenir-capital.firebasestorage.app",
+            messagingSenderId: "565430762059",
+            appId: "1:565430762059:web:3c7d536d55d3277d35ebce",
+            measurementId: "G-96YE7MEZXX"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -2070,14 +2071,12 @@
 
         let unsubs = [];
         let pushTimer = null;
-        let profileTimer = null;
         let teamCache = [];
         const payingBonus = new Set();
 
         function stopListening() {
             unsubs.forEach(u => u());
             unsubs = [];
-            clearTimeout(profileTimer);
         }
 
         function cleanUser(u) {
@@ -2134,24 +2133,55 @@
             return [...Object.values(remote), ...keep].sort((a, b) => idTime(b) - idTime(a));
         }
 
-        function listenAll(uid) {
+        async function ensureUserProfile(uid, fallbackData = {}) {
+            const userRef = ref(db, 'users/' + uid);
+            const snap = await get(userRef);
+            if (snap.exists()) {
+                return snap.val();
+            }
+            const phoneFromEmail = (auth.currentUser?.email || '').split('@')[0] || fallbackData.phone || '00000000';
+            const recovered = normalizeUser({
+                name: fallbackData.name || 'Membre Avenir',
+                phone: fallbackData.phone || phoneFromEmail,
+                countryCode: fallbackData.countryCode || 'CI',
+                countryName: fallbackData.countryName || "Côte d'Ivoire",
+                registeredAt: todayFR(),
+                balance: 0,
+                revenueTotal: 0,
+                referralBonusTotal: 0,
+                referralRewardPaid: false,
+                loanTaken: false,
+                sponsorUid: null,
+                referredBy: null,
+                activePlans: [],
+                wallet: null,
+                referralCode: 'AVN-' + String(phoneFromEmail).slice(-6).padStart(6, '0')
+            });
+            await set(userRef, cleanUser(recovered));
+            await set(ref(db, 'referralCodes/' + recovered.referralCode), uid).catch(() => {});
+            return recovered;
+        }
+
+        async function listenAll(uid, fallbackData = {}) {
             stopListening();
 
-            profileTimer = setTimeout(() => {
-                if (!currentUser) {
-                    notify('Profil introuvable. Réessayez ou contactez le support.', 'error');
-                    signOut(auth);
-                }
-            }, 10000);
+            try {
+                const initialData = await ensureUserProfile(uid, fallbackData);
+                currentUser = normalizeUser({ ...initialData, team: teamCache });
+                localStorage.setItem('avenir_v6_last_phone', currentUser.phone);
+                if (currentUser.countryCode) localStorage.setItem('avenir_v6_last_country', currentUser.countryCode);
+                refreshCustomerServiceWhatsAppLink();
+                showMainApp();
+            } catch (err) {
+                console.error('Erreur chargement initial du profil :', err);
+                notify('Erreur de chargement du profil : ' + err.message, 'error');
+                return;
+            }
 
             unsubs.push(onValue(ref(db, 'users/' + uid), snap => {
                 const v = snap.val();
                 if (!v) return;
-                clearTimeout(profileTimer);
                 currentUser = normalizeUser({ ...v, team: teamCache });
-                localStorage.setItem('avenir_v6_last_phone', currentUser.phone);
-                if (currentUser.countryCode) localStorage.setItem('avenir_v6_last_country', currentUser.countryCode);
-                refreshCustomerServiceWhatsAppLink();
                 if (document.getElementById('main-app').classList.contains('hidden')) showMainApp();
                 else updateUI();
                 checkReferralSignal(uid);
@@ -2277,6 +2307,7 @@
                 localStorage.setItem('avenir_v6_last_phone', phone);
                 localStorage.setItem('avenir_v6_last_country', countryObj.code);
                 notify(`Compte Avenir Capital créé (${countryObj.name}).`);
+                await listenAll(uid, newUser);
             } catch (err) {
                 console.error(err);
                 notify(authError(err), 'error');
@@ -2297,20 +2328,26 @@
 
             btn.disabled = true;
             try {
+                let cred;
+                let usedPhone = fullPhone;
                 try {
-                    await signInWithEmailAndPassword(auth, toEmail(fullPhone), pass);
-                    localStorage.setItem('avenir_v6_last_phone', fullPhone);
-                    localStorage.setItem('avenir_v6_last_country', countryObj.code);
+                    cred = await signInWithEmailAndPassword(auth, toEmail(fullPhone), pass);
                 } catch (firstErr) {
                     if (localDigits && fullPhone !== localDigits && (firstErr.code === 'auth/invalid-credential' || firstErr.code === 'auth/user-not-found')) {
-                        await signInWithEmailAndPassword(auth, toEmail(localDigits), pass);
-                        localStorage.setItem('avenir_v6_last_phone', localDigits);
-                        localStorage.setItem('avenir_v6_last_country', countryObj.code);
+                        cred = await signInWithEmailAndPassword(auth, toEmail(localDigits), pass);
+                        usedPhone = localDigits;
                     } else {
                         throw firstErr;
                     }
                 }
+                localStorage.setItem('avenir_v6_last_phone', usedPhone);
+                localStorage.setItem('avenir_v6_last_country', countryObj.code);
                 notify('Connexion réussie à Avenir Capital.');
+                await listenAll(cred.user.uid, {
+                    phone: usedPhone,
+                    countryCode: countryObj.code,
+                    countryName: countryObj.name
+                });
             } catch (err) {
                 console.error(err);
                 notify(authError(err), 'error');
