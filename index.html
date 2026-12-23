@@ -498,15 +498,6 @@
                     </div>
 
                     <div class="space-y-2.5 pt-1">
-                        <!-- Paiement en ligne Jeko -->
-                        <a href="https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea" target="_blank" rel="noopener noreferrer" onclick="selectJekoPayment()" class="w-full rounded-2xl px-4 py-3.5 flex items-center justify-between text-left bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-300/70 shadow-md transition">
-                            <div>
-                                <span class="text-sm font-extrabold text-white block">Payer en ligne via Jeko</span>
-                                <span class="text-[11px] text-emerald-100">Veuillez payer pour Avenir en cliquant sur le lien Jeko</span>
-                            </div>
-                            <i class="fas fa-arrow-up-right-from-square text-xs text-white"></i>
-                        </a>
-
                         <button type="button" onclick="selectPaymentMethodAndOpenStep1('Wave', '0161778797')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
                             <span class="text-sm font-extrabold text-white">Wave</span>
                             <i class="fas fa-chevron-right text-xs text-sky-300"></i>
@@ -531,11 +522,6 @@
                             Changer mode
                         </button>
                     </div>
-
-                    <a href="https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea" target="_blank" rel="noopener noreferrer" onclick="selectJekoPayment()" class="w-full rounded-xl px-3.5 py-2.5 flex items-center justify-between bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-300/60 text-white text-xs font-extrabold transition">
-                        <span><i class="fas fa-link mr-1.5"></i>Payer pour Avenir sur Jeko</span>
-                        <i class="fas fa-external-link-alt text-[11px]"></i>
-                    </a>
 
                     <div>
                         <label class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéros Mobile Money (Cliquer pour copier)</label>
@@ -910,7 +896,6 @@
         const REFERRAL_BONUS = 250;
         const REFERRAL_BASE_URL = 'https://avenircapitalavenir-commits.github.io/avenir-capital-68/';
         const CS_WHATSAPP_URL = 'https://wa.me/message/MADIVW3PNLKRL1';
-        const JEKO_PAYMENT_URL = 'https://pay.jeko.africa/pl/4f580acc-5df9-440e-b168-6beb65823bea';
         const TEST_MODE = false;
 
         const LOAN_REQUIRED_INVESTMENT = 25000;
@@ -1321,21 +1306,6 @@
             document.getElementById('selected-op-label').innerText = op;
             document.getElementById('copied-number-display').innerText = phone;
             notify(`Numéro ${op} (${phone}) copié.`);
-        }
-
-        function selectJekoPayment() {
-            selectedOperator = 'Jeko';
-            copiedNumber = 'Lien Jeko';
-            const opEl = document.getElementById('selected-op-label');
-            const numEl = document.getElementById('copied-number-display');
-            if (opEl) opEl.innerText = 'Jeko';
-            if (numEl) numEl.innerText = 'pay.jeko.africa';
-            const homeVal = parseInt(document.getElementById('home-recharge-amount').value);
-            if (homeVal && homeVal >= 1000) {
-                document.getElementById('recharge-amount').value = homeVal;
-            }
-            backToRechargeStep1(true);
-            notify('Ouverture du paiement Jeko : revenez saisir votre ID de transaction après paiement.');
         }
 
         function syncRechargeAmountFromHome() {
