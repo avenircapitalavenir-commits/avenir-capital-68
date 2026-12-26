@@ -846,24 +846,45 @@
             </div>
 
             <div class="p-4 overflow-y-auto space-y-4">
-                <!-- Carte WhatsApp officielle -->
-                <div class="bg-slate-900 text-white border border-sky-400/50 rounded-2xl p-3.5 space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
-                            <i class="fab fa-whatsapp text-emerald-400 text-2xl"></i>
+                <!-- Cartes WhatsApp officielles (2 services côte à côte) -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <!-- Service 1 : Service client Aven Capital -->
+                    <div class="bg-slate-900 text-white border border-sky-400/50 rounded-2xl p-3 flex flex-col justify-between space-y-2.5">
+                        <div class="space-y-2">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-emerald-400 text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-extrabold text-white leading-tight">Service client Aven Capital</p>
+                                <p class="text-[10px] text-sky-300 mt-0.5">WhatsApp • 24h/24</p>
+                                <p class="text-[10px] font-mono text-slate-300 mt-1">0556848202</p>
+                            </div>
                         </div>
-                        <div class="min-w-0">
-                            <p class="text-xs font-extrabold text-white truncate">Service Avenir Capital 24h/24</p>
-                            <p class="text-[10px] text-sky-300">Compte professionnel WhatsApp</p>
-                            <p class="text-[10px] text-slate-300 mt-0.5">Assistance recharges, retraits, plans & parrainage</p>
-                        </div>
+
+                        <a id="cs-whatsapp-link" href="https://wa.me/message/MADIVW3PNLKRL1" target="_blank" rel="noopener noreferrer" class="w-full home-accent-btn rounded-xl py-2 px-2 text-[10px] font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition text-center">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                            <span>Contacter</span>
+                        </a>
                     </div>
 
-                    <a id="cs-whatsapp-link" href="https://wa.me/message/MADIVW3PNLKRL1" target="_blank" rel="noopener noreferrer" class="w-full home-accent-btn rounded-xl py-3 px-4 text-xs font-extrabold flex items-center justify-center gap-2 shadow-sm transition">
-                        <i class="fab fa-whatsapp text-base"></i>
-                        <span>Démarrer une discussion WhatsApp</span>
-                    </a>
-                    <p class="text-[11px] font-mono font-bold text-sky-200 text-center">Numéro : 0556848202</p>
+                    <!-- Service 2 : Administrateur financier -->
+                    <div class="bg-slate-900 text-white border border-amber-400/50 rounded-2xl p-3 flex flex-col justify-between space-y-2.5">
+                        <div class="space-y-2">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-amber-300 text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-extrabold text-white leading-tight">Administrateur financier</p>
+                                <p class="text-[10px] text-amber-300 mt-0.5">WhatsApp • Finance</p>
+                                <p class="text-[10px] text-slate-300 mt-1">Dépôts & retraits</p>
+                            </div>
+                        </div>
+
+                        <a id="cs-finance-whatsapp-link" href="https://wa.me/message/JZ2NUACKZ6TWD1" target="_blank" rel="noopener noreferrer" class="w-full pro-plans-btn rounded-xl py-2 px-2 text-[10px] font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition text-center">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                            <span>Contacter</span>
+                        </a>
+                    </div>
                 </div>
 
                 <form onsubmit="submitSupportTicket(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
@@ -896,6 +917,7 @@
         const REFERRAL_BONUS = 250;
         const REFERRAL_BASE_URL = 'https://avenircapitalavenir-commits.github.io/avenir-capital-68/';
         const CS_WHATSAPP_URL = 'https://wa.me/message/MADIVW3PNLKRL1';
+        const CS_FINANCE_WHATSAPP_URL = 'https://wa.me/message/JZ2NUACKZ6TWD1';
         const TEST_MODE = false;
 
         const LOAN_REQUIRED_INVESTMENT = 25000;
@@ -1025,8 +1047,9 @@
 
         function refreshCustomerServiceWhatsAppLink() {
             const linkEl = document.getElementById('cs-whatsapp-link');
-            if (!linkEl) return;
-            linkEl.href = CS_WHATSAPP_URL;
+            if (linkEl) linkEl.href = CS_WHATSAPP_URL;
+            const financeLinkEl = document.getElementById('cs-finance-whatsapp-link');
+            if (financeLinkEl) financeLinkEl.href = CS_FINANCE_WHATSAPP_URL;
         }
 
         function selectWalletMethod(method) {
