@@ -82,6 +82,21 @@
             background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
         }
 
+        /* PLAN AGRÉABLE (3 JOURS) - TEAL / OR */
+        .agreable-plans-banner {
+            background: linear-gradient(135deg, #042f2e 0%, #0f766e 60%, #0d9488 100%);
+            border: 1.5px solid #fbbf24;
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(15, 118, 110, 0.22);
+        }
+        .agreable-plans-btn {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #0f172a;
+        }
+        .agreable-plans-btn:hover {
+            background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
+        }
+
         /* PLANS ACTIFS - AMBRE / ORANGE */
         .packs-banner-card {
             background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
@@ -171,7 +186,7 @@
                 <i class="fas fa-landmark text-sky-300 text-2xl"></i>
             </div>
             <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Avenir <span class="text-indigo-600">Capital</span></h1>
-            <p class="text-slate-500 text-sm mt-1.5">Investissement (4j, 8j & 10j Pro), parrainage 250 F, recharges & retraits</p>
+            <p class="text-slate-500 text-sm mt-1.5">Investissement (3j Agréable, 4j, 8j & 10j Pro), parrainage 250 F, recharges & retraits</p>
         </div>
 
         <div class="real-card rounded-3xl p-6">
@@ -342,7 +357,7 @@
                             <i class="fas fa-chart-line"></i>
                         </div>
                         <p class="text-sm font-extrabold text-slate-900">Investissement</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Standard (4j/8j) & Pro (10j)</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Standard, Pro (10j) & Agréable (3j)</p>
                     </button>
 
                     <button onclick="navigateTo('packs')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-amber-600 hover:border-amber-500 transition">
@@ -387,14 +402,14 @@
                 </div>
             </section>
 
-            <!-- PAGE 2 : INVESTISSEMENT (ANCIENS PLANS EN HAUT + SÉPARATION + 7 PLANS PROFESSIONNELS EN BAS) -->
+            <!-- PAGE 2 : INVESTISSEMENT (STANDARDS + PROFESSIONNELS + PLAN AGRÉABLE 3 JOURS) -->
             <section id="page-plans" class="hidden space-y-5">
                 <!-- EN-TÊTE PLANS STANDARDS (EN HAUT) -->
                 <div class="plans-banner-card rounded-2xl p-4 flex justify-between items-center">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider bg-violet-300/25 text-violet-100 px-2 py-0.5 rounded-full">Catégorie 1 • Standard</span>
                         <h2 class="text-xl font-extrabold text-white mt-1">Plans d'Investissement</h2>
-                        <p class="text-xs text-violet-100 mt-0.5">12 plans classiques • Cycle 24h/24 (4j & 8j).</p>
+                        <p class="text-xs text-violet-100 mt-0.5">Clic sur un plan → ouverture directe WhatsApp (Service Client / Admin).</p>
                     </div>
                     <span class="text-[11px] font-extrabold text-violet-950 bg-violet-200 px-2.5 py-1 rounded-full shrink-0">4j & 8j</span>
                 </div>
@@ -425,7 +440,7 @@
                     </div>
                 </div>
 
-                <!-- BANNIÈRE PLAN D'INVESTISSEMENT PROFESSIONNEL (EN BAS) -->
+                <!-- BANNIÈRE PLAN D'INVESTISSEMENT PROFESSIONNEL (AU MILIEU) -->
                 <div class="pro-plans-banner rounded-3xl p-4 space-y-2.5">
                     <div class="flex justify-between items-start gap-2">
                         <div>
@@ -444,8 +459,43 @@
                     </div>
                 </div>
 
-                <!-- LISTE DES 7 PLANS PROFESSIONNELS (EN BAS) -->
+                <!-- LISTE DES 7 PLANS PROFESSIONNELS -->
                 <div id="pro-plans-list" class="space-y-2.5"></div>
+
+                <!-- SÉPARATEUR & ESPACEMENT VERS PLAN AGRÉABLE (3 JOURS) -->
+                <div class="pt-6 pb-3 relative">
+                    <div class="absolute inset-0 flex items-center pt-3" aria-hidden="true">
+                        <div class="w-full border-t-2 border-dashed border-teal-400"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="bg-teal-950 text-amber-300 border border-teal-400 px-4 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                            <i class="fas fa-bolt text-amber-300"></i>
+                            <span>Plan Agréable • Durée 3 Jours</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- BANNIÈRE PLAN AGRÉABLE (3 JOURS) -->
+                <div class="agreable-plans-banner rounded-3xl p-4 space-y-2.5">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Catégorie 3 • Plan Agréable</span>
+                            <h2 class="text-xl font-extrabold text-white mt-1.5 tracking-tight">Plan Agréable <span class="text-amber-300">3 JOURS</span></h2>
+                            <p class="text-xs text-teal-100 mt-0.5">Investissement rapide • Durée : <strong class="text-amber-300">3 JOURS</strong> (24h/24).</p>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-950 bg-amber-300 px-2.5 py-1 rounded-full shrink-0">3 Jours</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-white/15 text-[10px] text-teal-50">
+                        <div class="flex items-center gap-1.5"><i class="fas fa-shield-check text-amber-300"></i><span>Sécurité et transparence</span></div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-handshake text-amber-300"></i><span>Rentabilité garantie</span></div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-headset text-amber-300"></i><span>Service client disponible</span></div>
+                        <div class="flex items-center gap-1.5"><i class="fas fa-clock text-amber-300"></i><span>Gains sur 3 jours</span></div>
+                    </div>
+                </div>
+
+                <!-- LISTE DES 3 PLANS AGRÉABLES (3 JOURS) -->
+                <div id="agreable-plans-list" class="space-y-4 pt-2 pb-4"></div>
             </section>
 
             <!-- PAGE 3 : PLANS ACTIFS (AMBRE / ORANGE) -->
@@ -892,7 +942,7 @@
                     <select id="cs-topic" class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-indigo-600">
                         <option value="Recharge / Confirmation paiement">Recharge / Confirmation paiement</option>
                         <option value="Retrait en attente">Retrait en attente</option>
-                        <option value="Plans d'investissement (4j, 8j & 10j Pro)">Plans d'investissement (4j, 8j & 10j Pro)</option>
+                        <option value="Plans d'investissement (3j, 4j, 8j & 10j Pro)">Plans d'investissement (3j, 4j, 8j & 10j Pro)</option>
                         <option value="Parrainage / Bonus 250 FCFA">Parrainage / Bonus 250 FCFA</option>
                         <option value="Autre question">Autre question</option>
                     </select>
@@ -957,7 +1007,7 @@
             total: p.price + (p.daily * p.days)
         }));
 
-        /* 7 NOUVEAUX PLANS PROFESSIONNELS — DURÉE : 10 JOURS (EN BAS) */
+        /* 7 PLANS PROFESSIONNELS — DURÉE : 10 JOURS */
         const PROFESSIONAL_PLANS_7 = [
             { id: 'pro-plan-1', name: '🏅 Pro 1 — Business 10K (10j)', price: 10000, daily: 1500, days: 10 },
             { id: 'pro-plan-2', name: '💼 Pro 2 — Executive 15K (10j)', price: 15000, daily: 3000, days: 10 },
@@ -973,7 +1023,19 @@
             total: p.price + (p.daily * p.days)
         }));
 
-        const ALL_AVAILABLE_PLANS = [...INVESTMENT_PLANS_12, ...PROFESSIONAL_PLANS_7];
+        /* 3 PLANS AGRÉABLES — DURÉE : 3 JOURS */
+        const AGREABLE_PLANS_3 = [
+            { id: 'agreable-plan-1', name: '✨ Plan Agréable 1 — 150K (3j)', price: 150000, daily: 12000, days: 3 },
+            { id: 'agreable-plan-2', name: '🔥 Plan Agréable 2 — 250K (3j)', price: 250000, daily: 21000, days: 3 },
+            { id: 'agreable-plan-3', name: '🏆 Plan Agréable 3 — 300K (3j)', price: 300000, daily: 42000, days: 3 }
+        ].map(p => ({
+            ...p,
+            tier: 'agreable',
+            profit: p.daily * p.days,
+            total: p.price + (p.daily * p.days)
+        }));
+
+        const ALL_AVAILABLE_PLANS = [...INVESTMENT_PLANS_12, ...PROFESSIONAL_PLANS_7, ...AGREABLE_PLANS_3];
 
         const RECHARGE_NUMBERS = [
             { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' },
@@ -993,6 +1055,25 @@
         const newId = prefix => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
         const todayFR = () => new Date().toLocaleDateString('fr-FR');
         const onlyDigits = s => (s || '').replace(/\D/g, '');
+
+        function getWhatsAppUrlForPlan(plan) {
+            if (!plan) return CS_WHATSAPP_URL;
+            if (plan.tier === 'pro' || plan.tier === 'agreable' || plan.price >= 50000) {
+                return CS_FINANCE_WHATSAPP_URL;
+            }
+            return CS_WHATSAPP_URL;
+        }
+
+        function openWhatsAppDirect(url, fallbackModal = true) {
+            const targetUrl = url || CS_WHATSAPP_URL;
+            const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                window.location.href = targetUrl;
+                if (fallbackModal) {
+                    setTimeout(() => openCustomerServiceModal(), 800);
+                }
+            }
+        }
 
         function getCountryByCode(code) {
             return COUNTRIES.find(c => c.code === code) || COUNTRIES[0];
@@ -1398,13 +1479,14 @@
                             <p class="font-extrabold text-slate-900">${p.total.toLocaleString('fr-FR')} F</p>
                         </div>
                     </div>
-                    <button onclick="subscribePlan('${p.id}')" class="w-full plans-btn font-extrabold py-2 rounded-xl text-xs transition shadow-xs">
-                        Investir sur ce plan (${p.days} jours • 24h/24)
+                    <button onclick="subscribePlan('${p.id}')" class="w-full plans-btn font-extrabold py-2 rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-1.5">
+                        <i class="fab fa-whatsapp text-sm"></i>
+                        <span>Investir via WhatsApp (${p.days}j • 24h/24)</span>
                     </button>
                 </div>
             `).join('');
 
-            /* 2. RENDU DES 7 PLANS PROFESSIONNELS (EN BAS) */
+            /* 2. RENDU DES 7 PLANS PROFESSIONNELS */
             const proContainer = document.getElementById('pro-plans-list');
             if (proContainer) {
                 proContainer.innerHTML = PROFESSIONAL_PLANS_7.map(p => `
@@ -1431,8 +1513,42 @@
                             </div>
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full pro-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                            <i class="fas fa-crown text-[11px]"></i>
-                            <span>Investir Plan Professionnel (${p.days} jours)</span>
+                            <i class="fab fa-whatsapp text-sm"></i>
+                            <span>Investir Plan Pro via WhatsApp (${p.days}j)</span>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            /* 3. RENDU DES 3 PLANS AGRÉABLES (3 JOURS) AVEC ESPACEMENT */
+            const agreableContainer = document.getElementById('agreable-plans-list');
+            if (agreableContainer) {
+                agreableContainer.innerHTML = AGREABLE_PLANS_3.map(p => `
+                    <div class="rounded-2xl p-4 space-y-3 bg-gradient-to-br from-teal-950 via-teal-900 to-slate-900 border border-amber-400/70 shadow-md text-white">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-xs font-extrabold text-white">${p.name}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">${p.days} jours</span>
+                                <span class="text-xs font-extrabold text-amber-300">${formatFCFA(p.price)}</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-950/60 border border-teal-400/30 rounded-xl p-2.5 text-center">
+                            <div>
+                                <p class="text-teal-200/80">Gain / jour</p>
+                                <p class="font-extrabold text-emerald-300">+${p.daily.toLocaleString('fr-FR')} F</p>
+                            </div>
+                            <div>
+                                <p class="text-teal-200/80">Gain (${p.days}j)</p>
+                                <p class="font-extrabold text-amber-300">+${p.profit.toLocaleString('fr-FR')} F</p>
+                            </div>
+                            <div>
+                                <p class="text-teal-200/80">Total (${p.days}j)</p>
+                                <p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p>
+                            </div>
+                        </div>
+                        <button onclick="subscribePlan('${p.id}')" class="w-full agreable-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                            <span>Investir Plan Agréable via WhatsApp (${p.days}j)</span>
                         </button>
                     </div>
                 `).join('');
@@ -1440,44 +1556,44 @@
         }
 
         function subscribePlan(planId) {
-            if (!currentUser) return;
             const plan = ALL_AVAILABLE_PLANS.find(x => x.id === planId);
             if (!plan) return;
 
-            if (currentUser.balance < plan.price) {
-                notify(`Solde insuffisant (${formatFCFA(plan.price)} requis).`, 'error');
-                return navigateTo('recharge');
+            const waUrl = getWhatsAppUrlForPlan(plan);
+            const contactLabel = waUrl === CS_FINANCE_WHATSAPP_URL ? "l'Administrateur financier" : "le Service Client";
+
+            if (currentUser && currentUser.balance >= plan.price) {
+                const now = Date.now();
+                currentUser.balance -= plan.price;
+                currentUser.activePlans.unshift({
+                    id: newId('PCK'),
+                    name: plan.name,
+                    price: plan.price,
+                    daily: plan.daily,
+                    totalDays: plan.days,
+                    daysLeft: plan.days,
+                    earnedSoFar: 0,
+                    capitalReturned: false,
+                    purchasedAt: now,
+                    lastCreditAt: now
+                });
+
+                transactionsDB.unshift({
+                    id: newId('TX'),
+                    userPhone: currentUser.phone,
+                    userName: currentUser.name,
+                    category: 'pack',
+                    type: `Achat ${plan.name}`,
+                    amount: -plan.price,
+                    status: 'Validé',
+                    date: todayFR()
+                });
+
+                saveData();
             }
 
-            const now = Date.now();
-            currentUser.balance -= plan.price;
-            currentUser.activePlans.unshift({
-                id: newId('PCK'),
-                name: plan.name,
-                price: plan.price,
-                daily: plan.daily,
-                totalDays: plan.days,
-                daysLeft: plan.days,
-                earnedSoFar: 0,
-                capitalReturned: false,
-                purchasedAt: now,
-                lastCreditAt: now
-            });
-
-            transactionsDB.unshift({
-                id: newId('TX'),
-                userPhone: currentUser.phone,
-                userName: currentUser.name,
-                category: 'pack',
-                type: `Achat ${plan.name}`,
-                amount: -plan.price,
-                status: 'Validé',
-                date: todayFR()
-            });
-
-            saveData();
-            notify(`${plan.name} activé (${plan.days} jours) ! Première réclamation disponible dans 24h exactes.`);
-            navigateTo('packs');
+            notify(`Ouverture de WhatsApp (${contactLabel}) pour ${plan.name}…`, 'success');
+            openWhatsAppDirect(waUrl, true);
         }
 
         function saveData() {
