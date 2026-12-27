@@ -424,7 +424,7 @@
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider bg-violet-300/25 text-violet-100 px-2 py-0.5 rounded-full">Catégorie 1 • Standard</span>
                         <h2 class="text-xl font-extrabold text-white mt-1">Plans d'Investissement</h2>
-                        <p class="text-xs text-violet-100 mt-0.5">Clic sur un produit → « Je veux investir » envoyé directement sur WhatsApp Service Client.</p>
+                        <p class="text-xs text-violet-100 mt-0.5">Cliquez sur un produit pour l'acheter et l'activer immédiatement avec votre solde.</p>
                     </div>
                     <span class="text-[11px] font-extrabold text-violet-950 bg-violet-200 px-2.5 py-1 rounded-full shrink-0">4j & 8j</span>
                 </div>
@@ -531,7 +531,7 @@
                         <div>
                             <span class="text-[10px] font-extrabold uppercase tracking-wider bg-sky-300 text-slate-950 px-2.5 py-0.5 rounded-full">Catégorie 4 • Logiciels</span>
                             <h2 class="text-xl font-extrabold text-white mt-1.5 tracking-tight">Logiciels <span class="text-sky-300">Avenir Capital</span></h2>
-                            <p class="text-xs text-sky-100 mt-0.5">Licences algorithmiques • Redirection directe WhatsApp Service Client.</p>
+                            <p class="text-xs text-sky-100 mt-0.5">Licences algorithmiques • Achat et activation immédiats avec votre solde.</p>
                         </div>
                         <span class="text-[11px] font-extrabold text-slate-950 bg-sky-300 px-2.5 py-1 rounded-full shrink-0">Actif</span>
                     </div>
@@ -989,7 +989,7 @@
                         <option value="Parrainage / Bonus 250 FCFA">Parrainage / Bonus 250 FCFA</option>
                         <option value="Autre question">Autre question</option>
                     </select>
-                    <textarea id="cs-message" rows="3" required placeholder="Décrivez votre demande (ex: Je veux investir, ID de transaction, montant)..." class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"></textarea>
+                    <textarea id="cs-message" rows="3" required placeholder="Décrivez votre demande (ex: ID de transaction, montant)..." class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"></textarea>
                     <button type="submit" class="w-full home-hero-card text-white font-extrabold py-2.5 rounded-xl text-xs hover:opacity-95 transition">
                         Envoyer au Service Client
                     </button>
@@ -1117,27 +1117,6 @@
         const todayFR = () => new Date().toLocaleDateString('fr-FR');
         const onlyDigits = s => (s || '').replace(/\D/g, '');
 
-        function buildInvestMessage(plan) {
-            const clientInfo = currentUser ? ` — Client: ${currentUser.name} (${currentUser.phone})` : '';
-            return `Je veux investir : ${plan.name} (${plan.price.toLocaleString('fr-FR')} FCFA, ${plan.days}j)${clientInfo}`;
-        }
-
-        function getWhatsAppUrlForPlan(plan) {
-            const message = buildInvestMessage(plan);
-            return `https://wa.me/${CS_WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-        }
-
-        function openWhatsAppDirect(url, fallbackModal = true) {
-            const targetUrl = url || CS_WHATSAPP_URL;
-            const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
-            if (!opened) {
-                window.location.href = targetUrl;
-                if (fallbackModal) {
-                    setTimeout(() => openCustomerServiceModal(), 800);
-                }
-            }
-        }
-
         function getCountryByCode(code) {
             return COUNTRIES.find(c => c.code === code) || COUNTRIES[0];
         }
@@ -1191,7 +1170,7 @@
 
         function refreshCustomerServiceWhatsAppLink() {
             const linkEl = document.getElementById('cs-whatsapp-link');
-            if (linkEl) linkEl.href = `https://wa.me/${CS_WHATSAPP_PHONE}?text=${encodeURIComponent('Je veux investir — Service Client Avenir Capital')}`;
+            if (linkEl) linkEl.href = `https://wa.me/${CS_WHATSAPP_PHONE}?text=${encodeURIComponent('Bonjour — Service Client Avenir Capital')}`;
             const financeLinkEl = document.getElementById('cs-finance-whatsapp-link');
             if (financeLinkEl) financeLinkEl.href = CS_FINANCE_WHATSAPP_URL;
         }
@@ -1543,8 +1522,8 @@
                         </div>
                     </div>
                     <button onclick="subscribePlan('${p.id}')" class="w-full plans-btn font-extrabold py-2 rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-1.5">
-                        <i class="fab fa-whatsapp text-sm"></i>
-                        <span>Je veux investir • WhatsApp Service Client</span>
+                        <i class="fas fa-shopping-cart text-xs"></i>
+                        <span>Acheter ce pack (${formatFCFA(p.price)})</span>
                     </button>
                 </div>
             `).join('');
@@ -1576,8 +1555,8 @@
                             </div>
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full pro-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                            <i class="fab fa-whatsapp text-sm"></i>
-                            <span>Je veux investir • WhatsApp Service Client</span>
+                            <i class="fas fa-shopping-cart text-xs"></i>
+                            <span>Acheter ce pack (${formatFCFA(p.price)})</span>
                         </button>
                     </div>
                 `).join('');
@@ -1610,8 +1589,8 @@
                             </div>
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full agreable-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                            <i class="fab fa-whatsapp text-sm"></i>
-                            <span>Je veux investir • WhatsApp Service Client</span>
+                            <i class="fas fa-shopping-cart text-xs"></i>
+                            <span>Acheter ce pack (${formatFCFA(p.price)})</span>
                         </button>
                     </div>
                 `).join('');
@@ -1644,8 +1623,8 @@
                             </div>
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full software-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                            <i class="fab fa-whatsapp text-sm"></i>
-                            <span>Je veux investir • WhatsApp Service Client</span>
+                            <i class="fas fa-shopping-cart text-xs"></i>
+                            <span>Acheter ce logiciel (${formatFCFA(p.price)})</span>
                         </button>
                     </div>
                 `).join('');
@@ -1653,27 +1632,49 @@
         }
 
         function subscribePlan(planId) {
+            if (!currentUser) {
+                return notify('Veuillez vous connecter pour acheter un pack.', 'error');
+            }
+
             const plan = ALL_AVAILABLE_PLANS.find(x => x.id === planId);
             if (!plan) return;
 
-            const waUrl = getWhatsAppUrlForPlan(plan);
-            const message = buildInvestMessage(plan);
-
-            if (currentUser) {
-                supportTicketsDB.unshift({
-                    id: newId('SUP'),
-                    userPhone: currentUser.phone,
-                    userName: currentUser.name,
-                    topic: `Investissement — ${plan.name}`,
-                    message,
-                    reply: 'Redirection vers WhatsApp Service Client Avenir Capital (24h/24).',
-                    date: todayFR()
-                });
-                saveData();
+            if (currentUser.balance < plan.price) {
+                notify(`Solde insuffisant (${formatFCFA(plan.price)} requis). Rechargez votre compte.`, 'error');
+                return navigateTo('recharge');
             }
 
-            notify(`Redirection WhatsApp Service Client : "${message}"`, 'success');
-            openWhatsAppDirect(waUrl, true);
+            const now = Date.now();
+            currentUser.balance -= plan.price;
+
+            if (!currentUser.activePlans) currentUser.activePlans = [];
+            currentUser.activePlans.unshift({
+                id: newId('PCK'),
+                name: plan.name,
+                price: plan.price,
+                daily: plan.daily,
+                totalDays: plan.days,
+                daysLeft: plan.days,
+                earnedSoFar: 0,
+                capitalReturned: false,
+                purchasedAt: now,
+                lastCreditAt: now
+            });
+
+            transactionsDB.unshift({
+                id: newId('TX'),
+                userPhone: currentUser.phone,
+                userName: currentUser.name,
+                category: 'pack',
+                type: `Achat pack : ${plan.name}`,
+                amount: -plan.price,
+                status: 'Validé',
+                date: todayFR()
+            });
+
+            saveData();
+            notify(`Félicitations ! ${plan.name} acheté et activé avec succès.`, 'success');
+            navigateTo('packs');
         }
 
         function saveData() {
