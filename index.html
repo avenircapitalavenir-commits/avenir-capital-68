@@ -97,6 +97,21 @@
             background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 100%);
         }
 
+        /* LOGICIELS AVENIR CAPITAL - CYAN / INDIGO */
+        .software-banner-card {
+            background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #312e81 100%);
+            border: 1.5px solid #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 8px 22px rgba(3, 105, 161, 0.22);
+        }
+        .software-btn {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+        }
+        .software-btn:hover {
+            background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 100%);
+        }
+
         /* PLANS ACTIFS - AMBRE / ORANGE */
         .packs-banner-card {
             background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
@@ -186,7 +201,7 @@
                 <i class="fas fa-landmark text-sky-300 text-2xl"></i>
             </div>
             <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Avenir <span class="text-indigo-600">Capital</span></h1>
-            <p class="text-slate-500 text-sm mt-1.5">Investissement (3j Agréable, 4j, 8j & 10j Pro), parrainage 250 F, recharges & retraits</p>
+            <p class="text-slate-500 text-sm mt-1.5">Investissement (3j Agréable, 4j, 8j, 10j Pro & Logiciels), parrainage 250 F, recharges & retraits</p>
         </div>
 
         <div class="real-card rounded-3xl p-6">
@@ -357,7 +372,7 @@
                             <i class="fas fa-chart-line"></i>
                         </div>
                         <p class="text-sm font-extrabold text-slate-900">Investissement</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Standard, Pro (10j) & Agréable (3j)</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Standard, Pro, 3j & Logiciels</p>
                     </button>
 
                     <button onclick="navigateTo('packs')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-amber-600 hover:border-amber-500 transition">
@@ -402,14 +417,14 @@
                 </div>
             </section>
 
-            <!-- PAGE 2 : INVESTISSEMENT (STANDARDS + PROFESSIONNELS + PLAN AGRÉABLE 3 JOURS) -->
+            <!-- PAGE 2 : INVESTISSEMENT (STANDARDS + PROFESSIONNELS + PLAN AGRÉABLE 3 JOURS + LOGICIELS) -->
             <section id="page-plans" class="hidden space-y-5">
                 <!-- EN-TÊTE PLANS STANDARDS (EN HAUT) -->
                 <div class="plans-banner-card rounded-2xl p-4 flex justify-between items-center">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider bg-violet-300/25 text-violet-100 px-2 py-0.5 rounded-full">Catégorie 1 • Standard</span>
                         <h2 class="text-xl font-extrabold text-white mt-1">Plans d'Investissement</h2>
-                        <p class="text-xs text-violet-100 mt-0.5">Clic sur un plan → ouverture directe WhatsApp (Service Client / Admin).</p>
+                        <p class="text-xs text-violet-100 mt-0.5">Clic sur un produit → « Je veux investir » envoyé directement sur WhatsApp Service Client.</p>
                     </div>
                     <span class="text-[11px] font-extrabold text-violet-950 bg-violet-200 px-2.5 py-1 rounded-full shrink-0">4j & 8j</span>
                 </div>
@@ -495,7 +510,35 @@
                 </div>
 
                 <!-- LISTE DES 3 PLANS AGRÉABLES (3 JOURS) -->
-                <div id="agreable-plans-list" class="space-y-4 pt-2 pb-4"></div>
+                <div id="agreable-plans-list" class="space-y-4 pt-2"></div>
+
+                <!-- SÉPARATEUR & ESPACEMENT VERS LOGICIELS AVENIR CAPITAL -->
+                <div class="pt-6 pb-3 relative">
+                    <div class="absolute inset-0 flex items-center pt-3" aria-hidden="true">
+                        <div class="w-full border-t-2 border-dashed border-sky-400"></div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <span class="bg-sky-950 text-sky-200 border border-sky-400 px-4 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-sm flex items-center gap-1.5">
+                            <i class="fas fa-microchip text-sky-300"></i>
+                            <span>Logiciels d'Investissement</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- BANNIÈRE LOGICIELS -->
+                <div class="software-banner-card rounded-3xl p-4 space-y-2.5">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-sky-300 text-slate-950 px-2.5 py-0.5 rounded-full">Catégorie 4 • Logiciels</span>
+                            <h2 class="text-xl font-extrabold text-white mt-1.5 tracking-tight">Logiciels <span class="text-sky-300">Avenir Capital</span></h2>
+                            <p class="text-xs text-sky-100 mt-0.5">Licences algorithmiques • Redirection directe WhatsApp Service Client.</p>
+                        </div>
+                        <span class="text-[11px] font-extrabold text-slate-950 bg-sky-300 px-2.5 py-1 rounded-full shrink-0">Actif</span>
+                    </div>
+                </div>
+
+                <!-- LISTE DES LOGICIELS -->
+                <div id="software-plans-list" class="space-y-3 pt-1 pb-4"></div>
             </section>
 
             <!-- PAGE 3 : PLANS ACTIFS (AMBRE / ORANGE) -->
@@ -942,11 +985,11 @@
                     <select id="cs-topic" class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs font-bold text-slate-900 focus:outline-none focus:border-indigo-600">
                         <option value="Recharge / Confirmation paiement">Recharge / Confirmation paiement</option>
                         <option value="Retrait en attente">Retrait en attente</option>
-                        <option value="Plans d'investissement (3j, 4j, 8j & 10j Pro)">Plans d'investissement (3j, 4j, 8j & 10j Pro)</option>
+                        <option value="Plans d'investissement (3j, 4j, 8j, 10j Pro & Logiciels)">Plans d'investissement (3j, 4j, 8j, 10j Pro & Logiciels)</option>
                         <option value="Parrainage / Bonus 250 FCFA">Parrainage / Bonus 250 FCFA</option>
                         <option value="Autre question">Autre question</option>
                     </select>
-                    <textarea id="cs-message" rows="3" required placeholder="Décrivez votre demande (ex: ID de transaction, montant, question)..." class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"></textarea>
+                    <textarea id="cs-message" rows="3" required placeholder="Décrivez votre demande (ex: Je veux investir, ID de transaction, montant)..." class="w-full bg-white border border-slate-300 rounded-xl py-2 px-3 text-xs text-slate-900 focus:outline-none focus:border-indigo-600"></textarea>
                     <button type="submit" class="w-full home-hero-card text-white font-extrabold py-2.5 rounded-xl text-xs hover:opacity-95 transition">
                         Envoyer au Service Client
                     </button>
@@ -966,6 +1009,7 @@
         const SHIPPING_FEE_MESSAGE = "Payer les frais d'expédition pour pouvoir recevoir votre demande de retrait";
         const REFERRAL_BONUS = 250;
         const REFERRAL_BASE_URL = 'https://avenircapitalavenir-commits.github.io/avenir-capital-68/';
+        const CS_WHATSAPP_PHONE = '2250556848202';
         const CS_WHATSAPP_URL = 'https://wa.me/message/MADIVW3PNLKRL1';
         const CS_FINANCE_WHATSAPP_URL = 'https://wa.me/message/JZ2NUACKZ6TWD1';
         const TEST_MODE = false;
@@ -1035,7 +1079,24 @@
             total: p.price + (p.daily * p.days)
         }));
 
-        const ALL_AVAILABLE_PLANS = [...INVESTMENT_PLANS_12, ...PROFESSIONAL_PLANS_7, ...AGREABLE_PLANS_3];
+        /* LOGICIELS AVENIR CAPITAL */
+        const SOFTWARE_PLANS = [
+            { id: 'soft-1', name: '🤖 Logiciel Avenir Bot Trader (7j)', price: 25000, daily: 3200, days: 7 },
+            { id: 'soft-2', name: '📊 Logiciel Avenir Analytics Pro (10j)', price: 60000, daily: 7500, days: 10 },
+            { id: 'soft-3', name: '🛡️ Logiciel Avenir AI Quant Suite (14j)', price: 120000, daily: 14000, days: 14 }
+        ].map(p => ({
+            ...p,
+            tier: 'software',
+            profit: p.daily * p.days,
+            total: p.price + (p.daily * p.days)
+        }));
+
+        const ALL_AVAILABLE_PLANS = [
+            ...INVESTMENT_PLANS_12,
+            ...PROFESSIONAL_PLANS_7,
+            ...AGREABLE_PLANS_3,
+            ...SOFTWARE_PLANS
+        ];
 
         const RECHARGE_NUMBERS = [
             { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' },
@@ -1056,12 +1117,14 @@
         const todayFR = () => new Date().toLocaleDateString('fr-FR');
         const onlyDigits = s => (s || '').replace(/\D/g, '');
 
+        function buildInvestMessage(plan) {
+            const clientInfo = currentUser ? ` — Client: ${currentUser.name} (${currentUser.phone})` : '';
+            return `Je veux investir : ${plan.name} (${plan.price.toLocaleString('fr-FR')} FCFA, ${plan.days}j)${clientInfo}`;
+        }
+
         function getWhatsAppUrlForPlan(plan) {
-            if (!plan) return CS_WHATSAPP_URL;
-            if (plan.tier === 'pro' || plan.tier === 'agreable' || plan.price >= 50000) {
-                return CS_FINANCE_WHATSAPP_URL;
-            }
-            return CS_WHATSAPP_URL;
+            const message = buildInvestMessage(plan);
+            return `https://wa.me/${CS_WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
         }
 
         function openWhatsAppDirect(url, fallbackModal = true) {
@@ -1128,7 +1191,7 @@
 
         function refreshCustomerServiceWhatsAppLink() {
             const linkEl = document.getElementById('cs-whatsapp-link');
-            if (linkEl) linkEl.href = CS_WHATSAPP_URL;
+            if (linkEl) linkEl.href = `https://wa.me/${CS_WHATSAPP_PHONE}?text=${encodeURIComponent('Je veux investir — Service Client Avenir Capital')}`;
             const financeLinkEl = document.getElementById('cs-finance-whatsapp-link');
             if (financeLinkEl) financeLinkEl.href = CS_FINANCE_WHATSAPP_URL;
         }
@@ -1481,7 +1544,7 @@
                     </div>
                     <button onclick="subscribePlan('${p.id}')" class="w-full plans-btn font-extrabold py-2 rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-1.5">
                         <i class="fab fa-whatsapp text-sm"></i>
-                        <span>Investir via WhatsApp (${p.days}j • 24h/24)</span>
+                        <span>Je veux investir • WhatsApp Service Client</span>
                     </button>
                 </div>
             `).join('');
@@ -1514,7 +1577,7 @@
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full pro-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
                             <i class="fab fa-whatsapp text-sm"></i>
-                            <span>Investir Plan Pro via WhatsApp (${p.days}j)</span>
+                            <span>Je veux investir • WhatsApp Service Client</span>
                         </button>
                     </div>
                 `).join('');
@@ -1548,7 +1611,41 @@
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full agreable-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
                             <i class="fab fa-whatsapp text-sm"></i>
-                            <span>Investir Plan Agréable via WhatsApp (${p.days}j)</span>
+                            <span>Je veux investir • WhatsApp Service Client</span>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            /* 4. RENDU DES LOGICIELS AVENIR CAPITAL */
+            const softwareContainer = document.getElementById('software-plans-list');
+            if (softwareContainer) {
+                softwareContainer.innerHTML = SOFTWARE_PLANS.map(p => `
+                    <div class="rounded-2xl p-4 space-y-3 bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 border border-sky-400/70 shadow-md text-white">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-xs font-extrabold text-white">${p.name}</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-300 text-slate-950">${p.days}j</span>
+                                <span class="text-xs font-extrabold text-sky-300">${formatFCFA(p.price)}</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-950/60 border border-sky-400/30 rounded-xl p-2.5 text-center">
+                            <div>
+                                <p class="text-sky-200/80">Gain / jour</p>
+                                <p class="font-extrabold text-emerald-300">+${p.daily.toLocaleString('fr-FR')} F</p>
+                            </div>
+                            <div>
+                                <p class="text-sky-200/80">Gain (${p.days}j)</p>
+                                <p class="font-extrabold text-sky-300">+${p.profit.toLocaleString('fr-FR')} F</p>
+                            </div>
+                            <div>
+                                <p class="text-sky-200/80">Total (${p.days}j)</p>
+                                <p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p>
+                            </div>
+                        </div>
+                        <button onclick="subscribePlan('${p.id}')" class="w-full software-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
+                            <i class="fab fa-whatsapp text-sm"></i>
+                            <span>Je veux investir • WhatsApp Service Client</span>
                         </button>
                     </div>
                 `).join('');
@@ -1560,39 +1657,22 @@
             if (!plan) return;
 
             const waUrl = getWhatsAppUrlForPlan(plan);
-            const contactLabel = waUrl === CS_FINANCE_WHATSAPP_URL ? "l'Administrateur financier" : "le Service Client";
+            const message = buildInvestMessage(plan);
 
-            if (currentUser && currentUser.balance >= plan.price) {
-                const now = Date.now();
-                currentUser.balance -= plan.price;
-                currentUser.activePlans.unshift({
-                    id: newId('PCK'),
-                    name: plan.name,
-                    price: plan.price,
-                    daily: plan.daily,
-                    totalDays: plan.days,
-                    daysLeft: plan.days,
-                    earnedSoFar: 0,
-                    capitalReturned: false,
-                    purchasedAt: now,
-                    lastCreditAt: now
-                });
-
-                transactionsDB.unshift({
-                    id: newId('TX'),
+            if (currentUser) {
+                supportTicketsDB.unshift({
+                    id: newId('SUP'),
                     userPhone: currentUser.phone,
                     userName: currentUser.name,
-                    category: 'pack',
-                    type: `Achat ${plan.name}`,
-                    amount: -plan.price,
-                    status: 'Validé',
+                    topic: `Investissement — ${plan.name}`,
+                    message,
+                    reply: 'Redirection vers WhatsApp Service Client Avenir Capital (24h/24).',
                     date: todayFR()
                 });
-
                 saveData();
             }
 
-            notify(`Ouverture de WhatsApp (${contactLabel}) pour ${plan.name}…`, 'success');
+            notify(`Redirection WhatsApp Service Client : "${message}"`, 'success');
             openWhatsAppDirect(waUrl, true);
         }
 
