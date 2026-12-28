@@ -564,7 +564,7 @@
                 <div id="my-purchased-packs-list" class="space-y-2.5"></div>
             </section>
 
-            <!-- PAGE 4 : RECHARGE (BLEU ROYAL) -->
+            <!-- PAGE 4 : RECHARGE (BLEU ROYAL - NUMÉROS SÉPARÉS) -->
             <section id="page-recharge" class="hidden space-y-4">
                 <div class="flex justify-between items-center">
                     <button type="button" onclick="handleRechargeBackButton()" class="text-xs font-extrabold text-blue-700 hover:underline flex items-center gap-1">
@@ -591,7 +591,7 @@
                     </div>
 
                     <div class="space-y-2.5 pt-1">
-                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('Wave', '0161778797')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('Wave', '0100725497')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
                             <span class="text-sm font-extrabold text-white">Wave</span>
                             <i class="fas fa-chevron-right text-xs text-sky-300"></i>
                         </button>
@@ -616,19 +616,28 @@
                         </button>
                     </div>
 
+                    <!-- AFFICHAGE UNIQUEMENT DU NUMÉRO DE L'OPÉRATEUR CHOISI -->
                     <div>
-                        <label class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéros Mobile Money (Cliquer pour copier)</label>
-                        <div id="recharge-numbers-list" class="space-y-2"></div>
+                        <label id="selected-op-card-label" class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéro Wave (Cliquer pour copier)</label>
+                        <div id="recharge-selected-number-box" class="flex items-center justify-between bg-slate-950/85 border border-sky-400/60 rounded-xl px-4 py-3">
+                            <div>
+                                <p id="selected-op-badge" class="text-[11px] text-sky-300 font-semibold">Wave</p>
+                                <p id="copied-number-display" class="text-base font-extrabold text-white font-mono tracking-wide">0100725497</p>
+                            </div>
+                            <button type="button" onclick="copySelectedRechargeNumber()" class="px-3.5 py-1.5 rounded-lg recharge-accent-btn text-xs font-extrabold">
+                                Copier
+                            </button>
+                        </div>
                     </div>
 
                     <div class="bg-slate-950/80 border border-blue-800 text-white rounded-xl p-3 flex items-center justify-between text-xs">
                         <div>
-                            <span class="text-slate-400">Opérateur :</span>
+                            <span class="text-slate-400">Mode choisi :</span>
                             <strong id="selected-op-label" class="text-sky-300 ml-1">Wave</strong>
                         </div>
                         <div>
-                            <span class="text-slate-400">Numéro / Lien :</span>
-                            <strong id="copied-number-display" class="font-mono text-sky-200 ml-1">0161778797</strong>
+                            <span class="text-slate-400">Statut :</span>
+                            <strong class="text-emerald-300 ml-1">Numéro dédié</strong>
                         </div>
                     </div>
 
@@ -666,7 +675,7 @@
                         </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">Numéro / Canal :</span>
-                            <strong id="confirm-number" class="font-mono text-sky-300">0161778797</strong>
+                            <strong id="confirm-number" class="font-mono text-sky-300">0100725497</strong>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">Montant à créditer :</span>
@@ -1098,14 +1107,15 @@
             ...SOFTWARE_PLANS
         ];
 
-        const RECHARGE_NUMBERS = [
-            { op: 'Moov Money', label: 'Moov Money', phone: '0104217547' },
-            { op: 'Wave', label: 'Wave', phone: '0161778797' },
-            { op: 'MTN Money', label: 'MTN Money', phone: '0545576710' }
-        ];
+        /* NUMÉROS SÉPARÉS PAR OPÉRATEUR (WAVE : 0100725497) */
+        const RECHARGE_NUMBERS = {
+            'Wave': '0100725497',
+            'MTN Money': '0545576710',
+            'Moov Money': '0104217547'
+        };
 
         let selectedOperator = 'Wave';
-        let copiedNumber = '0161778797';
+        let copiedNumber = RECHARGE_NUMBERS['Wave'];
         let pendingRechargeDraft = null;
         let rechargeSubView = 'home';
         let currentUser = null;
@@ -1200,7 +1210,7 @@
         window.onload = () => {
             initCountrySelectors();
             syncWalletMethodButtons();
-            renderRechargeNumbers();
+            applySelectedOperatorNumber('Wave', RECHARGE_NUMBERS['Wave']);
             renderPlans();
             syncRechargeAmountFromHome();
             refreshCustomerServiceWhatsAppLink();
@@ -1430,28 +1440,20 @@
             }
         }
 
-        function renderRechargeNumbers() {
-            const container = document.getElementById('recharge-numbers-list');
-            container.innerHTML = RECHARGE_NUMBERS.map(item => `
-                <div class="flex items-center justify-between bg-slate-950/80 border border-blue-800 rounded-xl px-3.5 py-2.5">
-                    <div>
-                        <p class="text-[11px] text-sky-300 font-semibold">${item.label}</p>
-                        <p class="text-sm font-extrabold text-white font-mono">${item.phone}</p>
-                    </div>
-                    <button type="button" onclick="copyRechargeNumber('${item.op}', '${item.phone}')" class="px-3 py-1 rounded-lg recharge-accent-btn text-xs font-extrabold">
-                        Copier
-                    </button>
-                </div>
-            `).join('');
+        /* GESTION SÉPARÉE DES NUMÉROS DE RECHARGE */
+        function applySelectedOperatorNumber(op, phone) {
+            const resolvedPhone = phone || RECHARGE_NUMBERS[op] || RECHARGE_NUMBERS['Wave'];
+            selectedOperator = op;
+            copiedNumber = resolvedPhone;
+            document.getElementById('selected-op-card-label').innerText = `Numéro ${op} (Cliquer pour copier)`;
+            document.getElementById('selected-op-badge').innerText = op;
+            document.getElementById('selected-op-label').innerText = op;
+            document.getElementById('copied-number-display').innerText = resolvedPhone;
         }
 
-        function copyRechargeNumber(op, phone) {
-            selectedOperator = op;
-            copiedNumber = phone;
-            navigator.clipboard?.writeText(phone).catch(() => {});
-            document.getElementById('selected-op-label').innerText = op;
-            document.getElementById('copied-number-display').innerText = phone;
-            notify(`Numéro ${op} (${phone}) copié.`);
+        function copySelectedRechargeNumber() {
+            navigator.clipboard?.writeText(copiedNumber).catch(() => {});
+            notify(`Numéro ${selectedOperator} (${copiedNumber}) copié.`);
         }
 
         function syncRechargeAmountFromHome() {
@@ -1481,7 +1483,7 @@
                 return notify('Montant minimum : 1 000 FCFA.', 'error');
             }
             document.getElementById('recharge-amount').value = amount;
-            copyRechargeNumber(op, phone);
+            applySelectedOperatorNumber(op, phone);
             backToRechargeStep1(true);
         }
 
@@ -1994,10 +1996,11 @@
             if (!txid) return notify('Veuillez renseigner l\'ID de transaction.', 'error');
             if (transactionsDB.some(t => t.txid === txid)) return notify('Cet ID de transaction a déjà été utilisé.', 'error');
 
-            pendingRechargeDraft = { amount, txid, operator: selectedOperator, number: copiedNumber };
+            const activeNumber = RECHARGE_NUMBERS[selectedOperator] || copiedNumber;
+            pendingRechargeDraft = { amount, txid, operator: selectedOperator, number: activeNumber };
 
             document.getElementById('confirm-op').innerText = selectedOperator;
-            document.getElementById('confirm-number').innerText = copiedNumber;
+            document.getElementById('confirm-number').innerText = activeNumber;
             document.getElementById('confirm-amount').innerText = formatFCFA(amount);
             document.getElementById('confirm-txid').innerText = txid;
             document.getElementById('confirm-payment-checkbox').checked = false;
