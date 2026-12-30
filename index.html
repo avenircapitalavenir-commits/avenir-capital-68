@@ -11,7 +11,7 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
+            background: radial-gradient(circle at top, #eef2ff 0%, #f8fafc 45%, #ecfeff 100%);
             color: #0f172a;
             padding-bottom: 92px;
             user-select: none;
@@ -21,14 +21,14 @@
         .real-card {
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
         }
 
-        /* ACCUEIL (TABLEAU DE BORD) - INDIGO / ÉMERAUDE */
+        /* ACCUEIL (TABLEAU DE BORD) - INDIGO / CYAN / ÉMERAUDE */
         .home-hero-card {
-            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0f766e 100%);
-            border: 1px solid #38bdf8;
-            box-shadow: 0 10px 25px rgba(30, 27, 75, 0.22);
+            background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 48%, #0284c7 82%, #0d9488 100%);
+            border: 1.5px solid #67e8f9;
+            box-shadow: 0 14px 30px rgba(30, 27, 75, 0.28);
         }
         .home-accent-btn {
             background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 100%);
@@ -38,24 +38,24 @@
             background: linear-gradient(135deg, #7dd3fc 0%, #5eead4 100%);
         }
 
-        /* RETRAIT - ÉMERAUDE / CYAN */
+        /* RETRAIT - ÉMERAUDE / CYAN / LIME */
         .withdraw-hero-card {
-            background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #0f766e 100%);
-            border: 1px solid #34d399;
+            background: linear-gradient(135deg, #064e3b 0%, #059669 55%, #0891b2 100%);
+            border: 1.5px solid #6ee7b7;
             color: #ffffff;
-            box-shadow: 0 8px 22px rgba(4, 120, 87, 0.22);
+            box-shadow: 0 12px 26px rgba(5, 150, 105, 0.28);
         }
         .withdraw-btn {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
             color: #ffffff;
         }
         .withdraw-btn:hover {
-            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            background: linear-gradient(135deg, #34d399 0%, #14b8a6 100%);
         }
 
         /* PLANS D'INVESTISSEMENT - VIOLET / POURPRE */
         .plans-banner-card {
-            background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+            background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);
             border: 1px solid #c4b5fd;
             color: #ffffff;
         }
@@ -114,7 +114,7 @@
 
         /* PLANS ACTIFS - AMBRE / ORANGE */
         .packs-banner-card {
-            background: linear-gradient(135deg, #7c2d12 0%, #b45309 100%);
+            background: linear-gradient(135deg, #7c2d12 0%, #d97706 100%);
             border: 1px solid #fcd34d;
             color: #ffffff;
         }
@@ -126,41 +126,47 @@
             background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
         }
 
-        /* RECHARGE - BLEU ROYAL / NUIT */
+        /* RECHARGE - BLEU ÉLECTRIQUE / CYAN / WAVE */
         .recharge-dark-card {
-            background: linear-gradient(160deg, #090d16 0%, #172554 65%, #1e3a8a 100%);
-            border: 1px solid #60a5fa;
+            background: linear-gradient(155deg, #090d16 0%, #1d4ed8 55%, #0284c7 100%);
+            border: 1.5px solid #7dd3fc;
             color: #ffffff;
-            box-shadow: 0 8px 24px rgba(23, 37, 84, 0.28);
+            box-shadow: 0 12px 28px rgba(29, 78, 216, 0.30);
         }
         .recharge-method-btn {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            border: 1px solid #475569;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            border: 1px solid #38bdf8;
             transition: all 0.2s ease;
         }
-        .recharge-method-btn:hover {
-            border-color: #60a5fa;
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        .recharge-method-btn:hover:not(:disabled) {
+            border-color: #a5f3fc;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%);
             transform: translateY(-1px);
         }
+        .recharge-disabled-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px dashed #64748b;
+            opacity: 0.72;
+            cursor: not-allowed;
+        }
         .recharge-accent-btn {
-            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
             color: #ffffff;
         }
         .recharge-accent-btn:hover {
-            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            background: linear-gradient(135deg, #7dd3fc 0%, #3b82f6 100%);
         }
 
-        /* ÉQUIPE & PORTEFEUILLE - ROSE / FUCHSIA */
+        /* ÉQUIPE & PORTEFEUILLE - ROSE / FUCHSIA / VIOLET */
         .team-banner-card {
-            background: linear-gradient(135deg, #831843 0%, #be185d 100%);
-            border: 1px solid #f9a8d4;
+            background: linear-gradient(135deg, #831843 0%, #db2777 60%, #9333ea 100%);
+            border: 1.5px solid #f9a8d4;
             color: #ffffff;
         }
         .wallet-rose-card {
-            background: linear-gradient(155deg, #ffffff 0%, #fdf2f8 60%, #fce7f3 100%);
-            border: 1px solid #ec4899;
-            box-shadow: 0 4px 16px rgba(236, 72, 153, 0.14);
+            background: linear-gradient(155deg, #ffffff 0%, #fdf2f8 55%, #fae8ff 100%);
+            border: 1.5px solid #ec4899;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.16);
         }
         .wallet-rose-btn {
             background: linear-gradient(135deg, #db2777 0%, #9d174d 100%);
@@ -171,7 +177,7 @@
             background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
         }
 
-        .nav-active { color: #2563eb; }
+        .nav-active { transform: translateY(-1px); }
         .nav-active i { transform: translateY(-2px); transition: transform 0.2s ease; }
         ::-webkit-scrollbar { width: 0px; background: transparent; }
         button:disabled { opacity: .55; pointer-events: none; }
@@ -195,16 +201,16 @@
     </div>
 
     <!-- ÉCRAN D'AUTHENTIFICATION (MEMBRES UNIQUEMENT) -->
-    <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-center px-6 py-10 max-w-md mx-auto bg-slate-50">
+    <div id="auth-screen" class="hidden min-h-screen flex flex-col justify-center px-6 py-10 max-w-md mx-auto">
         <div class="text-center mb-7">
-            <div class="w-16 h-16 home-hero-card rounded-2xl mx-auto flex items-center justify-center shadow-md mb-4">
+            <div class="w-16 h-16 home-hero-card rounded-2xl mx-auto flex items-center justify-center shadow-lg mb-4">
                 <i class="fas fa-landmark text-sky-300 text-2xl"></i>
             </div>
             <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Avenir <span class="text-indigo-600">Capital</span></h1>
-            <p class="text-slate-500 text-sm mt-1.5">Investissement (3j Agréable, 4j, 8j, 10j Pro & Logiciels), parrainage 250 F, recharges & retraits</p>
+            <p class="text-slate-500 text-sm mt-1.5">Investissement (3j Agréable, 4j, 8j, 10j Pro & Logiciels), parrainage 250 F, recharges Wave & retraits</p>
         </div>
 
-        <div class="real-card rounded-3xl p-6">
+        <div class="real-card rounded-3xl p-6 border-indigo-200">
             <div class="flex border-b border-slate-200 mb-6">
                 <button onclick="switchAuthTab('login')" id="tab-login" class="w-1/2 pb-3 text-xs font-bold border-b-2 border-indigo-600 text-slate-900">Connexion</button>
                 <button onclick="switchAuthTab('register')" id="tab-register" class="w-1/2 pb-3 text-xs font-bold border-b-2 border-transparent text-slate-400">Inscription</button>
@@ -272,10 +278,10 @@
     </div>
 
     <!-- APPLICATION PRINCIPALE -->
-    <div id="main-app" class="hidden max-w-md mx-auto min-h-screen relative bg-slate-50">
+    <div id="main-app" class="hidden max-w-md mx-auto min-h-screen relative">
 
         <!-- EN-TÊTE -->
-        <header class="px-4 pt-4 pb-3 flex justify-between items-center sticky top-0 bg-white/95 backdrop-blur-md z-30 border-b border-slate-200">
+        <header class="px-4 pt-4 pb-3 flex justify-between items-center sticky top-0 bg-white/95 backdrop-blur-md z-30 border-b border-indigo-100 shadow-xs">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 home-hero-card rounded-xl flex items-center justify-center">
                     <i class="fas fa-landmark text-sky-300 text-sm"></i>
@@ -287,12 +293,12 @@
             </div>
 
             <div class="flex items-center gap-1.5">
-                <button onclick="openCustomerServiceModal()" title="Service Client" class="px-2.5 py-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 text-sky-300 border border-sky-400/40 text-[11px] font-bold flex items-center gap-1 shadow-sm transition">
-                    <i class="fas fa-headset text-xs"></i>
+                <button onclick="openCustomerServiceModal()" title="Service Client" class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-950 to-sky-900 hover:opacity-95 text-sky-200 border border-sky-400/50 text-[11px] font-bold flex items-center gap-1 shadow-sm transition">
+                    <i class="fas fa-headset text-xs text-amber-300"></i>
                     <span>Service Client</span>
                 </button>
 
-                <button onclick="logoutAndReconnect()" id="header-auth-btn" title="Se déconnecter" class="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center text-slate-900 hover:bg-indigo-50">
+                <button onclick="logoutAndReconnect()" id="header-auth-btn" title="Se déconnecter" class="w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 hover:bg-rose-100">
                     <i class="fas fa-right-from-bracket text-xs"></i>
                 </button>
             </div>
@@ -306,120 +312,119 @@
                 <div class="rounded-3xl p-6 home-hero-card text-white">
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-xs font-medium text-sky-200 uppercase tracking-wider">Accueil • Solde Disponible</p>
-                            <h2 class="text-3xl font-extrabold mt-1 text-white" id="dash-balance">0 <span class="text-base font-bold text-sky-300">FCFA</span></h2>
+                            <p class="text-xs font-semibold text-cyan-200 uppercase tracking-wider">Accueil • Solde Disponible</p>
+                            <h2 class="text-3xl font-extrabold mt-1 text-white" id="dash-balance">0 <span class="text-base font-bold text-cyan-300">FCFA</span></h2>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-400/20 text-sky-200 border border-sky-300/40">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-400/20 text-emerald-200 border border-emerald-300/50">
                             ● Accueil Actif
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-xs">
-                        <div>
-                            <p class="text-sky-100/80 text-[10px]">Revenus plans</p>
-                            <p class="font-extrabold text-rose-300 mt-0.5" id="dash-revenue">+0 F</p>
+                    <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/20 text-xs">
+                        <div class="bg-white/10 rounded-xl p-2">
+                            <p class="text-cyan-100/90 text-[10px]">Revenus plans</p>
+                            <p class="font-extrabold text-amber-300 mt-0.5" id="dash-revenue">+0 F</p>
                         </div>
-                        <div>
-                            <p class="text-sky-100/80 text-[10px]">Bonus parrain</p>
-                            <p class="font-extrabold text-amber-300 mt-0.5" id="dash-ref-bonus">+0 F</p>
+                        <div class="bg-white/10 rounded-xl p-2">
+                            <p class="text-cyan-100/90 text-[10px]">Bonus parrain</p>
+                            <p class="font-extrabold text-pink-300 mt-0.5" id="dash-ref-bonus">+0 F</p>
                         </div>
-                        <div class="text-right">
-                            <p class="text-sky-100/80 text-[10px]">Portefeuille lié</p>
+                        <div class="bg-white/10 rounded-xl p-2 text-right">
+                            <p class="text-cyan-100/90 text-[10px]">Portefeuille lié</p>
                             <p class="font-bold text-white mt-0.5 truncate" id="dash-linked-status">Non lié</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3 mt-5">
-                        <button onclick="navigateTo('recharge')" class="recharge-accent-btn font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-sm">
+                        <button onclick="navigateTo('recharge')" class="recharge-accent-btn border border-sky-200/60 font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-md">
                             <i class="fas fa-plus-circle"></i> Recharger
                         </button>
-                        <button onclick="navigateTo('withdraw')" class="withdraw-btn text-white border border-emerald-300/50 font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-sm">
+                        <button onclick="navigateTo('withdraw')" class="withdraw-btn text-white border border-emerald-200/60 font-extrabold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow-md">
                             <i class="fas fa-arrow-up-right-from-square text-emerald-100"></i> Retirer
                         </button>
                     </div>
 
-                    <button type="button" onclick="handleLoanButtonClick()" class="w-full mt-3 py-2.5 px-4 rounded-xl bg-teal-400/20 hover:bg-teal-400/30 text-teal-200 border border-teal-300/50 font-extrabold text-xs flex items-center justify-center gap-2 transition">
-                        <i class="fas fa-hand-holding-usd text-teal-300"></i>
+                    <button type="button" onclick="handleLoanButtonClick()" class="w-full mt-3 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400/25 to-teal-400/25 hover:from-amber-400/35 hover:to-teal-400/35 text-amber-200 border border-amber-300/60 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+                        <i class="fas fa-hand-holding-usd text-amber-300"></i>
                         <span>Obtenir un prêt (25 000 F investi → 95 000 F • Retrait 90 000 F + Produit 5 000 F)</span>
                     </button>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <button onclick="openCustomerServiceModal()" class="real-card rounded-2xl p-3.5 flex items-center gap-3 text-left border-l-4 border-l-indigo-600 hover:border-indigo-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                    <button onclick="openCustomerServiceModal()" class="rounded-2xl p-3.5 flex items-center gap-3 text-left bg-gradient-to-br from-indigo-50 to-sky-50 border border-indigo-200 border-l-4 border-l-indigo-600 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
                             <i class="fas fa-headset"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-extrabold text-slate-900">Service Client</p>
-                            <p class="text-[10px] text-slate-500">WhatsApp & tickets 24h/24</p>
+                            <p class="text-xs font-extrabold text-indigo-950">Service Client</p>
+                            <p class="text-[10px] text-indigo-700/80">WhatsApp & tickets 24h/24</p>
                         </div>
                     </button>
 
-                    <button onclick="logoutAndReconnect()" id="dash-session-btn" class="real-card rounded-2xl p-3.5 flex items-center gap-3 text-left border-l-4 border-l-teal-600 hover:border-teal-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
+                    <button onclick="logoutAndReconnect()" id="dash-session-btn" class="rounded-2xl p-3.5 flex items-center gap-3 text-left bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 border-l-4 border-l-teal-600 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
                             <i class="fas fa-right-from-bracket"></i>
                         </div>
                         <div>
-                            <p class="text-xs font-extrabold text-slate-900" id="dash-session-label">Se déconnecter</p>
-                            <p class="text-[10px] text-slate-500" id="dash-session-sub">Changer / reconnecter</p>
+                            <p class="text-xs font-extrabold text-teal-950" id="dash-session-label">Se déconnecter</p>
+                            <p class="text-[10px] text-teal-700/80" id="dash-session-sub">Changer / reconnecter</p>
                         </div>
                     </button>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <button onclick="navigateTo('plans')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-violet-600 hover:border-violet-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center mb-2">
+                    <button onclick="navigateTo('plans')" class="rounded-2xl p-4 text-left bg-gradient-to-br from-white to-violet-50 border border-violet-200 border-t-4 border-t-violet-600 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center mb-2">
                             <i class="fas fa-chart-line"></i>
                         </div>
-                        <p class="text-sm font-extrabold text-slate-900">Investissement</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Standard, Pro, 3j & Logiciels</p>
+                        <p class="text-sm font-extrabold text-violet-950">Investissement</p>
+                        <p class="text-[11px] text-violet-700/80 mt-0.5">Standard, Pro, 3j & Logiciels</p>
                     </button>
 
-                    <button onclick="navigateTo('packs')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-amber-600 hover:border-amber-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-2">
+                    <button onclick="navigateTo('packs')" class="rounded-2xl p-4 text-left bg-gradient-to-br from-white to-amber-50 border border-amber-200 border-t-4 border-t-amber-500 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center mb-2">
                             <i class="fas fa-box-open"></i>
                         </div>
-                        <p class="text-sm font-extrabold text-slate-900">Plans Actifs</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Réclamer toutes les 24h</p>
+                        <p class="text-sm font-extrabold text-amber-950">Plans Actifs</p>
+                        <p class="text-[11px] text-amber-800/80 mt-0.5">Réclamer toutes les 24h</p>
                     </button>
 
-                    <button onclick="navigateTo('recharge-history')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-blue-600 hover:border-blue-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-2">
+                    <button onclick="navigateTo('recharge-history')" class="rounded-2xl p-4 text-left bg-gradient-to-br from-white to-blue-50 border border-blue-200 border-t-4 border-t-blue-600 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-2">
                             <i class="fas fa-receipt"></i>
                         </div>
-                        <p class="text-sm font-extrabold text-slate-900">Hist. Recharges</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Suivi de mes dépôts</p>
+                        <p class="text-sm font-extrabold text-blue-950">Hist. Recharges</p>
+                        <p class="text-[11px] text-blue-700/80 mt-0.5">Suivi de mes dépôts</p>
                     </button>
 
-                    <button onclick="navigateTo('withdraw-history')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-emerald-600 hover:border-emerald-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2">
+                    <button onclick="navigateTo('withdraw-history')" class="rounded-2xl p-4 text-left bg-gradient-to-br from-white to-emerald-50 border border-emerald-200 border-t-4 border-t-emerald-600 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-2">
                             <i class="fas fa-clock-rotate-left"></i>
                         </div>
-                        <p class="text-sm font-extrabold text-slate-900">Hist. Retraits</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Suivi de mes retraits</p>
+                        <p class="text-sm font-extrabold text-emerald-950">Hist. Retraits</p>
+                        <p class="text-[11px] text-emerald-700/80 mt-0.5">Suivi de mes retraits</p>
                     </button>
 
-                    <button onclick="navigateTo('withdraw-pending')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-teal-600 hover:border-teal-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center mb-2">
+                    <button onclick="navigateTo('withdraw-pending')" class="rounded-2xl p-4 text-left bg-gradient-to-br from-white to-cyan-50 border border-cyan-200 border-t-4 border-t-cyan-600 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-cyan-600 text-white flex items-center justify-center mb-2">
                             <i class="fas fa-hourglass-half"></i>
                         </div>
-                        <p class="text-sm font-extrabold text-slate-900">Retraits en attente</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Demandes en cours</p>
+                        <p class="text-sm font-extrabold text-cyan-950">Retraits en attente</p>
+                        <p class="text-[11px] text-cyan-700/80 mt-0.5">Demandes en cours</p>
                     </button>
 
-                    <button onclick="navigateTo('team')" class="real-card rounded-2xl p-4 text-left border-t-4 border-t-pink-600 hover:border-pink-500 transition">
-                        <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center mb-2">
+                    <button onclick="navigateTo('team')" class="rounded-2xl p-4 text-left bg-gradient-to-br from-white to-pink-50 border border-pink-200 border-t-4 border-t-pink-600 shadow-sm hover:shadow transition">
+                        <div class="w-9 h-9 rounded-xl bg-pink-600 text-white flex items-center justify-center mb-2">
                             <i class="fas fa-users"></i>
                         </div>
-                        <p class="text-sm font-extrabold text-slate-900">Mon Équipe</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Lien, portefeuille & 250 F</p>
+                        <p class="text-sm font-extrabold text-pink-950">Mon Équipe</p>
+                        <p class="text-[11px] text-pink-700/80 mt-0.5">Lien, portefeuille & 250 F</p>
                     </button>
                 </div>
             </section>
 
-            <!-- PAGE 2 : INVESTISSEMENT (STANDARDS + PROFESSIONNELS + PLAN AGRÉABLE 3 JOURS + LOGICIELS) -->
+            <!-- PAGE 2 : INVESTISSEMENT -->
             <section id="page-plans" class="hidden space-y-5">
-                <!-- EN-TÊTE PLANS STANDARDS (EN HAUT) -->
                 <div class="plans-banner-card rounded-2xl p-4 flex justify-between items-center">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider bg-violet-300/25 text-violet-100 px-2 py-0.5 rounded-full">Catégorie 1 • Standard</span>
@@ -439,10 +444,8 @@
                     </button>
                 </div>
 
-                <!-- LISTE DES 12 ANCIENS PLANS (EN HAUT) -->
                 <div id="plans-list" class="space-y-2.5"></div>
 
-                <!-- SÉPARATEUR VISUEL ENTRE PLANS STANDARDS ET PLANS PROFESSIONNELS -->
                 <div class="relative py-3">
                     <div class="absolute inset-0 flex items-center" aria-hidden="true">
                         <div class="w-full border-t-2 border-dashed border-amber-400"></div>
@@ -455,7 +458,6 @@
                     </div>
                 </div>
 
-                <!-- BANNIÈRE PLAN D'INVESTISSEMENT PROFESSIONNEL (AU MILIEU) -->
                 <div class="pro-plans-banner rounded-3xl p-4 space-y-2.5">
                     <div class="flex justify-between items-start gap-2">
                         <div>
@@ -474,10 +476,8 @@
                     </div>
                 </div>
 
-                <!-- LISTE DES 7 PLANS PROFESSIONNELS -->
                 <div id="pro-plans-list" class="space-y-2.5"></div>
 
-                <!-- SÉPARATEUR & ESPACEMENT VERS PLAN AGRÉABLE (3 JOURS) -->
                 <div class="pt-6 pb-3 relative">
                     <div class="absolute inset-0 flex items-center pt-3" aria-hidden="true">
                         <div class="w-full border-t-2 border-dashed border-teal-400"></div>
@@ -490,7 +490,6 @@
                     </div>
                 </div>
 
-                <!-- BANNIÈRE PLAN AGRÉABLE (3 JOURS) -->
                 <div class="agreable-plans-banner rounded-3xl p-4 space-y-2.5">
                     <div class="flex justify-between items-start gap-2">
                         <div>
@@ -509,10 +508,8 @@
                     </div>
                 </div>
 
-                <!-- LISTE DES 3 PLANS AGRÉABLES (3 JOURS) -->
                 <div id="agreable-plans-list" class="space-y-4 pt-2"></div>
 
-                <!-- SÉPARATEUR & ESPACEMENT VERS LOGICIELS AVENIR CAPITAL -->
                 <div class="pt-6 pb-3 relative">
                     <div class="absolute inset-0 flex items-center pt-3" aria-hidden="true">
                         <div class="w-full border-t-2 border-dashed border-sky-400"></div>
@@ -525,7 +522,6 @@
                     </div>
                 </div>
 
-                <!-- BANNIÈRE LOGICIELS -->
                 <div class="software-banner-card rounded-3xl p-4 space-y-2.5">
                     <div class="flex justify-between items-start gap-2">
                         <div>
@@ -537,7 +533,6 @@
                     </div>
                 </div>
 
-                <!-- LISTE DES LOGICIELS -->
                 <div id="software-plans-list" class="space-y-3 pt-1 pb-4"></div>
             </section>
 
@@ -553,75 +548,104 @@
                     </button>
                 </div>
 
-                <div class="real-card rounded-2xl p-4 flex justify-between items-center border-amber-300">
+                <div class="real-card rounded-2xl p-4 flex justify-between items-center border-amber-300 bg-gradient-to-r from-white to-amber-50">
                     <div>
                         <p class="text-xs text-slate-500">Total des revenus réclamés</p>
-                        <p class="text-xl font-extrabold text-rose-600" id="packs-revenue-total">0 FCFA</p>
+                        <p class="text-xl font-extrabold text-orange-600" id="packs-revenue-total">0 FCFA</p>
                     </div>
-                    <span id="packs-count-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">0 plan</span>
+                    <span id="packs-count-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-500 text-white">0 plan</span>
                 </div>
 
                 <div id="my-purchased-packs-list" class="space-y-2.5"></div>
             </section>
 
-            <!-- PAGE 4 : RECHARGE (BLEU ROYAL - NUMÉROS SÉPARÉS) -->
+            <!-- PAGE 4 : RECHARGE (WAVE UNIQUEMENT • MTN & MOOV NON DISPONIBLES) -->
             <section id="page-recharge" class="hidden space-y-4">
                 <div class="flex justify-between items-center">
-                    <button type="button" onclick="handleRechargeBackButton()" class="text-xs font-extrabold text-blue-700 hover:underline flex items-center gap-1">
+                    <button type="button" onclick="handleRechargeBackButton()" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-xs font-extrabold hover:bg-sky-200 flex items-center gap-1">
                         <i class="fas fa-chevron-left text-[10px]"></i>
                         <span id="recharge-back-label">Retour</span>
                     </button>
 
-                    <button onclick="navigateTo('recharge-history')" class="px-3 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-sky-200 text-[11px] font-bold">
+                    <button onclick="navigateTo('recharge-history')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-[11px] font-extrabold shadow-sm">
                         Historique →
                     </button>
                 </div>
 
                 <div id="recharge-home-view" class="recharge-dark-card rounded-3xl p-5 space-y-4">
-                    <div>
-                        <h2 class="text-xl font-extrabold text-white tracking-tight">Choisir le mode de paiement</h2>
-                        <p class="text-xs text-blue-100 mt-1">
-                            Montant à recharger : <strong id="home-recharge-amount-display" class="text-sky-300 font-extrabold">4 000 F</strong>
-                        </p>
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-cyan-300 text-slate-950 px-2.5 py-0.5 rounded-full">Canal Wave Actif</span>
+                            <h2 class="text-xl font-extrabold text-white tracking-tight mt-1.5">Choisir le mode de paiement</h2>
+                            <p class="text-xs text-sky-100 mt-0.5">
+                                Montant à recharger : <strong id="home-recharge-amount-display" class="text-amber-300 font-extrabold">4 000 F</strong>
+                            </p>
+                        </div>
+                        <div class="w-10 h-10 rounded-2xl bg-cyan-400/20 border border-cyan-300/50 flex items-center justify-center shrink-0">
+                            <i class="fas fa-bolt text-cyan-200"></i>
+                        </div>
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-bold text-sky-200 uppercase mb-1.5">Montant à recharger (FCFA)</label>
-                        <input type="number" id="home-recharge-amount" min="1000" value="4000" oninput="syncRechargeAmountFromHome()" placeholder="Ex: 4000" class="w-full bg-slate-950/90 border border-blue-400/50 rounded-xl py-2.5 px-4 text-sm font-extrabold text-white focus:outline-none focus:border-sky-300">
+                        <input type="number" id="home-recharge-amount" min="1000" value="4000" oninput="syncRechargeAmountFromHome()" placeholder="Ex: 4000" class="w-full bg-slate-950/90 border border-cyan-300/60 rounded-xl py-2.5 px-4 text-sm font-extrabold text-white focus:outline-none focus:border-amber-300">
                     </div>
 
                     <div class="space-y-2.5 pt-1">
-                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('Wave', '0100725497')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
-                            <span class="text-sm font-extrabold text-white">Wave</span>
-                            <i class="fas fa-chevron-right text-xs text-sky-300"></i>
+                        <!-- WAVE DISPONIBLE -->
+                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('Wave', '0100725497')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left shadow-md">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center">W</span>
+                                <div>
+                                    <span class="text-sm font-extrabold text-white block leading-tight">Wave</span>
+                                    <span class="text-[10px] text-emerald-300 font-bold">Disponible • Numéro dédié</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950">Actif</span>
+                                <i class="fas fa-chevron-right text-xs text-cyan-200"></i>
+                            </div>
                         </button>
 
-                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('MTN Money', '0545576710')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
-                            <span class="text-sm font-extrabold text-white">MTN Money</span>
-                            <i class="fas fa-chevron-right text-xs text-sky-300"></i>
+                        <!-- MTN MONEY NON DISPONIBLE -->
+                        <button type="button" disabled aria-disabled="true" onclick="notify('MTN Money non disponible pour le moment.', 'warning')" class="w-full recharge-disabled-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 font-extrabold text-xs flex items-center justify-center">MTN</span>
+                                <div>
+                                    <span class="text-sm font-extrabold text-slate-300 block leading-tight">MTN Money</span>
+                                    <span class="text-[10px] text-amber-300 font-bold">Non disponible</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40">Non disponible</span>
                         </button>
 
-                        <button type="button" onclick="selectPaymentMethodAndOpenStep1('Moov Money', '0104217547')" class="w-full recharge-method-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
-                            <span class="text-sm font-extrabold text-white">Moov Money</span>
-                            <i class="fas fa-chevron-right text-xs text-sky-300"></i>
+                        <!-- MOOV MONEY NON DISPONIBLE -->
+                        <button type="button" disabled aria-disabled="true" onclick="notify('Moov Money non disponible pour le moment.', 'warning')" class="w-full recharge-disabled-btn rounded-2xl px-4 py-3.5 flex items-center justify-between text-left">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-rose-400/20 border border-rose-400/40 text-rose-300 font-extrabold text-xs flex items-center justify-center">MV</span>
+                                <div>
+                                    <span class="text-sm font-extrabold text-slate-300 block leading-tight">Moov Money</span>
+                                    <span class="text-[10px] text-rose-300 font-bold">Non disponible</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40">Non disponible</span>
                         </button>
                     </div>
                 </div>
 
                 <div id="recharge-step-1" class="recharge-dark-card rounded-2xl p-4 space-y-4 hidden">
-                    <div class="flex items-center justify-between border-b border-blue-800 pb-2.5">
-                        <span class="text-xs font-extrabold text-sky-200">Étape 1/2 : Paiement & ID transaction</span>
-                        <button type="button" onclick="openRechargeHomeView()" class="text-[11px] font-bold text-sky-300 hover:underline">
+                    <div class="flex items-center justify-between border-b border-cyan-400/30 pb-2.5">
+                        <span class="text-xs font-extrabold text-cyan-200">Étape 1/2 : Paiement Wave & ID transaction</span>
+                        <button type="button" onclick="openRechargeHomeView()" class="text-[11px] font-bold text-amber-300 hover:underline">
                             Changer mode
                         </button>
                     </div>
 
-                    <!-- AFFICHAGE UNIQUEMENT DU NUMÉRO DE L'OPÉRATEUR CHOISI -->
                     <div>
-                        <label id="selected-op-card-label" class="block text-xs font-bold text-sky-200 uppercase mb-2">Numéro Wave (Cliquer pour copier)</label>
-                        <div id="recharge-selected-number-box" class="flex items-center justify-between bg-slate-950/85 border border-sky-400/60 rounded-xl px-4 py-3">
+                        <label id="selected-op-card-label" class="block text-xs font-bold text-cyan-200 uppercase mb-2">Numéro Wave (Cliquer pour copier)</label>
+                        <div id="recharge-selected-number-box" class="flex items-center justify-between bg-slate-950/90 border border-cyan-300 rounded-xl px-4 py-3">
                             <div>
-                                <p id="selected-op-badge" class="text-[11px] text-sky-300 font-semibold">Wave</p>
+                                <p id="selected-op-badge" class="text-[11px] text-cyan-300 font-semibold">Wave</p>
                                 <p id="copied-number-display" class="text-base font-extrabold text-white font-mono tracking-wide">0100725497</p>
                             </div>
                             <button type="button" onclick="copySelectedRechargeNumber()" class="px-3.5 py-1.5 rounded-lg recharge-accent-btn text-xs font-extrabold">
@@ -630,25 +654,25 @@
                         </div>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-blue-800 text-white rounded-xl p-3 flex items-center justify-between text-xs">
+                    <div class="bg-slate-950/80 border border-cyan-500/40 text-white rounded-xl p-3 flex items-center justify-between text-xs">
                         <div>
                             <span class="text-slate-400">Mode choisi :</span>
-                            <strong id="selected-op-label" class="text-sky-300 ml-1">Wave</strong>
+                            <strong id="selected-op-label" class="text-cyan-300 ml-1">Wave</strong>
                         </div>
                         <div>
                             <span class="text-slate-400">Statut :</span>
-                            <strong class="text-emerald-300 ml-1">Numéro dédié</strong>
+                            <strong class="text-emerald-300 ml-1">Disponible</strong>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-sky-200 uppercase mb-1.5">Montant (FCFA)</label>
-                        <input type="number" id="recharge-amount" min="1000" value="4000" oninput="syncRechargeAmountFromStep1()" placeholder="Ex: 10000" class="w-full bg-slate-950/90 border border-blue-700 rounded-xl py-2.5 px-4 text-sm font-bold text-white placeholder-slate-500 focus:outline-none focus:border-sky-300">
+                        <label class="block text-xs font-bold text-cyan-200 uppercase mb-1.5">Montant (FCFA)</label>
+                        <input type="number" id="recharge-amount" min="1000" value="4000" oninput="syncRechargeAmountFromStep1()" placeholder="Ex: 10000" class="w-full bg-slate-950/90 border border-cyan-500/50 rounded-xl py-2.5 px-4 text-sm font-bold text-white placeholder-slate-500 focus:outline-none focus:border-amber-300">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-sky-200 uppercase mb-1.5">ID de transaction</label>
-                        <input type="text" id="recharge-txid" placeholder="Ex: TX-984321" class="w-full bg-slate-950/90 border border-blue-700 rounded-xl py-2.5 px-4 text-sm uppercase font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-300">
+                        <label class="block text-xs font-bold text-cyan-200 uppercase mb-1.5">ID de transaction</label>
+                        <input type="text" id="recharge-txid" placeholder="Ex: TX-984321" class="w-full bg-slate-950/90 border border-cyan-500/50 rounded-xl py-2.5 px-4 text-sm uppercase font-mono text-white placeholder-slate-500 focus:outline-none focus:border-amber-300">
                     </div>
 
                     <button type="button" onclick="prepareRechargeConfirmation()" class="w-full recharge-accent-btn font-extrabold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
@@ -657,45 +681,45 @@
                     </button>
                 </div>
 
-                <div id="recharge-step-2" class="recharge-dark-card rounded-2xl p-4 space-y-4 hidden border-2 border-sky-300">
-                    <div class="flex items-center justify-between border-b border-blue-800 pb-3">
+                <div id="recharge-step-2" class="recharge-dark-card rounded-2xl p-4 space-y-4 hidden border-2 border-amber-300">
+                    <div class="flex items-center justify-between border-b border-cyan-400/30 pb-3">
                         <div>
-                            <span class="text-[10px] font-extrabold uppercase text-slate-950 bg-sky-300 px-2 py-0.5 rounded-full">Vérification finale</span>
-                            <h3 class="text-sm font-extrabold text-white mt-1">Confirmer votre paiement</h3>
+                            <span class="text-[10px] font-extrabold uppercase text-slate-950 bg-amber-300 px-2 py-0.5 rounded-full">Vérification finale</span>
+                            <h3 class="text-sm font-extrabold text-white mt-1">Confirmer votre paiement Wave</h3>
                         </div>
-                        <button type="button" onclick="backToRechargeStep1()" class="text-xs font-bold text-sky-300 hover:text-white underline">
+                        <button type="button" onclick="backToRechargeStep1()" class="text-xs font-bold text-amber-300 hover:text-white underline">
                             Modifier
                         </button>
                     </div>
 
-                    <div class="bg-slate-950/80 border border-blue-800 rounded-xl p-3.5 space-y-2 text-xs">
+                    <div class="bg-slate-950/85 border border-cyan-500/40 rounded-xl p-3.5 space-y-2 text-xs">
                         <div class="flex justify-between">
                             <span class="text-slate-400">Opérateur :</span>
                             <strong id="confirm-op" class="text-white">Wave</strong>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">Numéro / Canal :</span>
-                            <strong id="confirm-number" class="font-mono text-sky-300">0100725497</strong>
+                            <strong id="confirm-number" class="font-mono text-cyan-300">0100725497</strong>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">Montant à créditer :</span>
-                            <strong id="confirm-amount" class="text-sky-200 font-extrabold text-sm">0 FCFA</strong>
+                            <strong id="confirm-amount" class="text-amber-300 font-extrabold text-sm">0 FCFA</strong>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-slate-400">ID de transaction :</span>
-                            <strong id="confirm-txid" class="font-mono text-sky-300">-</strong>
+                            <strong id="confirm-txid" class="font-mono text-cyan-300">-</strong>
                         </div>
                     </div>
 
-                    <label class="flex items-start gap-2.5 bg-slate-950/80 border border-sky-400/50 rounded-xl p-3 cursor-pointer">
-                        <input type="checkbox" id="confirm-payment-checkbox" class="mt-0.5 w-4 h-4 accent-sky-400 rounded">
+                    <label class="flex items-start gap-2.5 bg-slate-950/85 border border-amber-300/60 rounded-xl p-3 cursor-pointer">
+                        <input type="checkbox" id="confirm-payment-checkbox" class="mt-0.5 w-4 h-4 accent-amber-400 rounded">
                         <span class="text-[11px] font-bold text-slate-100 leading-snug">
-                            Je confirme avoir effectué le paiement avec l'ID de transaction ci-dessus et je souhaite soumettre ma recharge pour validation.
+                            Je confirme avoir effectué le paiement Wave avec l'ID de transaction ci-dessus et je souhaite soumettre ma recharge pour validation.
                         </span>
                     </label>
 
                     <div class="grid grid-cols-2 gap-2.5">
-                        <button type="button" onclick="backToRechargeStep1()" class="py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-950 text-slate-200 font-bold text-xs hover:bg-slate-900">
+                        <button type="button" onclick="backToRechargeStep1()" class="py-2.5 px-3 rounded-xl border border-slate-600 bg-slate-950 text-slate-200 font-bold text-xs hover:bg-slate-900">
                             Retour
                         </button>
                         <button type="button" onclick="confirmAndSubmitRecharge()" class="py-2.5 px-3 rounded-xl recharge-accent-btn font-extrabold text-xs shadow-md flex items-center justify-center gap-1.5">
@@ -706,62 +730,61 @@
                 </div>
             </section>
 
-            <!-- PAGE 5 : HISTORIQUE DES RECHARGES (BLEU) -->
+            <!-- PAGE 5 : HISTORIQUE DES RECHARGES (BLEU / CYAN) -->
             <section id="page-recharge-history" class="hidden space-y-4">
-                <div class="flex justify-between items-center">
+                <div class="rounded-2xl p-4 bg-gradient-to-r from-blue-900 via-blue-700 to-cyan-600 text-white border border-cyan-300 flex justify-between items-center shadow-md">
                     <div>
-                        <h2 class="text-xl font-extrabold text-blue-950">Historique des Recharges</h2>
-                        <p class="text-xs text-slate-500 mt-1">Toutes vos demandes de rechargement.</p>
+                        <h2 class="text-xl font-extrabold text-white">Historique des Recharges</h2>
+                        <p class="text-xs text-cyan-100 mt-0.5">Toutes vos demandes de rechargement.</p>
                     </div>
-                    <button onclick="navigateTo('recharge')" class="px-3 py-1.5 rounded-xl recharge-accent-btn text-[11px] font-bold">
+                    <button onclick="navigateTo('recharge')" class="px-3 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-[11px] font-extrabold shrink-0">
                         + Recharger
                     </button>
                 </div>
                 <div id="recharge-history-list" class="space-y-2.5"></div>
             </section>
 
-            <!-- PAGE 6 : DEMANDE DE RETRAIT (ÉMERAUDE / VERT) -->
+            <!-- PAGE 6 : DEMANDE DE RETRAIT (ÉMERAUDE / CYAN) -->
             <section id="page-withdraw" class="hidden space-y-4">
                 <div class="withdraw-hero-card rounded-3xl p-5 flex justify-between items-center">
                     <div>
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400/20 text-emerald-200 border border-emerald-300/40 px-2.5 py-0.5 rounded-full">Espace Retrait</span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider bg-lime-300 text-emerald-950 px-2.5 py-0.5 rounded-full">Espace Retrait</span>
                         <h2 class="text-xl font-extrabold text-white mt-1.5">Demande de Retrait</h2>
                         <p class="text-xs text-emerald-100 mt-0.5">Retrait direct de votre solde disponible.</p>
                     </div>
                     <div class="flex flex-col gap-1.5 shrink-0">
-                        <button onclick="navigateTo('withdraw-pending')" class="px-2.5 py-1.5 rounded-xl bg-emerald-200 text-emerald-950 text-[11px] font-extrabold">En attente</button>
-                        <button onclick="navigateTo('withdraw-history')" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/80 text-emerald-200 border border-emerald-400/40 text-[11px] font-bold">Historique</button>
+                        <button onclick="navigateTo('withdraw-pending')" class="px-2.5 py-1.5 rounded-xl bg-amber-300 text-emerald-950 text-[11px] font-extrabold">En attente</button>
+                        <button onclick="navigateTo('withdraw-history')" class="px-2.5 py-1.5 rounded-xl bg-emerald-950/85 text-emerald-200 border border-emerald-300/50 text-[11px] font-bold">Historique</button>
                     </div>
                 </div>
 
-                <div class="real-card rounded-2xl p-4 flex justify-between items-center border-emerald-300 bg-emerald-50/40">
+                <div class="real-card rounded-2xl p-4 flex justify-between items-center border-emerald-300 bg-gradient-to-r from-emerald-50 to-cyan-50">
                     <div>
-                        <p class="text-xs text-slate-500">Solde disponible</p>
-                        <p class="text-xl font-extrabold text-emerald-900" id="withdraw-available">0 FCFA</p>
+                        <p class="text-xs text-emerald-800 font-semibold">Solde disponible</p>
+                        <p class="text-xl font-extrabold text-emerald-950" id="withdraw-available">0 FCFA</p>
                     </div>
-                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-700 text-white">Sans frais</span>
+                    <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs">Sans frais</span>
                 </div>
 
-                <!-- Affiché uniquement après un retrait demandé et non encore effectué/validé -->
                 <div id="withdraw-shipping-notice" class="hidden rounded-2xl p-3.5 bg-amber-50 border border-amber-400 text-amber-950 text-xs font-extrabold flex items-center gap-2.5">
                     <i class="fas fa-truck-fast text-amber-600 text-base shrink-0"></i>
                     <span>Payer les frais d'expédition pour pouvoir recevoir votre demande de retrait</span>
                 </div>
 
-                <form onsubmit="submitWithdraw(event)" class="real-card rounded-2xl p-4 space-y-4 border-emerald-200">
+                <form onsubmit="submitWithdraw(event)" class="rounded-2xl p-4 space-y-4 bg-gradient-to-b from-white to-emerald-50/70 border border-emerald-300 shadow-md">
                     <div>
                         <label class="block text-xs font-bold text-emerald-900 uppercase mb-1.5">Numéro de réception</label>
-                        <input type="tel" id="withdraw-phone" required placeholder="07 00 00 00 00" class="w-full bg-emerald-50/40 border border-emerald-300 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-600">
+                        <input type="tel" id="withdraw-phone" required placeholder="07 00 00 00 00" class="w-full bg-white border border-emerald-300 rounded-xl py-2.5 px-4 text-sm text-slate-900 focus:outline-none focus:border-emerald-600">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-emerald-900 uppercase mb-1.5">Montant du retrait (FCFA)</label>
-                        <input type="number" id="withdraw-amount" required min="1000" placeholder="Ex: 5000" class="w-full bg-emerald-50/40 border border-emerald-300 rounded-xl py-2.5 px-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600">
+                        <input type="number" id="withdraw-amount" required min="1000" placeholder="Ex: 5000" class="w-full bg-white border border-emerald-300 rounded-xl py-2.5 px-4 text-sm font-bold text-slate-900 focus:outline-none focus:border-emerald-600">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-emerald-900 uppercase mb-1.5">Mot de passe du portefeuille (6 chiffres)</label>
-                        <input type="password" id="withdraw-pin" required maxlength="6" pattern="\d{6}" inputmode="numeric" placeholder="••••••" class="w-full bg-emerald-50/40 border border-emerald-300 rounded-xl py-2.5 px-4 text-sm font-mono tracking-widest text-slate-900 focus:outline-none focus:border-emerald-600">
+                        <input type="password" id="withdraw-pin" required maxlength="6" pattern="\d{6}" inputmode="numeric" placeholder="••••••" class="w-full bg-white border border-emerald-300 rounded-xl py-2.5 px-4 text-sm font-mono tracking-widest text-slate-900 focus:outline-none focus:border-emerald-600">
                     </div>
 
                     <button type="submit" class="w-full withdraw-btn font-extrabold py-3 rounded-xl shadow-md transition">
@@ -770,59 +793,59 @@
                 </form>
             </section>
 
-            <!-- PAGE 7 : RETRAITS EN ATTENTE (ÉMERAUDE / TEAL) -->
+            <!-- PAGE 7 : RETRAITS EN ATTENTE (AMBRE / ÉMERAUDE) -->
             <section id="page-withdraw-pending" class="hidden space-y-4">
-                <div class="flex justify-between items-center">
+                <div class="rounded-2xl p-4 bg-gradient-to-r from-amber-700 via-orange-600 to-emerald-700 text-white border border-amber-300 flex justify-between items-center shadow-md">
                     <div>
-                        <h2 class="text-xl font-extrabold text-emerald-950">Retraits en Attente</h2>
-                        <p class="text-xs text-slate-500 mt-1">Demandes en cours de traitement.</p>
+                        <h2 class="text-xl font-extrabold text-white">Retraits en Attente</h2>
+                        <p class="text-xs text-amber-100 mt-0.5">Demandes en cours de traitement.</p>
                     </div>
-                    <button onclick="navigateTo('withdraw')" class="px-3 py-1.5 rounded-xl withdraw-btn text-[11px] font-bold">
+                    <button onclick="navigateTo('withdraw')" class="px-3 py-1.5 rounded-xl bg-white text-emerald-950 text-[11px] font-extrabold shrink-0">
                         + Nouveau retrait
                     </button>
                 </div>
                 <div id="withdraw-pending-list" class="space-y-2.5"></div>
             </section>
 
-            <!-- PAGE 8 : HISTORIQUE DES RETRAITS (ÉMERAUDE) -->
+            <!-- PAGE 8 : HISTORIQUE DES RETRAITS (ÉMERAUDE / TEAL) -->
             <section id="page-withdraw-history" class="hidden space-y-4">
-                <div class="flex justify-between items-center">
+                <div class="rounded-2xl p-4 bg-gradient-to-r from-emerald-900 via-teal-700 to-cyan-700 text-white border border-emerald-300 flex justify-between items-center shadow-md">
                     <div>
-                        <h2 class="text-xl font-extrabold text-emerald-950">Historique des Retraits</h2>
-                        <p class="text-xs text-slate-500 mt-1">Ensemble de vos retraits (validés, rejetés, en attente).</p>
+                        <h2 class="text-xl font-extrabold text-white">Historique des Retraits</h2>
+                        <p class="text-xs text-emerald-100 mt-0.5">Ensemble de vos retraits (validés, rejetés, en attente).</p>
                     </div>
-                    <button onclick="navigateTo('withdraw-pending')" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 text-[11px] font-bold">
+                    <button onclick="navigateTo('withdraw-pending')" class="px-3 py-1.5 rounded-xl bg-amber-300 text-emerald-950 text-[11px] font-extrabold shrink-0">
                         Voir en attente
                     </button>
                 </div>
                 <div id="withdraw-history-list" class="space-y-2.5"></div>
             </section>
 
-            <!-- PAGE 9 : ÉQUIPE & PORTEFEUILLE (ROSE / FUCHSIA) -->
+            <!-- PAGE 9 : ÉQUIPE & PORTEFEUILLE (ROSE / FUCHSIA / VIOLET) -->
             <section id="page-team" class="hidden space-y-4">
-                <div class="team-banner-card rounded-2xl p-4">
+                <div class="team-banner-card rounded-2xl p-4 shadow-md">
                     <h2 class="text-xl font-extrabold text-white">Mon Équipe & Portefeuille</h2>
                     <p class="text-xs text-pink-100 mt-1">Partagez votre lien : <strong>250 FCFA</strong> crédités automatiquement uniquement après le 1er rechargement validé de votre filleul.</p>
                 </div>
 
-                <div class="real-card rounded-2xl p-4 space-y-3 border-pink-200">
+                <div class="real-card rounded-2xl p-4 space-y-3 border-pink-200 bg-gradient-to-b from-white to-pink-50/40">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-extrabold text-slate-900">Lien de Parrainage</h3>
                         <span class="text-[11px] font-extrabold text-pink-900 bg-pink-100 border border-pink-300 px-2.5 py-0.5 rounded-full">+250 F / filleul rechargé</span>
                     </div>
 
-                    <div class="bg-slate-900 text-white rounded-xl p-3.5 space-y-2 border border-pink-400/40">
+                    <div class="bg-gradient-to-r from-slate-950 via-fuchsia-950 to-slate-950 text-white rounded-xl p-3.5 space-y-2 border border-pink-400/50">
                         <div class="flex items-center justify-between">
                             <div>
-                                <p class="text-[10px] uppercase text-slate-400">Mon Code</p>
-                                <p id="referral-code-display" class="text-sm font-extrabold font-mono text-pink-300">AVN-000000</p>
+                                <p class="text-[10px] uppercase text-pink-200/80">Mon Code</p>
+                                <p id="referral-code-display" class="text-sm font-extrabold font-mono text-amber-300">AVN-000000</p>
                             </div>
-                            <button onclick="copyReferralCode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">
+                            <button onclick="copyReferralCode()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold">
                                 Copier code
                             </button>
                         </div>
-                        <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
-                            <p id="referral-link-display" class="text-[11px] font-mono text-sky-300 truncate"></p>
+                        <div class="pt-2 border-t border-white/15 flex items-center justify-between gap-2">
+                            <p id="referral-link-display" class="text-[11px] font-mono text-cyan-300 truncate"></p>
                             <button onclick="copyReferralLink()" class="px-3 py-1.5 rounded-lg wallet-rose-btn text-xs font-extrabold shrink-0">
                                 Copier lien
                             </button>
@@ -830,17 +853,17 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-2 text-xs">
-                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                            <p class="text-[10px] text-slate-500">Filleuls inscrits</p>
-                            <p id="team-count-badge" class="text-base font-extrabold text-slate-900 mt-0.5">0</p>
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5">
+                            <p class="text-[10px] text-indigo-700 font-semibold">Filleuls inscrits</p>
+                            <p id="team-count-badge" class="text-base font-extrabold text-indigo-950 mt-0.5">0</p>
                         </div>
                         <div class="bg-pink-50 border border-pink-200 rounded-xl p-2.5">
-                            <p class="text-[10px] text-pink-800">Bonus parrainage gagné</p>
+                            <p class="text-[10px] text-pink-800 font-semibold">Bonus parrainage gagné</p>
                             <p id="team-bonus-total" class="text-base font-extrabold text-pink-950 mt-0.5">0 FCFA</p>
                         </div>
                     </div>
 
-                    <div class="text-[11px] text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <div class="text-[11px] text-slate-700 bg-white border border-pink-200 rounded-xl px-3 py-2">
                         Mon parrain : <strong id="referrer-name-display">Aucun</strong>
                     </div>
                 </div>
@@ -850,7 +873,7 @@
                     <div id="team-members-list" class="space-y-2"></div>
                 </div>
 
-                <!-- PORTEFEUILLE — COMPTE LIÉ AVEC MÉTHODE WAVE / MTN MONEY / MOOV MONEY -->
+                <!-- PORTEFEUILLE — COMPTE LIÉ -->
                 <div class="wallet-rose-card rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
@@ -900,31 +923,31 @@
 
         </main>
 
-        <!-- BARRE DE NAVIGATION INFÉRIEURE -->
-        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 px-1 py-2 flex justify-around items-center z-40">
-            <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="flex flex-col items-center gap-1 text-slate-400 nav-active w-1/6">
+        <!-- BARRE DE NAVIGATION INFÉRIEURE COLORÉE -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-indigo-100 px-1 py-2 flex justify-around items-center z-40 shadow-lg">
+            <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="flex flex-col items-center gap-1 text-indigo-600 nav-active w-1/6">
                 <i class="fas fa-wallet text-sm"></i>
-                <span class="text-[9px] font-bold">Accueil</span>
+                <span class="text-[9px] font-extrabold">Accueil</span>
             </button>
             <button onclick="navigateTo('plans')" id="nav-plans" class="flex flex-col items-center gap-1 text-slate-400 w-1/6">
                 <i class="fas fa-chart-line text-sm"></i>
-                <span class="text-[9px] font-bold">Plans</span>
+                <span class="text-[9px] font-extrabold">Plans</span>
             </button>
             <button onclick="navigateTo('packs')" id="nav-packs" class="flex flex-col items-center gap-1 text-slate-400 w-1/6">
                 <i class="fas fa-box-open text-sm"></i>
-                <span class="text-[9px] font-bold">Actifs</span>
+                <span class="text-[9px] font-extrabold">Actifs</span>
             </button>
             <button onclick="navigateTo('recharge')" id="nav-recharge" class="flex flex-col items-center gap-1 text-slate-400 w-1/6">
                 <i class="fas fa-plus-circle text-sm"></i>
-                <span class="text-[9px] font-bold">Recharge</span>
+                <span class="text-[9px] font-extrabold">Recharge</span>
             </button>
             <button onclick="navigateTo('withdraw')" id="nav-withdraw" class="flex flex-col items-center gap-1 text-slate-400 w-1/6">
                 <i class="fas fa-arrow-up-right-from-square text-sm"></i>
-                <span class="text-[9px] font-bold">Retrait</span>
+                <span class="text-[9px] font-extrabold">Retrait</span>
             </button>
             <button onclick="navigateTo('team')" id="nav-team" class="flex flex-col items-center gap-1 text-slate-400 w-1/6">
                 <i class="fas fa-users text-sm"></i>
-                <span class="text-[9px] font-bold">Équipe</span>
+                <span class="text-[9px] font-extrabold">Équipe</span>
             </button>
         </nav>
     </div>
@@ -948,9 +971,7 @@
             </div>
 
             <div class="p-4 overflow-y-auto space-y-4">
-                <!-- Cartes WhatsApp officielles (2 services côte à côte) -->
                 <div class="grid grid-cols-2 gap-2.5">
-                    <!-- Service 1 : Service client Aven Capital -->
                     <div class="bg-slate-900 text-white border border-sky-400/50 rounded-2xl p-3 flex flex-col justify-between space-y-2.5">
                         <div class="space-y-2">
                             <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center">
@@ -969,7 +990,6 @@
                         </a>
                     </div>
 
-                    <!-- Service 2 : Administrateur financier -->
                     <div class="bg-slate-900 text-white border border-amber-400/50 rounded-2xl p-3 flex flex-col justify-between space-y-2.5">
                         <div class="space-y-2">
                             <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center">
@@ -1039,7 +1059,6 @@
             { code: 'SN', name: 'Sénégal', dial: '221', label: '+221' }
         ];
 
-        /* 12 ANCIENS PLANS STANDARDS (EN HAUT) */
         const INVESTMENT_PLANS_12 = [
             { id: 'plan-1', name: '🌱 Plan 1 — Découverte', price: 3000, daily: 120, days: 8 },
             { id: 'plan-flash-4k', name: '⚡ Plan Express 4K (4j)', price: 4000, daily: 200, days: 4 },
@@ -1053,14 +1072,8 @@
             { id: 'plan-7', name: '👑 Plan 7 — VIP', price: 250000, daily: 13500, days: 8 },
             { id: 'plan-8', name: '🏆 Plan 8 — Prestige', price: 500000, daily: 28000, days: 8 },
             { id: 'plan-9', name: '🔴 Plan 9 — Élite Suprême', price: 1000000, daily: 58000, days: 8 }
-        ].map(p => ({
-            ...p,
-            tier: 'standard',
-            profit: p.daily * p.days,
-            total: p.price + (p.daily * p.days)
-        }));
+        ].map(p => ({ ...p, tier: 'standard', profit: p.daily * p.days, total: p.price + (p.daily * p.days) }));
 
-        /* 7 PLANS PROFESSIONNELS — DURÉE : 10 JOURS */
         const PROFESSIONAL_PLANS_7 = [
             { id: 'pro-plan-1', name: '🏅 Pro 1 — Business 10K (10j)', price: 10000, daily: 1500, days: 10 },
             { id: 'pro-plan-2', name: '💼 Pro 2 — Executive 15K (10j)', price: 15000, daily: 3000, days: 10 },
@@ -1069,36 +1082,19 @@
             { id: 'pro-plan-5', name: '👑 Pro 5 — Directeur 50K (10j)', price: 50000, daily: 6000, days: 10 },
             { id: 'pro-plan-6', name: '🏆 Pro 6 — Président 60K (10j)', price: 60000, daily: 8000, days: 10 },
             { id: 'pro-plan-7', name: '🌟 Pro 7 — Impérial 100K (10j)', price: 100000, daily: 9500, days: 10 }
-        ].map(p => ({
-            ...p,
-            tier: 'pro',
-            profit: p.daily * p.days,
-            total: p.price + (p.daily * p.days)
-        }));
+        ].map(p => ({ ...p, tier: 'pro', profit: p.daily * p.days, total: p.price + (p.daily * p.days) }));
 
-        /* 3 PLANS AGRÉABLES — DURÉE : 3 JOURS */
         const AGREABLE_PLANS_3 = [
             { id: 'agreable-plan-1', name: '✨ Plan Agréable 1 — 150K (3j)', price: 150000, daily: 12000, days: 3 },
             { id: 'agreable-plan-2', name: '🔥 Plan Agréable 2 — 250K (3j)', price: 250000, daily: 21000, days: 3 },
             { id: 'agreable-plan-3', name: '🏆 Plan Agréable 3 — 300K (3j)', price: 300000, daily: 42000, days: 3 }
-        ].map(p => ({
-            ...p,
-            tier: 'agreable',
-            profit: p.daily * p.days,
-            total: p.price + (p.daily * p.days)
-        }));
+        ].map(p => ({ ...p, tier: 'agreable', profit: p.daily * p.days, total: p.price + (p.daily * p.days) }));
 
-        /* LOGICIELS AVENIR CAPITAL */
         const SOFTWARE_PLANS = [
             { id: 'soft-1', name: '🤖 Logiciel Avenir Bot Trader (7j)', price: 25000, daily: 3200, days: 7 },
             { id: 'soft-2', name: '📊 Logiciel Avenir Analytics Pro (10j)', price: 60000, daily: 7500, days: 10 },
             { id: 'soft-3', name: '🛡️ Logiciel Avenir AI Quant Suite (14j)', price: 120000, daily: 14000, days: 14 }
-        ].map(p => ({
-            ...p,
-            tier: 'software',
-            profit: p.daily * p.days,
-            total: p.price + (p.daily * p.days)
-        }));
+        ].map(p => ({ ...p, tier: 'software', profit: p.daily * p.days, total: p.price + (p.daily * p.days) }));
 
         const ALL_AVAILABLE_PLANS = [
             ...INVESTMENT_PLANS_12,
@@ -1107,11 +1103,9 @@
             ...SOFTWARE_PLANS
         ];
 
-        /* NUMÉROS SÉPARÉS PAR OPÉRATEUR (WAVE : 0100725497) */
+        /* UNIQUEMENT WAVE DISPONIBLE ; MTN MONEY & MOOV MONEY NON DISPONIBLES */
         const RECHARGE_NUMBERS = {
-            'Wave': '0100725497',
-            'MTN Money': '0545576710',
-            'Moov Money': '0104217547'
+            'Wave': '0100725497'
         };
 
         let selectedOperator = 'Wave';
@@ -1144,7 +1138,7 @@
             const savedCountry = localStorage.getItem('avenir_v6_last_country');
             const defaultCode = COUNTRIES.some(c => c.code === savedCountry) ? savedCountry : 'CI';
             if (regSelect) regSelect.value = defaultCode;
-            if (loginSelect) loginSelect.value = defaultCode;
+            if (loginSelect) regSelect.value = defaultCode;
 
             onCountryChange('reg');
             onCountryChange('login');
@@ -1162,12 +1156,8 @@
             const country = getCountryByCode(countryCode);
             let digits = onlyDigits(rawPhone);
             if (!digits) return '';
-            if (digits.startsWith('00' + country.dial)) {
-                digits = digits.slice(2);
-            }
-            if (!digits.startsWith(country.dial)) {
-                digits = country.dial + digits;
-            }
+            if (digits.startsWith('00' + country.dial)) digits = digits.slice(2);
+            if (!digits.startsWith(country.dial)) digits = country.dial + digits;
             return digits;
         }
 
@@ -1202,9 +1192,7 @@
                     : 'wallet-method-chip py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-white text-pink-950 border-pink-300 hover:border-pink-500';
             });
             const btnLabel = document.getElementById('btn-lier-mon-compte-label');
-            if (btnLabel) {
-                btnLabel.innerText = `Lier mon compte portefeuille (${currentMethod})`;
-            }
+            if (btnLabel) btnLabel.innerText = `Lier mon compte portefeuille (${currentMethod})`;
         }
 
         window.onload = () => {
@@ -1291,18 +1279,12 @@
 
         function handleLoanButtonClick() {
             if (!currentUser) return;
-
-            if (currentUser.loanTaken) {
-                return notify('Vous avez déjà obtenu ce prêt de 95 000 FCFA.', 'warning');
-            }
-
+            if (currentUser.loanTaken) return notify('Vous avez déjà obtenu ce prêt de 95 000 FCFA.', 'warning');
             if (!hasInvested25000()) {
                 return notify(`Investissez d'abord au moins ${LOAN_REQUIRED_INVESTMENT.toLocaleString('fr-FR')} FCFA pour débloquer le prêt de ${LOAN_GRANTED_AMOUNT.toLocaleString('fr-FR')} FCFA.`, 'error');
             }
-
             const now = Date.now();
             currentUser.loanTaken = true;
-
             currentUser.balance += LOAN_GRANTED_AMOUNT;
             transactionsDB.unshift({
                 id: newId('LOAN'),
@@ -1314,7 +1296,6 @@
                 status: 'Validé',
                 date: todayFR()
             });
-
             currentUser.balance -= LOAN_WITHDRAW_AMOUNT;
             const receivePhone = (currentUser.wallet && currentUser.wallet.userNumber) ? currentUser.wallet.userNumber : currentUser.phone;
             transactionsDB.unshift({
@@ -1328,7 +1309,6 @@
                 status: 'Validé',
                 date: todayFR()
             });
-
             currentUser.balance -= LOAN_PRODUCT_PRICE;
             currentUser.activePlans.unshift({
                 id: newId('PCK'),
@@ -1342,7 +1322,6 @@
                 purchasedAt: now,
                 lastCreditAt: now
             });
-
             transactionsDB.unshift({
                 id: newId('TX'),
                 userPhone: currentUser.phone,
@@ -1353,7 +1332,6 @@
                 status: 'Validé',
                 date: todayFR()
             });
-
             saveData();
             notify(`Prêt de ${LOAN_GRANTED_AMOUNT.toLocaleString('fr-FR')} F accordé : ${LOAN_WITHDRAW_AMOUNT.toLocaleString('fr-FR')} F retirés et produit de ${LOAN_PRODUCT_PRICE.toLocaleString('fr-FR')} F activé !`, 'success');
             navigateTo('packs');
@@ -1372,12 +1350,8 @@
             if (!currentUser) return;
             const plan = (currentUser.activePlans || []).find(p => p.id === planId);
             if (!plan) return;
-
             const totalDays = plan.totalDays || 8;
-            if (plan.daysLeft <= 0) {
-                return notify(`Les ${totalDays} jours de ce plan sont déjà tous réclamés.`, 'warning');
-            }
-
+            if (plan.daysLeft <= 0) return notify(`Les ${totalDays} jours de ce plan sont déjà tous réclamés.`, 'warning');
             const daysToClaim = getClaimableDays(plan);
             if (daysToClaim <= 0) {
                 const msLeft = Math.max(0, ((plan.lastCreditAt || Date.now()) + DAY_MS) - Date.now());
@@ -1385,35 +1359,28 @@
                 const mins = Math.floor((msLeft % 3600000) / 60000);
                 return notify(`Patientez encore ${hrs}h ${mins}min (cycle strict de 24h).`, 'warning');
             }
-
             const gain = daysToClaim * plan.daily;
             plan.daysLeft -= daysToClaim;
             plan.earnedSoFar = (plan.earnedSoFar || 0) + gain;
             plan.lastCreditAt = Date.now();
-
             let capitalRefund = 0;
             if (plan.daysLeft === 0 && !plan.capitalReturned) {
                 plan.capitalReturned = true;
                 capitalRefund = Number(plan.price) || 0;
             }
-
             const totalCredited = gain + capitalRefund;
             currentUser.balance += totalCredited;
             currentUser.revenueTotal = (currentUser.revenueTotal || 0) + gain;
-
             transactionsDB.unshift({
                 id: newId('CLM'),
                 userPhone: currentUser.phone,
                 userName: currentUser.name,
                 category: 'revenue',
-                type: capitalRefund > 0
-                    ? `Revenu + Capital (${plan.name} • Fin de cycle)`
-                    : `Revenu réclamé (${plan.name} • ${daysToClaim}j / 24h)`,
+                type: capitalRefund > 0 ? `Revenu + Capital (${plan.name} • Fin de cycle)` : `Revenu réclamé (${plan.name} • ${daysToClaim}j / 24h)`,
                 amount: totalCredited,
                 status: 'Validé',
                 date: todayFR()
             });
-
             saveData();
             notify(
                 capitalRefund > 0
@@ -1432,28 +1399,24 @@
                     updated = true;
                 }
             });
-            if (updated) {
-                saveData();
-                notify('24h écoulées (test) : bouton Réclamer débloqué.');
-            } else {
-                notify('Aucun plan actif avec jours restants.', 'warning');
-            }
+            if (updated) { saveData(); notify('24h écoulées (test) : bouton Réclamer débloqué.'); }
+            else notify('Aucun plan actif avec jours restants.', 'warning');
         }
 
-        /* GESTION SÉPARÉE DES NUMÉROS DE RECHARGE */
         function applySelectedOperatorNumber(op, phone) {
-            const resolvedPhone = phone || RECHARGE_NUMBERS[op] || RECHARGE_NUMBERS['Wave'];
-            selectedOperator = op;
+            if (op !== 'Wave') return notify(`${op} n'est pas disponible.`, 'warning');
+            const resolvedPhone = phone || RECHARGE_NUMBERS['Wave'];
+            selectedOperator = 'Wave';
             copiedNumber = resolvedPhone;
-            document.getElementById('selected-op-card-label').innerText = `Numéro ${op} (Cliquer pour copier)`;
-            document.getElementById('selected-op-badge').innerText = op;
-            document.getElementById('selected-op-label').innerText = op;
+            document.getElementById('selected-op-card-label').innerText = 'Numéro Wave (Cliquer pour copier)';
+            document.getElementById('selected-op-badge').innerText = 'Wave';
+            document.getElementById('selected-op-label').innerText = 'Wave';
             document.getElementById('copied-number-display').innerText = resolvedPhone;
         }
 
         function copySelectedRechargeNumber() {
             navigator.clipboard?.writeText(copiedNumber).catch(() => {});
-            notify(`Numéro ${selectedOperator} (${copiedNumber}) copié.`);
+            notify(`Numéro Wave (${copiedNumber}) copié.`);
         }
 
         function syncRechargeAmountFromHome() {
@@ -1478,27 +1441,23 @@
         }
 
         function selectPaymentMethodAndOpenStep1(op, phone) {
-            const amount = parseInt(document.getElementById('home-recharge-amount').value);
-            if (!amount || amount < 1000) {
-                return notify('Montant minimum : 1 000 FCFA.', 'error');
+            if (op !== 'Wave') {
+                return notify(`${op} est non disponible.`, 'warning');
             }
+            const amount = parseInt(document.getElementById('home-recharge-amount').value);
+            if (!amount || amount < 1000) return notify('Montant minimum : 1 000 FCFA.', 'error');
             document.getElementById('recharge-amount').value = amount;
-            applySelectedOperatorNumber(op, phone);
+            applySelectedOperatorNumber('Wave', phone);
             backToRechargeStep1(true);
         }
 
         function handleRechargeBackButton() {
-            if (rechargeSubView === 'step2') {
-                backToRechargeStep1(true);
-            } else if (rechargeSubView === 'step1') {
-                openRechargeHomeView();
-            } else {
-                navigateTo('dashboard');
-            }
+            if (rechargeSubView === 'step2') backToRechargeStep1(true);
+            else if (rechargeSubView === 'step1') openRechargeHomeView();
+            else navigateTo('dashboard');
         }
 
         function renderPlans() {
-            /* 1. RENDU DES 12 ANCIENS PLANS STANDARDS (EN HAUT) */
             const standardContainer = document.getElementById('plans-list');
             standardContainer.innerHTML = INVESTMENT_PLANS_12.map(p => `
                 <div class="real-card rounded-2xl p-3.5 space-y-2 border-violet-100">
@@ -1510,27 +1469,16 @@
                         </div>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-[11px] bg-violet-50/50 border border-violet-100 rounded-xl p-2 text-center">
-                        <div>
-                            <p class="text-slate-500">Revenu / 24h</p>
-                            <p class="font-extrabold text-rose-600">+${p.daily.toLocaleString('fr-FR')} F</p>
-                        </div>
-                        <div>
-                            <p class="text-slate-500">Bénéfice (${p.days}j)</p>
-                            <p class="font-extrabold text-rose-600">+${p.profit.toLocaleString('fr-FR')} F</p>
-                        </div>
-                        <div>
-                            <p class="text-slate-500">Total (${p.days}j)</p>
-                            <p class="font-extrabold text-slate-900">${p.total.toLocaleString('fr-FR')} F</p>
-                        </div>
+                        <div><p class="text-slate-500">Revenu / 24h</p><p class="font-extrabold text-rose-600">+${p.daily.toLocaleString('fr-FR')} F</p></div>
+                        <div><p class="text-slate-500">Bénéfice (${p.days}j)</p><p class="font-extrabold text-rose-600">+${p.profit.toLocaleString('fr-FR')} F</p></div>
+                        <div><p class="text-slate-500">Total (${p.days}j)</p><p class="font-extrabold text-slate-900">${p.total.toLocaleString('fr-FR')} F</p></div>
                     </div>
                     <button onclick="subscribePlan('${p.id}')" class="w-full plans-btn font-extrabold py-2 rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-1.5">
-                        <i class="fas fa-shopping-cart text-xs"></i>
-                        <span>Acheter ce pack (${formatFCFA(p.price)})</span>
+                        <i class="fas fa-shopping-cart text-xs"></i><span>Acheter ce pack (${formatFCFA(p.price)})</span>
                     </button>
                 </div>
             `).join('');
 
-            /* 2. RENDU DES 7 PLANS PROFESSIONNELS */
             const proContainer = document.getElementById('pro-plans-list');
             if (proContainer) {
                 proContainer.innerHTML = PROFESSIONAL_PLANS_7.map(p => `
@@ -1543,28 +1491,17 @@
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-950/70 border border-amber-400/30 rounded-xl p-2 text-center">
-                            <div>
-                                <p class="text-slate-400">Gain / jour</p>
-                                <p class="font-extrabold text-emerald-400">+${p.daily.toLocaleString('fr-FR')} F</p>
-                            </div>
-                            <div>
-                                <p class="text-slate-400">Gain (${p.days}j)</p>
-                                <p class="font-extrabold text-amber-300">+${p.profit.toLocaleString('fr-FR')} F</p>
-                            </div>
-                            <div>
-                                <p class="text-slate-400">Total final</p>
-                                <p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p>
-                            </div>
+                            <div><p class="text-slate-400">Gain / jour</p><p class="font-extrabold text-emerald-400">+${p.daily.toLocaleString('fr-FR')} F</p></div>
+                            <div><p class="text-slate-400">Gain (${p.days}j)</p><p class="font-extrabold text-amber-300">+${p.profit.toLocaleString('fr-FR')} F</p></div>
+                            <div><p class="text-slate-400">Total final</p><p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p></div>
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full pro-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                            <i class="fas fa-shopping-cart text-xs"></i>
-                            <span>Acheter ce pack (${formatFCFA(p.price)})</span>
+                            <i class="fas fa-shopping-cart text-xs"></i><span>Acheter ce pack (${formatFCFA(p.price)})</span>
                         </button>
                     </div>
                 `).join('');
             }
 
-            /* 3. RENDU DES 3 PLANS AGRÉABLES (3 JOURS) AVEC ESPACEMENT */
             const agreableContainer = document.getElementById('agreable-plans-list');
             if (agreableContainer) {
                 agreableContainer.innerHTML = AGREABLE_PLANS_3.map(p => `
@@ -1577,28 +1514,17 @@
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-950/60 border border-teal-400/30 rounded-xl p-2.5 text-center">
-                            <div>
-                                <p class="text-teal-200/80">Gain / jour</p>
-                                <p class="font-extrabold text-emerald-300">+${p.daily.toLocaleString('fr-FR')} F</p>
-                            </div>
-                            <div>
-                                <p class="text-teal-200/80">Gain (${p.days}j)</p>
-                                <p class="font-extrabold text-amber-300">+${p.profit.toLocaleString('fr-FR')} F</p>
-                            </div>
-                            <div>
-                                <p class="text-teal-200/80">Total (${p.days}j)</p>
-                                <p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p>
-                            </div>
+                            <div><p class="text-teal-200/80">Gain / jour</p><p class="font-extrabold text-emerald-300">+${p.daily.toLocaleString('fr-FR')} F</p></div>
+                            <div><p class="text-teal-200/80">Gain (${p.days}j)</p><p class="font-extrabold text-amber-300">+${p.profit.toLocaleString('fr-FR')} F</p></div>
+                            <div><p class="text-teal-200/80">Total (${p.days}j)</p><p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p></div>
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full agreable-plans-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                            <i class="fas fa-shopping-cart text-xs"></i>
-                            <span>Acheter ce pack (${formatFCFA(p.price)})</span>
+                            <i class="fas fa-shopping-cart text-xs"></i><span>Acheter ce pack (${formatFCFA(p.price)})</span>
                         </button>
                     </div>
                 `).join('');
             }
 
-            /* 4. RENDU DES LOGICIELS AVENIR CAPITAL */
             const softwareContainer = document.getElementById('software-plans-list');
             if (softwareContainer) {
                 softwareContainer.innerHTML = SOFTWARE_PLANS.map(p => `
@@ -1611,22 +1537,12 @@
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2 text-[11px] bg-slate-950/60 border border-sky-400/30 rounded-xl p-2.5 text-center">
-                            <div>
-                                <p class="text-sky-200/80">Gain / jour</p>
-                                <p class="font-extrabold text-emerald-300">+${p.daily.toLocaleString('fr-FR')} F</p>
-                            </div>
-                            <div>
-                                <p class="text-sky-200/80">Gain (${p.days}j)</p>
-                                <p class="font-extrabold text-sky-300">+${p.profit.toLocaleString('fr-FR')} F</p>
-                            </div>
-                            <div>
-                                <p class="text-sky-200/80">Total (${p.days}j)</p>
-                                <p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p>
-                            </div>
+                            <div><p class="text-sky-200/80">Gain / jour</p><p class="font-extrabold text-emerald-300">+${p.daily.toLocaleString('fr-FR')} F</p></div>
+                            <div><p class="text-sky-200/80">Gain (${p.days}j)</p><p class="font-extrabold text-sky-300">+${p.profit.toLocaleString('fr-FR')} F</p></div>
+                            <div><p class="text-sky-200/80">Total (${p.days}j)</p><p class="font-extrabold text-white">${p.total.toLocaleString('fr-FR')} F</p></div>
                         </div>
                         <button onclick="subscribePlan('${p.id}')" class="w-full software-btn font-extrabold py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                            <i class="fas fa-shopping-cart text-xs"></i>
-                            <span>Acheter ce logiciel (${formatFCFA(p.price)})</span>
+                            <i class="fas fa-shopping-cart text-xs"></i><span>Acheter ce logiciel (${formatFCFA(p.price)})</span>
                         </button>
                     </div>
                 `).join('');
@@ -1634,21 +1550,15 @@
         }
 
         function subscribePlan(planId) {
-            if (!currentUser) {
-                return notify('Veuillez vous connecter pour acheter un pack.', 'error');
-            }
-
+            if (!currentUser) return notify('Veuillez vous connecter pour acheter un pack.', 'error');
             const plan = ALL_AVAILABLE_PLANS.find(x => x.id === planId);
             if (!plan) return;
-
             if (currentUser.balance < plan.price) {
                 notify(`Solde insuffisant (${formatFCFA(plan.price)} requis). Rechargez votre compte.`, 'error');
                 return navigateTo('recharge');
             }
-
             const now = Date.now();
             currentUser.balance -= plan.price;
-
             if (!currentUser.activePlans) currentUser.activePlans = [];
             currentUser.activePlans.unshift({
                 id: newId('PCK'),
@@ -1662,7 +1572,6 @@
                 purchasedAt: now,
                 lastCreditAt: now
             });
-
             transactionsDB.unshift({
                 id: newId('TX'),
                 userPhone: currentUser.phone,
@@ -1673,7 +1582,6 @@
                 status: 'Validé',
                 date: todayFR()
             });
-
             saveData();
             notify(`Félicitations ! ${plan.name} acheté et activé avec succès.`, 'success');
             navigateTo('packs');
@@ -1687,16 +1595,13 @@
         function notify(message, type = 'success') {
             const toast = document.getElementById('toast');
             const content = document.getElementById('toast-content');
-
             const styles = {
                 success: 'bg-slate-900 border-sky-400 text-sky-200',
                 error: 'bg-slate-900 border-rose-500 text-rose-300',
                 warning: 'bg-amber-50 border-amber-500 text-amber-950'
             };
-
             content.className = `px-4 py-3 rounded-xl shadow-lg border flex items-center gap-2.5 text-xs font-bold ${styles[type]}`;
             content.innerHTML = `<i class="fas fa-info-circle"></i><span>${esc(message)}</span>`;
-
             toast.classList.remove('hidden');
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
@@ -1705,10 +1610,8 @@
         function switchAuthTab(tab) {
             document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
             document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
-
             const activeCls = 'w-1/2 pb-3 text-xs font-bold border-b-2 border-indigo-600 text-slate-900';
             const inactiveCls = 'w-1/2 pb-3 text-xs font-bold border-b-2 border-transparent text-slate-400';
-
             document.getElementById('tab-login').className = tab === 'login' ? activeCls : inactiveCls;
             document.getElementById('tab-register').className = tab === 'register' ? activeCls : inactiveCls;
         }
@@ -1753,7 +1656,6 @@
         }
 
         const ALL_PAGES = ['dashboard', 'plans', 'packs', 'recharge', 'recharge-history', 'withdraw', 'withdraw-pending', 'withdraw-history', 'team'];
-
         const NAV_ACTIVE_COLORS = {
             dashboard: 'text-indigo-600',
             plans: 'text-violet-600',
@@ -1837,16 +1739,14 @@
             const refBonus = currentUser.referralBonusTotal || 0;
 
             document.getElementById('header-user-name').innerText = `${currentUser.name} • ${currentUser.countryName}`;
-            document.getElementById('dash-balance').innerHTML = `${currentUser.balance.toLocaleString('fr-FR')} <span class="text-base font-bold text-sky-300">FCFA</span>`;
+            document.getElementById('dash-balance').innerHTML = `${currentUser.balance.toLocaleString('fr-FR')} <span class="text-base font-bold text-cyan-300">FCFA</span>`;
             document.getElementById('dash-revenue').innerText = '+' + formatFCFA(rev);
             document.getElementById('dash-ref-bonus').innerText = '+' + formatFCFA(refBonus);
             document.getElementById('packs-revenue-total').innerText = formatFCFA(rev);
             document.getElementById('withdraw-available').innerText = formatFCFA(currentUser.balance);
 
             const shippingNotice = document.getElementById('withdraw-shipping-notice');
-            if (shippingNotice) {
-                shippingNotice.classList.toggle('hidden', !hasUncompletedWithdraw());
-            }
+            if (shippingNotice) shippingNotice.classList.toggle('hidden', !hasUncompletedWithdraw());
 
             const isLinked = Boolean(currentUser.wallet);
             const walletMethod = (currentUser.wallet && currentUser.wallet.method) || 'Wave';
@@ -1916,10 +1816,7 @@
 
                 let actionButtonHtml = '';
                 if (isFinished) {
-                    actionButtonHtml = `
-                        <button type="button" disabled class="w-full bg-slate-200 text-slate-600 font-bold py-2.5 rounded-xl text-xs">
-                            Cycle terminé • ${totalCycleAmount.toLocaleString('fr-FR')} FCFA conservés sur votre solde
-                        </button>`;
+                    actionButtonHtml = `<button type="button" disabled class="w-full bg-slate-200 text-slate-600 font-bold py-2.5 rounded-xl text-xs">Cycle terminé • ${totalCycleAmount.toLocaleString('fr-FR')} FCFA conservés sur votre solde</button>`;
                 } else if (claimableDays > 0) {
                     actionButtonHtml = `
                         <button type="button" onclick="claimPlanRevenue('${esc(p.id)}')" class="w-full packs-claim-btn font-extrabold py-2.5 rounded-xl text-xs shadow-sm transition flex items-center justify-center gap-2">
@@ -1948,22 +1845,13 @@
                         </span>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-xs bg-amber-50/50 border border-amber-100 rounded-xl p-2.5">
-                        <div>
-                            <p class="text-[10px] text-slate-500">Revenu / 24h</p>
-                            <p class="font-extrabold text-rose-600">+${p.daily.toLocaleString('fr-FR')} FCFA</p>
-                        </div>
-                        <div class="text-center">
-                            <p class="text-[10px] text-slate-500">Réclamé</p>
-                            <p class="font-extrabold text-rose-600">+${(p.earnedSoFar || 0).toLocaleString('fr-FR')} FCFA</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-[10px] text-slate-500">Total (${totalDays}j)</p>
-                            <p class="font-extrabold text-slate-900">${totalCycleAmount.toLocaleString('fr-FR')} FCFA</p>
-                        </div>
+                        <div><p class="text-[10px] text-slate-500">Revenu / 24h</p><p class="font-extrabold text-rose-600">+${p.daily.toLocaleString('fr-FR')} FCFA</p></div>
+                        <div class="text-center"><p class="text-[10px] text-slate-500">Réclamé</p><p class="font-extrabold text-rose-600">+${(p.earnedSoFar || 0).toLocaleString('fr-FR')} FCFA</p></div>
+                        <div class="text-right"><p class="text-[10px] text-slate-500">Total (${totalDays}j)</p><p class="font-extrabold text-slate-900">${totalCycleAmount.toLocaleString('fr-FR')} FCFA</p></div>
                     </div>
                     ${actionButtonHtml}
-                </div>
-            `}).join('');
+                </div>`;
+            }).join('');
         }
 
         async function linkWalletAccount() {
@@ -1996,10 +1884,10 @@
             if (!txid) return notify('Veuillez renseigner l\'ID de transaction.', 'error');
             if (transactionsDB.some(t => t.txid === txid)) return notify('Cet ID de transaction a déjà été utilisé.', 'error');
 
-            const activeNumber = RECHARGE_NUMBERS[selectedOperator] || copiedNumber;
-            pendingRechargeDraft = { amount, txid, operator: selectedOperator, number: activeNumber };
+            const activeNumber = RECHARGE_NUMBERS['Wave'];
+            pendingRechargeDraft = { amount, txid, operator: 'Wave', number: activeNumber };
 
-            document.getElementById('confirm-op').innerText = selectedOperator;
+            document.getElementById('confirm-op').innerText = 'Wave';
             document.getElementById('confirm-number').innerText = activeNumber;
             document.getElementById('confirm-amount').innerText = formatFCFA(amount);
             document.getElementById('confirm-txid').innerText = txid;
@@ -2027,13 +1915,10 @@
 
         function confirmAndSubmitRecharge() {
             if (!pendingRechargeDraft) return prepareRechargeConfirmation();
-
             if (!document.getElementById('confirm-payment-checkbox').checked) {
                 return notify('Veuillez cocher la case pour confirmer votre paiement.', 'error');
             }
-
             const { amount, txid, operator, number } = pendingRechargeDraft;
-
             transactionsDB.unshift({
                 id: newId('DEP'),
                 userPhone: currentUser.phone,
@@ -2046,12 +1931,11 @@
                 status: 'En attente',
                 date: todayFR()
             });
-
             pendingRechargeDraft = null;
             backToRechargeStep1(false);
             openRechargeHomeView();
             saveData();
-            notify('Paiement confirmé ! Recharge envoyée en attente.', 'success');
+            notify('Paiement Wave confirmé ! Recharge envoyée en attente.', 'success');
             navigateTo('recharge-history');
         }
 
@@ -2074,7 +1958,6 @@
                 if (amount > currentUser.balance) return notify(`Solde insuffisant (${formatFCFA(amount)} requis).`, 'error');
 
                 const wMethod = currentUser.wallet.method || 'Portefeuille';
-
                 currentUser.balance -= amount;
                 transactionsDB.unshift({
                     id: newId('RET'),
@@ -2110,32 +1993,28 @@
             container.innerHTML = items.map(tx => {
                 const pos = tx.amount > 0;
                 const isRev = tx.category === 'revenue';
+                const cardTone = isWithdraw(tx)
+                    ? 'border-emerald-200 bg-gradient-to-r from-white to-emerald-50/60'
+                    : (pos ? 'border-blue-200 bg-gradient-to-r from-white to-blue-50/60' : 'border-amber-200 bg-gradient-to-r from-white to-amber-50/50');
                 const badgeClass = tx.status === 'Validé'
-                    ? 'bg-emerald-700 text-white'
-                    : (tx.status === 'Rejeté' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-900');
-
-                const amountColor = isRev ? 'text-rose-600' : (pos ? 'text-blue-600' : 'text-emerald-700');
+                    ? 'bg-emerald-600 text-white'
+                    : (tx.status === 'Rejeté' ? 'bg-rose-600 text-white' : 'bg-amber-400 text-slate-950');
+                const amountColor = isRev ? 'text-orange-600' : (pos ? 'text-blue-600' : 'text-emerald-700');
                 const showShippingPrompt = isWithdraw(tx) && tx.status !== 'Validé' && tx.status !== 'Rejeté';
 
                 return `
-                <div class="real-card rounded-2xl p-3.5 space-y-2">
+                <div class="real-card rounded-2xl p-3.5 space-y-2 ${cardTone}">
                     <div class="flex justify-between items-center">
                         <div>
                             <p class="text-xs font-bold text-slate-900">${esc(tx.type)}</p>
                             <p class="text-[10px] text-slate-500 mt-0.5">${esc(tx.date)} ${tx.txid ? '• ID: ' + esc(tx.txid) : ''} ${tx.paymentConfirmed ? '• Paiement confirmé' : ''}</p>
                         </div>
                         <div class="text-right">
-                            <p class="text-xs font-extrabold ${amountColor}">
-                                ${pos ? '+' : ''}${(tx.amount || 0).toLocaleString('fr-FR')} F
-                            </p>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass}">${esc(tx.status)}</span>
+                            <p class="text-xs font-extrabold ${amountColor}">${pos ? '+' : ''}${(tx.amount || 0).toLocaleString('fr-FR')} F</p>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeClass}">${esc(tx.status)}</span>
                         </div>
                     </div>
-                    ${showShippingPrompt ? `
-                        <p class="text-[11px] font-extrabold text-amber-950 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">
-                            ${esc(SHIPPING_FEE_MESSAGE)}
-                        </p>
-                    ` : ''}
+                    ${showShippingPrompt ? `<p class="text-[11px] font-extrabold text-amber-950 bg-amber-100 border border-amber-300 rounded-xl px-3 py-2">${esc(SHIPPING_FEE_MESSAGE)}</p>` : ''}
                 </div>`;
             }).join('');
         }
@@ -2157,14 +2036,12 @@
             const team = currentUser.team || [];
             document.getElementById('team-count-badge').innerText = `${team.length}`;
             const container = document.getElementById('team-members-list');
-
             if (team.length === 0) {
                 container.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">Aucun filleul inscrit via votre lien pour le moment.</p>`;
                 return;
             }
-
             container.innerHTML = team.map(m => `
-                <div class="flex justify-between items-center bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-xs">
+                <div class="flex justify-between items-center bg-pink-50/60 border border-pink-200 rounded-xl px-3.5 py-2.5 text-xs">
                     <div>
                         <p class="font-bold text-slate-900">${esc(m.name)}</p>
                         <p class="text-[11px] font-mono text-slate-600">${esc(m.phone)} ${m.countryName ? '• ' + esc(m.countryName) : ''} • ${esc(m.date)}</p>
@@ -2188,13 +2065,10 @@
 
         function submitSupportTicket(e) {
             e.preventDefault();
-            if (!currentUser) {
-                return notify('Connectez-vous pour envoyer un ticket, ou utilisez WhatsApp.', 'warning');
-            }
+            if (!currentUser) return notify('Connectez-vous pour envoyer un ticket, ou utilisez WhatsApp.', 'warning');
             const topic = document.getElementById('cs-topic').value;
             const message = document.getElementById('cs-message').value.trim();
             if (!message) return;
-
             supportTicketsDB.unshift({
                 id: newId('SUP'),
                 userPhone: currentUser.phone,
@@ -2204,7 +2078,6 @@
                 reply: 'Merci pour votre message. Notre équipe (Service Avenir Capital 24h/24) traite votre demande.',
                 date: todayFR()
             });
-
             document.getElementById('cs-message').value = '';
             saveData();
             renderSupportTickets();
@@ -2214,12 +2087,10 @@
         function renderSupportTickets() {
             const container = document.getElementById('cs-tickets-list');
             const list = currentUser ? supportTicketsDB.filter(t => t.userPhone === currentUser.phone) : [];
-
             if (list.length === 0) {
                 container.innerHTML = `<p class="text-xs text-slate-400 text-center py-3 bg-slate-50 rounded-xl border border-slate-200">Aucun message envoyé pour le moment.</p>`;
                 return;
             }
-
             container.innerHTML = list.map(t => `
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1.5">
                     <div class="flex justify-between items-center">
@@ -2267,17 +2138,8 @@
         let teamCache = [];
         const payingBonus = new Set();
 
-        function stopListening() {
-            unsubs.forEach(u => u());
-            unsubs = [];
-        }
-
-        function cleanUser(u) {
-            const c = JSON.parse(JSON.stringify(u));
-            delete c.pass;
-            delete c.team;
-            return c;
-        }
+        function stopListening() { unsubs.forEach(u => u()); unsubs = []; }
+        function cleanUser(u) { const c = JSON.parse(JSON.stringify(u)); delete c.pass; delete c.team; return c; }
 
         function authError(err) {
             const m = {
@@ -2294,10 +2156,7 @@
             return m[err.code] || ('Erreur : ' + (err.code || err.message));
         }
 
-        window.fbPush = () => {
-            clearTimeout(pushTimer);
-            pushTimer = setTimeout(pushNow, 250);
-        };
+        window.fbPush = () => { clearTimeout(pushTimer); pushTimer = setTimeout(pushNow, 250); };
 
         function pushNew(list, path, uid) {
             list.filter(x => x.userPhone === currentUser.phone && !x.synced && !x.pushing).forEach(x => {
@@ -2329,9 +2188,7 @@
         async function ensureUserProfile(uid, fallbackData = {}) {
             const userRef = ref(db, 'users/' + uid);
             const snap = await get(userRef);
-            if (snap.exists()) {
-                return snap.val();
-            }
+            if (snap.exists()) return snap.val();
             const phoneFromEmail = (auth.currentUser?.email || '').split('@')[0] || fallbackData.phone || '00000000';
             const recovered = normalizeUser({
                 name: fallbackData.name || 'Membre Avenir',
@@ -2339,15 +2196,9 @@
                 countryCode: fallbackData.countryCode || 'CI',
                 countryName: fallbackData.countryName || "Côte d'Ivoire",
                 registeredAt: todayFR(),
-                balance: 0,
-                revenueTotal: 0,
-                referralBonusTotal: 0,
-                referralRewardPaid: false,
-                loanTaken: false,
-                sponsorUid: null,
-                referredBy: null,
-                activePlans: [],
-                wallet: null,
+                balance: 0, revenueTotal: 0, referralBonusTotal: 0,
+                referralRewardPaid: false, loanTaken: false, sponsorUid: null, referredBy: null,
+                activePlans: [], wallet: null,
                 referralCode: 'AVN-' + String(phoneFromEmail).slice(-6).padStart(6, '0')
             });
             await set(userRef, cleanUser(recovered));
@@ -2357,7 +2208,6 @@
 
         async function listenAll(uid, fallbackData = {}) {
             stopListening();
-
             try {
                 const initialData = await ensureUserProfile(uid, fallbackData);
                 currentUser = normalizeUser({ ...initialData, team: teamCache });
@@ -2452,7 +2302,6 @@
             try {
                 const cred = await createUserWithEmailAndPassword(auth, toEmail(phone), pass);
                 const uid = cred.user.uid;
-
                 const base = 'AVN-' + phone.slice(-6).padStart(6, '0');
                 let myCode = base;
                 for (let i = 0; i < 5; i++) {
@@ -2471,29 +2320,17 @@
                 }
 
                 const newUser = normalizeUser({
-                    name,
-                    phone,
-                    countryCode: countryObj.code,
-                    countryName: countryObj.name,
-                    registeredAt: todayFR(),
-                    balance: 0, revenueTotal: 0, referralBonusTotal: 0,
-                    referralRewardPaid: false,
-                    loanTaken: false,
-                    sponsorUid, referredBy,
-                    activePlans: [], wallet: null,
-                    referralCode: myCode
+                    name, phone, countryCode: countryObj.code, countryName: countryObj.name,
+                    registeredAt: todayFR(), balance: 0, revenueTotal: 0, referralBonusTotal: 0,
+                    referralRewardPaid: false, loanTaken: false, sponsorUid, referredBy,
+                    activePlans: [], wallet: null, referralCode: myCode
                 });
 
                 await set(ref(db, 'users/' + uid), cleanUser(newUser));
                 await set(ref(db, 'referralCodes/' + myCode), uid);
                 if (sponsorUid) {
                     await set(ref(db, `referrals/${sponsorUid}/${uid}`), {
-                        name,
-                        phone,
-                        countryName: countryObj.name,
-                        date: todayFR(),
-                        recharged: false,
-                        bonusCredited: false
+                        name, phone, countryName: countryObj.name, date: todayFR(), recharged: false, bonusCredited: false
                     });
                 }
 
@@ -2515,7 +2352,6 @@
             const countryObj = getCountryByCode(document.getElementById('login-country').value);
             const rawPhone = document.getElementById('login-phone').value;
             const pass = document.getElementById('login-pass').value;
-
             const fullPhone = buildFullPhone(countryObj.code, rawPhone);
             const localDigits = onlyDigits(rawPhone);
 
@@ -2536,11 +2372,7 @@
                 localStorage.setItem('avenir_v6_last_phone', usedPhone);
                 localStorage.setItem('avenir_v6_last_country', countryObj.code);
                 notify('Connexion réussie à Avenir Capital.');
-                await listenAll(cred.user.uid, {
-                    phone: usedPhone,
-                    countryCode: countryObj.code,
-                    countryName: countryObj.name
-                });
+                await listenAll(cred.user.uid, { phone: usedPhone, countryCode: countryObj.code, countryName: countryObj.name });
             } catch (err) {
                 console.error(err);
                 notify(authError(err), 'error');
@@ -2549,15 +2381,11 @@
             }
         };
 
-        window.fbSignOut = () => {
-            stopListening();
-            signOut(auth).catch(() => {});
-        };
+        window.fbSignOut = () => { stopListening(); signOut(auth).catch(() => {}); };
 
         onAuthStateChanged(auth, user => {
-            if (user) {
-                listenAll(user.uid);
-            } else {
+            if (user) listenAll(user.uid);
+            else {
                 stopListening();
                 currentUser = null;
                 refreshCustomerServiceWhatsAppLink();
